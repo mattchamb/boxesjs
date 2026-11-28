@@ -804,6 +804,13 @@
         "boxes/generators/sevensegment.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "filamentspool": {
+      "files": [
+        "boxes/generators/filamentspool.py",
+        "boxes/generators/bayonetbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

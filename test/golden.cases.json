@@ -6252,5 +6252,37 @@
       "burn": 0.05,
       "labels": true
     }
+  },
+  {
+    "name": "ref_filamentspool",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {}
+  },
+  {
+    "name": "ref_filamentspool_six",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {
+      "h": 60,
+      "outer_diameter": 180,
+      "inner_diameter": 80,
+      "axle_diameter": 30,
+      "sides": 6,
+      "alignment_pins": 1.5,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_filamentspool_labels",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {
+      "sides": 10,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
   }
 ]
