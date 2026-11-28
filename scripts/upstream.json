@@ -811,6 +811,13 @@
         "boxes/generators/bayonetbox.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "sidedoorhousing": {
+      "files": [
+        "boxes/generators/sidedoorhousing.py",
+        "boxes/generators/console2.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

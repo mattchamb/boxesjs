@@ -140,6 +140,7 @@ import { slimLightTrapVent } from './slimlighttrap';
 import { rack19Box, rack10Box } from './rack19box';
 import { sevenSegmentPattern, sevenSegmentClock } from './sevensegment';
 import { filamentSpool } from './filamentspool';
+import { sideDoorHousing } from './sidedoorhousing';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -280,6 +281,7 @@ const DEFS: GeneratorDef[] = [
   sevenSegmentPattern,
   sevenSegmentClock,
   filamentSpool,
+  sideDoorHousing,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

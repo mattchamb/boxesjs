@@ -6284,5 +6284,58 @@
       "burn": 0.05,
       "labels": true
     }
+  },
+  {
+    "name": "ref_sidedoorhousing",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {}
+  },
+  {
+    "name": "ref_sidedoorhousing_single_F",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 80,
+      "double_door": false,
+      "bottom_edge": "F",
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_h",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 120,
+      "y": 110,
+      "h": 90,
+      "bottom_edge": "h"
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_e",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "double_door": false,
+      "bottom_edge": "e"
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_labels",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 150,
+      "y": 120,
+      "h": 110,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
   }
 ]
