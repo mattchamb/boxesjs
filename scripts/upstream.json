@@ -778,6 +778,20 @@
         "boxes/generators/unevenheightbox.py"
       ],
       "sha": "84e392b39191"
+    },
+    "wavyknob": {
+      "files": [
+        "boxes/generators/wavyknob.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "concaveknob": {
+      "files": [
+        "boxes/generators/concaveknob.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

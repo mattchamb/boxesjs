@@ -6163,5 +6163,101 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_wavyknob",
+    "generator": "wavyknob",
+    "pythonClass": "WavyKnob",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_wavyknob_labels",
+    "generator": "wavyknob",
+    "pythonClass": "WavyKnob",
+    "params": {
+      "diameter": 40,
+      "serrations": 7,
+      "serrationangle": 30,
+      "bolthole": 8,
+      "dhole": 0.8,
+      "hexhead": 13,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_wavyknob_tabs",
+    "generator": "wavyknob",
+    "pythonClass": "WavyKnob",
+    "params": {
+      "diameter": 60,
+      "serrations": 13,
+      "serrationangle": 60,
+      "bolthole": 5,
+      "dhole": 0.6,
+      "hexhead": 8,
+      "thickness": 3,
+      "burn": 0.1,
+      "tabs": 0.5
+    }
+  },
+  {
+    "name": "ref_concaveknob",
+    "generator": "concaveknob",
+    "pythonClass": "ConcaveKnob",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_concaveknob_labels",
+    "generator": "concaveknob",
+    "pythonClass": "ConcaveKnob",
+    "params": {
+      "diameter": 40,
+      "serrations": 6,
+      "rounded": 0.35,
+      "angle": 50,
+      "bolthole": 8,
+      "dhole": 0.8,
+      "hexhead": 13,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_concaveknob_tabs",
+    "generator": "concaveknob",
+    "pythonClass": "ConcaveKnob",
+    "params": {
+      "diameter": 60,
+      "serrations": 11,
+      "rounded": 0.1,
+      "angle": 85,
+      "bolthole": 5,
+      "dhole": 0.6,
+      "hexhead": 8,
+      "thickness": 3,
+      "burn": 0.1,
+      "tabs": 0.5
+    }
+  },
+  {
+    "name": "ref_concaveknob_straight",
+    "generator": "concaveknob",
+    "pythonClass": "ConcaveKnob",
+    "params": {
+      "serrations": 4,
+      "rounded": 0.2,
+      "angle": 36,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]
