@@ -140,6 +140,7 @@ import { slimLightTrapVent } from './slimlighttrap';
 import { nemaMount } from './nemamount';
 import { nemaPattern } from './nemapattern';
 import { flexTest2 } from './flextest2';
+import { pulley } from './pulley';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -278,6 +279,7 @@ const DEFS: GeneratorDef[] = [
   nemaMount,
   nemaPattern,
   flexTest2,
+  pulley,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

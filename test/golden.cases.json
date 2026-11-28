@@ -6383,5 +6383,215 @@
       "fw": 0.7,
       "labels": true
     }
+  },
+  {
+    "name": "ref_pulley_defaults",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {}
+  },
+  {
+    "name": "ref_pulley_40dp",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "40DP",
+      "teeth": 24,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_at5",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "AT5",
+      "teeth": 30,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_gt2_3mm",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "GT2_3mm",
+      "teeth": 40,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_gt2_5mm",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "GT2_5mm",
+      "teeth": 18,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_h",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "H",
+      "teeth": 12,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_htd_3mm",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "HTD_3mm",
+      "teeth": 36,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_htd_5mm",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "HTD_5mm",
+      "teeth": 22,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_htd_8mm",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "HTD_8mm",
+      "teeth": 14,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_mxl",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "MXL",
+      "teeth": 50,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_t10",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "T10",
+      "teeth": 15,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_t2_5",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "T2_5",
+      "teeth": 60,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_t5",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "T5",
+      "teeth": 27,
+      "h": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_pulley_xl",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "XL",
+      "teeth": 21,
+      "h": 3,
+      "burn": 0.15000000000000002
+    }
+  },
+  {
+    "name": "ref_pulley_insideout",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "GT2_3mm",
+      "teeth": 30,
+      "insideout": true,
+      "axle": 40,
+      "h": 6
+    }
+  },
+  {
+    "name": "ref_pulley_insideout_small",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "HTD_5mm",
+      "teeth": 20,
+      "insideout": true,
+      "h": 3,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_pulley_top",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "T5",
+      "teeth": 20,
+      "top": 3,
+      "axle": 8,
+      "h": 10,
+      "thickness": 4
+    }
+  },
+  {
+    "name": "ref_pulley_noaxle",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "XL",
+      "teeth": 18,
+      "axle": 0,
+      "top": 2,
+      "h": 3
+    }
+  },
+  {
+    "name": "ref_pulley_labels",
+    "generator": "pulley",
+    "pythonClass": "Pulley",
+    "params": {
+      "profile": "GT2_3mm",
+      "teeth": 60,
+      "top": 2,
+      "h": 6,
+      "labels": true
+    }
   }
 ]
