@@ -778,6 +778,18 @@
         "boxes/generators/unevenheightbox.py"
       ],
       "sha": "84e392b39191"
+    },
+    "beequeencage": {
+      "files": [
+        "boxes/generators/beequeencage.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "dinrailbox": {
+      "files": [
+        "boxes/generators/dinrailbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

@@ -6163,5 +6163,80 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_beequeencage",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {}
+  },
+  {
+    "name": "ref_beequeencage_labels",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {
+      "x": 40,
+      "y": 30,
+      "h": 80,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_beequeencage_wide",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {
+      "x": 50,
+      "y": 45,
+      "h": 60,
+      "outside": false,
+      "d": 20,
+      "holes_left": false,
+      "holes_back": false,
+      "BeeQueenCageWall_airhole_width": 4.2,
+      "BeeQueenCageWall_airhole_separation": 2,
+      "BeeQueenCageWall_radius": 0.5,
+      "BeeQueenCageWall_top_margin": 6,
+      "BeeQueenCageWall_bottom_margin": 15,
+      "BeeQueenCageWall_side_margin": 5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_dinrailbox",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {}
+  },
+  {
+    "name": "ref_dinrailbox_labels",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {
+      "x": 90,
+      "y": 110,
+      "h": 50,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_dinrailbox_offset",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {
+      "x": 60,
+      "y": 100,
+      "h": 45,
+      "rail_width": 15,
+      "rail_offset": 10,
+      "fj_surroundingspaces": 1.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]
