@@ -791,6 +791,19 @@
         "boxes/generators/rack19box.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "sevensegment": {
+      "files": [
+        "boxes/generators/sevensegment.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "sevensegmentclock": {
+      "files": [
+        "boxes/generators/sevensegmentclock.py",
+        "boxes/generators/sevensegment.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

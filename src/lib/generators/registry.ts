@@ -138,6 +138,7 @@ import { wallRollHolder } from './wallrollholder';
 import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
 import { rack19Box, rack10Box } from './rack19box';
+import { sevenSegmentPattern, sevenSegmentClock } from './sevensegment';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -275,6 +276,8 @@ const DEFS: GeneratorDef[] = [
   rectangularWall,
   rack19Box,
   rack10Box,
+  sevenSegmentPattern,
+  sevenSegmentClock,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

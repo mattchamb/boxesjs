@@ -6202,5 +6202,55 @@
       "burn": 0.05,
       "labels": true
     }
+  },
+  {
+    "name": "ref_sevensegment",
+    "generator": "sevensegment",
+    "pythonClass": "SevenSegmentPattern",
+    "pythonModule": "sevensegment",
+    "params": {}
+  },
+  {
+    "name": "ref_sevensegment_labels",
+    "generator": "sevensegment",
+    "pythonClass": "SevenSegmentPattern",
+    "pythonModule": "sevensegment",
+    "params": {
+      "digit": 150,
+      "h": 25,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sevensegmentclock",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {}
+  },
+  {
+    "name": "ref_sevensegmentclock_outside",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {
+      "height": 120,
+      "h": 30,
+      "outside": true,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_sevensegmentclock_labels",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {
+      "height": 80,
+      "h": 25,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
   }
 ]
