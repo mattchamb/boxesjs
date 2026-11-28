@@ -778,6 +778,19 @@
         "boxes/generators/unevenheightbox.py"
       ],
       "sha": "84e392b39191"
+    },
+    "rack19box": {
+      "files": [
+        "boxes/generators/rack19box.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "rack10box": {
+      "files": [
+        "boxes/generators/rack10box.py",
+        "boxes/generators/rack19box.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

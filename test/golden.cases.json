@@ -6163,5 +6163,44 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_rack19box",
+    "generator": "rack19box",
+    "pythonClass": "Rack19Box",
+    "params": {}
+  },
+  {
+    "name": "ref_rack19box_labels",
+    "generator": "rack19box",
+    "pythonClass": "Rack19Box",
+    "params": {
+      "depth": 180,
+      "height": 3,
+      "triangle": 30,
+      "d1": 2.5,
+      "d2": 4,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_rack10box",
+    "generator": "rack10box",
+    "pythonClass": "Rack10Box",
+    "params": {}
+  },
+  {
+    "name": "ref_rack10box_labels",
+    "generator": "rack10box",
+    "pythonClass": "Rack10Box",
+    "params": {
+      "depth": 120,
+      "height": 1,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
   }
 ]

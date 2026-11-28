@@ -137,6 +137,7 @@ import { wallHook } from './wallhook';
 import { wallRollHolder } from './wallrollholder';
 import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
+import { rack19Box, rack10Box } from './rack19box';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -272,6 +273,8 @@ const DEFS: GeneratorDef[] = [
   slidingDrawer,
   unevenHeightBox,
   rectangularWall,
+  rack19Box,
+  rack10Box,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
