@@ -6259,5 +6259,45 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_polehook",
+    "generator": "polehook",
+    "pythonClass": "PoleHook",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_polehook_labels",
+    "generator": "polehook",
+    "pythonClass": "PoleHook",
+    "params": {
+      "diameter": 40,
+      "screw": 6,
+      "screwhead": 10,
+      "screwheadheight": 4,
+      "pin": 3,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_polehook_fingers",
+    "generator": "polehook",
+    "pythonClass": "PoleHook",
+    "params": {
+      "diameter": 80,
+      "screw": 8,
+      "screwhead": 13,
+      "screwheadheight": 6,
+      "pin": 5,
+      "fj_finger": 3,
+      "fj_space": 3,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

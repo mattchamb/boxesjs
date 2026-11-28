@@ -139,6 +139,7 @@ import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
 import { wavyKnob } from './wavyknob';
 import { concaveKnob } from './concaveknob';
+import { poleHook } from './polehook';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -276,6 +277,7 @@ const DEFS: GeneratorDef[] = [
   rectangularWall,
   wavyKnob,
   concaveKnob,
+  poleHook,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
