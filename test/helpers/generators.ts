@@ -73,7 +73,8 @@ export function describeGenerators(shard: number, shards: number) {
     it('renders at its defaults', () => {
       const d = renderPreview(meta.id, defaults);
       expect(d.stats.partCount).toBeGreaterThan(0);
-      expect(d.layers.cut.length).toBeGreaterThan(0);
+      // A hole pattern (NemaPattern, FrontPanel) has inner cuts and no outline.
+      expect(d.layers.cut.length + d.layers.inner.length).toBeGreaterThan(0);
       expect(d.bbox.width).toBeGreaterThan(0);
       expect(d.bbox.height).toBeGreaterThan(0);
     });
