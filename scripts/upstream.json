@@ -785,6 +785,12 @@
         "boxes/lids.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "stevensonscreenbox": {
+      "files": [
+        "boxes/generators/stevensonscreenbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

@@ -138,6 +138,7 @@ import { wallRollHolder } from './wallrollholder';
 import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
 import { shadowbox } from './shadowbox';
+import { stevensonScreenBox } from './stevensonscreenbox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -274,6 +275,7 @@ const DEFS: GeneratorDef[] = [
   unevenHeightBox,
   rectangularWall,
   shadowbox,
+  stevensonScreenBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

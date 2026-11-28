@@ -6235,5 +6235,53 @@
       "back_edge": "h",
       "extraheight": 35
     }
+  },
+  {
+    "name": "ref_stevensonscreenbox",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {}
+  },
+  {
+    "name": "ref_stevensonscreenbox_labels",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_glued",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "roof_top": "glued",
+      "x": 140,
+      "y": 120,
+      "h": 160,
+      "bottom_width": 70,
+      "top_slope": 10
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_thick",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "x": 120,
+      "h": 130,
+      "top_slope": 3,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_glued_labels",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "roof_top": "glued",
+      "labels": true
+    }
   }
 ]
