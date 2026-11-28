@@ -11,7 +11,7 @@
       "boxes/extents.py",
       "boxes/vectors.py"
     ],
-    "sha": "84e392b39191"
+    "sha": "9ae1b7aea641"
   },
   "generators": {
     "abox": {

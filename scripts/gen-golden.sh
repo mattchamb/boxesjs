@@ -20,7 +20,7 @@ if [ ! -d "$VENV" ]; then
   python3 -m venv "$VENV"
   # Only the subset boxes.py needs to import and render to SVG.
   "$VENV/bin/pip" install --quiet \
-    affine qrcode markdown shapely numpy typing_extensions
+    "affine>=3" qrcode markdown shapely numpy typing_extensions
 fi
 
 BOXES_PY="$BOXES_PY" "$VENV/bin/python" "$ROOT/scripts/gen-golden.py"
