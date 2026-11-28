@@ -139,6 +139,8 @@ import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
 import { beeQueenCage } from './beequeencage';
 import { dinRailBox } from './dinrailbox';
+import { slidingLidBox } from './slidinglidbox';
+import { shoe } from './shoe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -276,6 +278,8 @@ const DEFS: GeneratorDef[] = [
   rectangularWall,
   beeQueenCage,
   dinRailBox,
+  slidingLidBox,
+  shoe,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
