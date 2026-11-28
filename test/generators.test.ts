@@ -52,6 +52,7 @@ describe('gallery thumbnails', () => {
     const [x, y, w, h] = t.viewBox.split(' ').map(Number);
     expect([x, y]).toEqual([0, 0]);
     expect(w! / h!).toBeCloseTo(THUMB_ASPECT);
-    expect(t.cut).not.toBe('');
+    // A hole pattern (NemaPattern, FrontPanel) has inner cuts and no outline.
+    expect(t.cut + t.inner).not.toBe('');
   });
 });

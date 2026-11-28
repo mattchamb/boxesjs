@@ -778,6 +778,24 @@
         "boxes/generators/unevenheightbox.py"
       ],
       "sha": "84e392b39191"
+    },
+    "nemamount": {
+      "files": [
+        "boxes/generators/nemamount.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "nemapattern": {
+      "files": [
+        "boxes/generators/nemapattern.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "flextest2": {
+      "files": [
+        "boxes/generators/flextest2.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

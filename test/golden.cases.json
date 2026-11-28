@@ -6163,5 +6163,225 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_nemapattern_defaults",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {}
+  },
+  {
+    "name": "ref_nemapattern_11",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "11",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_14",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "14",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_16",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "16",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_17",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "17",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_23",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "23",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_24",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "24",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_34",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "34",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_42",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "42",
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemapattern_screwholes",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "17",
+      "screwholes": 3.5
+    }
+  },
+  {
+    "name": "ref_nemapattern_labels",
+    "generator": "nemapattern",
+    "pythonClass": "NemaPattern",
+    "params": {
+      "size": "23",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_nemamount_defaults",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {}
+  },
+  {
+    "name": "ref_nemamount_11",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "11",
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nemamount_14",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "14",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nemamount_16",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "16",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nemamount_17",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "17",
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nemamount_23",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "23",
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemamount_24",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "24",
+      "thickness": 3,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemamount_34",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "34",
+      "thickness": 3,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemamount_42",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "42",
+      "thickness": 3,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nemamount_labels",
+    "generator": "nemamount",
+    "pythonClass": "NemaMount",
+    "params": {
+      "size": "17",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_flextest2_defaults",
+    "generator": "flextest2",
+    "pythonClass": "FlexTest2",
+    "params": {}
+  },
+  {
+    "name": "ref_flextest2_fw",
+    "generator": "flextest2",
+    "pythonClass": "FlexTest2",
+    "params": {
+      "x": 150,
+      "y": 80,
+      "fw": 2,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_flextest2_labels",
+    "generator": "flextest2",
+    "pythonClass": "FlexTest2",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "fw": 0.7,
+      "labels": true
+    }
   }
 ]
