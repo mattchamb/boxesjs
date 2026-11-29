@@ -8501,5 +8501,38 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_royalgame",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 200,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_royalgame_labelled",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 200,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_royalgame_thick",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 280,
+      "thickness": 4,
+      "burn": 0.15,
+      "fj_finger": 2.5,
+      "fj_space": 1.5
+    }
   }
 ]

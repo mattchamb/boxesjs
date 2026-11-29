@@ -1018,6 +1018,12 @@
         "boxes/generators/ubox.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "royalgame": {
+      "files": [
+        "boxes/generators/royalgame.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
