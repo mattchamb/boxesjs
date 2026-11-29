@@ -8307,5 +8307,120 @@
       "layout": "outline 60 60\nsquare 10 20 25 34\ncircle 10 20 40\n",
       "thickness": 4
     }
+  },
+  {
+    "name": "ref_robotarm_defaults",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMM"
+    }
+  },
+  {
+    "name": "ref_robotarm_labels",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMm",
+      "type2": "RobotArmUu",
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_robotarm_mm",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMM",
+      "length1": 80,
+      "thickness": 4,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_robotarm_mm_short",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "none",
+      "type2": "RobotArmMM",
+      "length2": 10
+    }
+  },
+  {
+    "name": "ref_robotarm_mm_orth",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMm",
+      "length1": 70,
+      "fj_finger": 3
+    }
+  },
+  {
+    "name": "ref_robotarm_uu",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmUU",
+      "length1": 120,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_robotarm_uu_short",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmUU",
+      "length1": 30,
+      "thickness": 4
+    }
+  },
+  {
+    "name": "ref_robotarm_uu_orth",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmUu",
+      "length1": 100
+    }
+  },
+  {
+    "name": "ref_robotarm_mu",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMu",
+      "length1": 60,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_robotarm_mu_short",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "none",
+      "type4": "RobotArmMu",
+      "length4": 5,
+      "thickness": 4
+    }
+  },
+  {
+    "name": "ref_robotarm_all",
+    "generator": "robotarm",
+    "pythonClass": "RobotArm",
+    "params": {
+      "type1": "RobotArmMM",
+      "type2": "RobotArmMm",
+      "type3": "RobotArmUU",
+      "length3": 90,
+      "type4": "RobotArmUu",
+      "type5": "RobotArmMu",
+      "length5": 40,
+      "servo5b": "Servo9g"
+    }
   }
 ]
