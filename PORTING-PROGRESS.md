@@ -119,3 +119,21 @@ it to carry on from its branch's last commit. Merge each branch into
     raises ZeroDivisionError; the port runs the sanding line to the tip.
   - HobbyCase throws a clear error when `shelves_n` is shorter than the
     column count, where boxes.py raises IndexError.
+
+- **`port/p5-mech2` (merged at `913e6db`):** FrontPanel and RobotArm, plus
+  `src/lib/servos.ts` (`EyeEdge`, the `m`/`M`/`n`/`N` knuckle edges, `Servo`,
+  `Servo9g`) and `src/lib/robot.ts` (five arm classes). FrontPanel carries
+  the `shlex.split` subset its layout needs. Notes:
+  - **Servo9gt is not offered:** servos.py's own `ServoArg.choices()` lists
+    only Servo9g, so boxes.py's argparse rejects Servo9gt.
+  - **RobotArm default diverges:** boxes.py defaults every segment to `none`
+    and draws an empty page; the port defaults `type1` to RobotArmMM. Its
+    walls are named through the first callback. Uu takes all four knuckle
+    walls' edges from the first servo, as upstream does.
+  - **FrontPanel errors become warnings:** a bad number, the wrong argument
+    count, an unclosed quote, an unknown alignment, or a command in capitals
+    (boxes.py checks `la[0].lower()` but dispatches `la[0]`, so it raises
+    KeyError) all warn on `layout` with the line number, and the rest
+    draws. Underscored numbers and `inf`/`nan` are rejected. An unknown NEMA
+    size warns where boxes.py skips it silently. All panels are one part.
+- Agents sharing the scratchpad should each use their own subfolder.
