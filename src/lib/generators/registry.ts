@@ -151,6 +151,7 @@ import { slidingLidBox } from './slidinglidbox';
 import { shoe } from './shoe';
 import { shadowbox } from './shadowbox';
 import { stevensonScreenBox } from './stevensonscreenbox';
+import { sphere } from './sphere';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -300,6 +301,7 @@ const DEFS: GeneratorDef[] = [
   shoe,
   shadowbox,
   stevensonScreenBox,
+  sphere,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
@@ -324,7 +326,10 @@ export function paramsFor(id: string): ParamSpec[] {
   // handle options), so overrides have to reach both halves.
   const apply = (spec: ParamSpec) =>
     spec.key in overrides ? ({ ...spec, default: overrides[spec.key] } as ParamSpec) : spec;
-  return [...gen.params.map(apply), ...COMMON_PARAMS.map(apply)];
+  // A generator may declare a shared key itself where boxes.py repurposes
+  // that argument (Sphere's `tabs` is a tab count); its own spec wins.
+  const own = new Set(gen.params.map((spec) => spec.key));
+  return [...gen.params.map(apply), ...COMMON_PARAMS.filter((spec) => !own.has(spec.key)).map(apply)];
 }
 
 export function defaultsFor(id: string): ParamValues {

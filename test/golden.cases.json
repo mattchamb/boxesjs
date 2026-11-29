@@ -7071,5 +7071,55 @@
       "roof_top": "glued",
       "labels": true
     }
+  },
+  {
+    "name": "ref_sphere",
+    "generator": "sphere",
+    "pythonClass": "Sphere",
+    "params": {}
+  },
+  {
+    "name": "ref_sphere_labels",
+    "generator": "sphere",
+    "pythonClass": "Sphere",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sphere_scoring",
+    "generator": "sphere",
+    "pythonClass": "Sphere",
+    "params": {
+      "scoring_lines": true,
+      "thickness": 1.5,
+      "burn": 0.15,
+      "sphere_radius": 80,
+      "top_hole_radius": 20,
+      "bottom_hole_radius": 50
+    }
+  },
+  {
+    "name": "ref_sphere_hook",
+    "generator": "sphere",
+    "pythonClass": "Sphere",
+    "params": {
+      "cable_hook": 2,
+      "cable_hook_radius": 4,
+      "amount_gores": 8,
+      "tabs": 4
+    }
+  },
+  {
+    "name": "ref_sphere_corners",
+    "generator": "sphere",
+    "pythonClass": "Sphere",
+    "params": {
+      "corner_tab": 0,
+      "tab_width": 7,
+      "amount_gores": 5,
+      "sphere_radius": 120,
+      "tabs": 8
+    }
   }
 ]
