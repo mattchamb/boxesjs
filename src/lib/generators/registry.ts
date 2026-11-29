@@ -143,6 +143,7 @@ import { integratedHingeBox } from './integratedhingebox';
 import { diceBox } from './dicebox';
 import { pirateChest } from './piratechest';
 import { ottoBody } from './ottobody';
+import { nightLightBox } from './nightlightbox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -284,6 +285,7 @@ const DEFS: GeneratorDef[] = [
   diceBox,
   pirateChest,
   ottoBody,
+  nightLightBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

@@ -814,6 +814,12 @@
         "boxes/generators/ottobody.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "nightlightbox": {
+      "files": [
+        "boxes/generators/nightlightbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

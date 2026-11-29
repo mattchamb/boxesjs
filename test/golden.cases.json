@@ -6631,5 +6631,73 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_nightlightbox",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "large face",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nightlightbox_minimalist",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "minimalist",
+      "PlateVisibleWidth": 120,
+      "PlateVisibleHeight": 90,
+      "WoodPlatesCount": 2,
+      "WoodPlateThickness": 4,
+      "DiffuserPlateThickness": 3,
+      "BackgroundDepth": 50,
+      "InterPlateSpacing": 8,
+      "Margin": 0.3,
+      "BackExtraHoles": "C 20 15 6",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nightlightbox_custom_hooks",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "extra customizable face",
+      "hooks": true,
+      "WoodPlatesCount": 4,
+      "fj_surroundingspaces": 1,
+      "hinge_outset": false,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nightlightbox_labelled",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "large face",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]
