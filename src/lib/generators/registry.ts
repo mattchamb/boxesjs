@@ -152,6 +152,13 @@ import { shoe } from './shoe';
 import { shadowbox } from './shadowbox';
 import { stevensonScreenBox } from './stevensonscreenbox';
 import { sphere } from './sphere';
+import { arcade } from './arcade';
+import { birdHouse } from './birdhouse';
+import { diceTower } from './dicetower';
+import { engravingFrame } from './engravingframe';
+import { ottoLegs } from './ottolegs';
+import { ottoSoles } from './ottosoles';
+import { sideHingeBox } from './sidehingebox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -302,6 +309,13 @@ const DEFS: GeneratorDef[] = [
   shadowbox,
   stevensonScreenBox,
   sphere,
+  arcade,
+  birdHouse,
+  diceTower,
+  engravingFrame,
+  ottoLegs,
+  ottoSoles,
+  sideHingeBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
