@@ -104,3 +104,18 @@ it to carry on from its branch's last commit. Merge each branch into
   ones. It shows no stackable options, since no edge param picks `s`.
 - Labels boxes.py lacks: HingeBox's walls, OttoBody's clamps, clip and
   button, and NightLightBox's pins. The labelled goldens still match.
+
+- **`port/p1-rest` (merged at `81efd3b`):** HobbyCase, FatBallDispenser and
+  PhotoFrame, with no engine changes. Notes:
+  - All three name parts boxes.py leaves unlabelled through
+    `ctx.nameCurrentPart`.
+  - **PhotoFrame divergence:** where boxes.py raises `ValueError` (golden
+    matting combined with explicit borders or glass, or a size coming out
+    negative), the port warns on the parameter and draws nothing when a size
+    is negative. Its one-piece middle layer is not ported, because boxes.py's
+    switch for it never reaches the argument parser. Labels round with
+    Python's ties-to-even `:.0f`.
+  - **FatBallDispenser divergence:** with `roof_hole_diameter = 0`, boxes.py
+    raises ZeroDivisionError; the port runs the sanding line to the tip.
+  - HobbyCase throws a clear error when `shelves_n` is shorter than the
+    column count, where boxes.py raises IndexError.
