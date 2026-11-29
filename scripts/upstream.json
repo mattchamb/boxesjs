@@ -1030,6 +1030,12 @@
         "boxes/generators/photoframe.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "frontpanel": {
+      "files": [
+        "boxes/generators/frontpanel.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

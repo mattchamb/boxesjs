@@ -8274,5 +8274,38 @@
       "dt_angle": 45,
       "thickness": 5
     }
+  },
+  {
+    "name": "ref_frontpanel_defaults",
+    "generator": "frontpanel",
+    "pythonClass": "FrontPanel",
+    "params": {}
+  },
+  {
+    "name": "ref_frontpanel_labels",
+    "generator": "frontpanel",
+    "pythonClass": "FrontPanel",
+    "params": {
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_frontpanel_custom",
+    "generator": "frontpanel",
+    "pythonClass": "FrontPanel",
+    "params": {
+      "layout": "# corners, offsets and quoting\noutline 80 60\nrect 5 5 30 20 4 no 0\nrect 60 40 20 10 0 yes False\ncircle 20 45 6\nmountinghole 50 15 4\nmountinghole 65 15 3.5 7.5 45\ntext 40 30 4 'single quoted' 30 middle|right\ntext 40 20 3.5 \"esc \\\"q\\\" and\"\\ more 0 top\nnema 40 45 11 2.5\nnema 10 10 13\noutline 50 70\nnema 25 35 23\ncircle 5 5 1.5   # trailing comment\noutline 20 20\nrect 10 10 8 8 2\n",
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_frontpanel_test",
+    "generator": "frontpanel",
+    "pythonClass": "FrontPanel",
+    "params": {
+      "layout": "outline 60 60\nsquare 10 20 25 34\ncircle 10 20 40\n",
+      "thickness": 4
+    }
   }
 ]

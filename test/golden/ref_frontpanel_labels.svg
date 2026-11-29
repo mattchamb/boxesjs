@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="122.35mm" viewBox="0.0 0.0 237.35 122.35" width="237.35mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+FrontPanel - Mounting Holes and cutouts for all your holy needs.
+
+
+
+<script type="module" src="https://md-block.verou.me/md-block.js"></script>
+<md-block>
+
+
+This will help you create font (and side and top) panels for your
+boxes that are pre-configured for all the bits and bobs you'd like to
+install
+
+    The layout can create several types of holes including rectangles,
+    circles and mounting holes.  The default shows an example layout with all
+    currently supported objects.
+
+####
+`rect x y w h [cr=0] [cx=True] [cy=True]`
+
+     x: x position
+     y: y position
+     w: width
+     h: height
+    cr: optional, Corner radius, default=0
+    cx: optional, Center x.  the x position denotes the center of the rectangle.
+        accepts t, T, 1, or other true-like values.
+    cy: optional, Center y.  the y position denotes the center of the rectangle.
+
+#### outline
+`rect w h`
+
+    w: width
+    h: height
+
+`outline` has a special meaning: You can create multiple panel outlines with one command.
+This has the effect of making it easy to manage all the holes on all the sides of
+your boxes.
+
+#### circle
+`circle x y r`
+
+    x: x position
+    y: y position
+    r: radius
+
+#### mountinghole
+mountinghole x y d_shaft [d_head=0] [angle=0]
+
+          x: x position
+          y: y position
+    d_shaft: diameter of the shaft part of the mounting hole
+     d_head: optional. diameter of the head
+      angle: optional. angle of the mounting hole
+
+#### text
+`text x y size "some text" [angle=0] [align=bottom|left]`
+
+        x: x position
+        y: y position
+     size: size, in mm
+     text: text to render.  This *must* be in quotation marks
+    angle: angle (in degrees)
+    align: string with combinations of (top|middle|bottom) and (left|center|right),
+           separated by '|'.  Default is 'bottom|left'
+
+
+
+#### nema
+`nema x y size [screwhole_size=0]`
+
+        x: x position (center of shaft)
+        y: y position (center of shaft)
+     size: nema size.  One of [8, 11, 14, 16, 17, 23, 24, 34, 42]
+    screw: screw size, in mm.  Optional.  Default=0, which means the default size
+</md-block>
+    
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes FrontPanel - -burn - -reference
+-->
+<title>FrontPanel</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Holes - FrontPanel</dc:title>
+<dc:source>boxes FrontPanel --burn 0.15 --labels 1 --reference 0</dc:source>
+<dc:description>Mounting Holes and cutouts for all your holy needs.
+
+
+&lt;script type="module" src="https://md-block.verou.me/md-block.js"&gt;&lt;/script&gt;
+&lt;md-block&gt;
+
+
+This will help you create font (and side and top) panels for your
+boxes that are pre-configured for all the bits and bobs you'd like to
+install
+
+    The layout can create several types of holes including rectangles,
+    circles and mounting holes.  The default shows an example layout with all
+    currently supported objects.
+
+####
+`rect x y w h [cr=0] [cx=True] [cy=True]`
+
+     x: x position
+     y: y position
+     w: width
+     h: height
+    cr: optional, Corner radius, default=0
+    cx: optional, Center x.  the x position denotes the center of the rectangle.
+        accepts t, T, 1, or other true-like values.
+    cy: optional, Center y.  the y position denotes the center of the rectangle.
+
+#### outline
+`rect w h`
+
+    w: width
+    h: height
+
+`outline` has a special meaning: You can create multiple panel outlines with one command.
+This has the effect of making it easy to manage all the holes on all the sides of
+your boxes.
+
+#### circle
+`circle x y r`
+
+    x: x position
+    y: y position
+    r: radius
+
+#### mountinghole
+mountinghole x y d_shaft [d_head=0] [angle=0]
+
+          x: x position
+          y: y position
+    d_shaft: diameter of the shaft part of the mounting hole
+     d_head: optional. diameter of the head
+      angle: optional. angle of the mounting hole
+
+#### text
+`text x y size "some text" [angle=0] [align=bottom|left]`
+
+        x: x position
+        y: y position
+     size: size, in mm
+     text: text to render.  This *must* be in quotation marks
+    angle: angle (in degrees)
+    align: string with combinations of (top|middle|bottom) and (left|center|right),
+           separated by '|'.  Default is 'bottom|left'
+
+
+
+#### nema
+`nema x y size [screwhole_size=0]`
+
+        x: x position (center of shaft)
+        y: y position (center of shaft)
+     size: nema size.  One of [8, 11, 14, 16, 17, 23, 24, 34, 42]
+    screw: screw size, in mm.  Optional.  Default=0, which means the default size
+&lt;/md-block&gt;
+    
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes FrontPanel --burn 0.15 --labels 1 --reference 0
+Command line short: boxes FrontPanel --burn --reference
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 35.950 112.000 H 135.950 V 12.000 H 35.950 V 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <path d="M 36.300 112.000 C 36.300 112.067 36.281 112.133 36.244 112.189 C 36.208 112.246 36.156 112.290 36.095 112.318 C 36.034 112.346 35.967 112.356 35.900 112.346 C 35.834 112.337 35.772 112.308 35.721 112.265 C 35.670 112.221 35.633 112.163 35.614 112.099 C 35.595 112.034 35.595 111.966 35.614 111.901 C 35.633 111.837 35.670 111.779 35.721 111.735 C 35.772 111.692 35.834 111.663 35.900 111.654 C 35.967 111.644 36.034 111.654 36.095 111.682 C 36.156 111.710 36.208 111.754 36.244 111.811 C 36.281 111.867 36.300 111.933 36.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 35.950 110.000 )">1</text>
+  <path d="M 136.300 112.000 C 136.300 112.067 136.281 112.133 136.244 112.189 C 136.208 112.246 136.156 112.290 136.095 112.318 C 136.034 112.346 135.967 112.356 135.900 112.346 C 135.834 112.337 135.772 112.308 135.721 112.265 C 135.670 112.221 135.633 112.163 135.614 112.099 C 135.595 112.034 135.595 111.966 135.614 111.901 C 135.633 111.837 135.670 111.779 135.721 111.735 C 135.772 111.692 135.834 111.663 135.900 111.654 C 135.967 111.644 136.034 111.654 136.095 111.682 C 136.156 111.710 136.208 111.754 136.244 111.811 C 136.281 111.867 136.300 111.933 136.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 135.950 110.000 )">2</text>
+  <path d="M 136.300 12.000 C 136.300 12.067 136.281 12.133 136.244 12.189 C 136.208 12.246 136.156 12.290 136.095 12.318 C 136.034 12.346 135.967 12.356 135.900 12.346 C 135.834 12.337 135.772 12.308 135.721 12.265 C 135.670 12.221 135.633 12.163 135.614 12.099 C 135.595 12.034 135.595 11.966 135.614 11.901 C 135.633 11.837 135.670 11.779 135.721 11.735 C 135.772 11.692 135.834 11.663 135.900 11.654 C 135.967 11.644 136.034 11.654 136.095 11.682 C 136.156 11.710 136.208 11.754 136.244 11.811 C 136.281 11.867 136.300 11.933 136.300 12.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 135.950 10.000 )">3</text>
+  <path d="M 36.300 12.000 C 36.300 12.067 36.281 12.133 36.244 12.189 C 36.208 12.246 36.156 12.290 36.095 12.318 C 36.034 12.346 35.967 12.356 35.900 12.346 C 35.834 12.337 35.772 12.308 35.721 12.265 C 35.670 12.221 35.633 12.163 35.614 12.099 C 35.595 12.034 35.595 11.966 35.614 11.901 C 35.633 11.837 35.670 11.779 35.721 11.735 C 35.772 11.692 35.834 11.663 35.900 11.654 C 35.967 11.644 36.034 11.654 36.095 11.682 C 36.156 11.710 36.208 11.754 36.244 11.811 C 36.281 11.867 36.300 11.933 36.300 12.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 35.950 10.000 )">4</text>
+  <path d="M 36.300 112.000 C 36.300 112.067 36.281 112.133 36.244 112.189 C 36.208 112.246 36.156 112.290 36.095 112.318 C 36.034 112.346 35.967 112.356 35.900 112.346 C 35.834 112.337 35.772 112.308 35.721 112.265 C 35.670 112.221 35.633 112.163 35.614 112.099 C 35.595 112.034 35.595 111.966 35.614 111.901 C 35.633 111.837 35.670 111.779 35.721 111.735 C 35.772 111.692 35.834 111.663 35.900 111.654 C 35.967 111.644 36.034 111.654 36.095 111.682 C 36.156 111.710 36.208 111.754 36.244 111.811 C 36.281 111.867 36.300 111.933 36.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 35.950 110.000 )">5</text>
+  <path d="M 85.950 51.850 H 48.950 C 48.450 51.850 47.958 51.718 47.525 51.468 C 47.092 51.218 46.732 50.858 46.482 50.425 C 46.232 49.992 46.100 49.500 46.100 49.000 V 25.000 C 46.100 24.500 46.232 24.008 46.482 23.575 C 46.732 23.142 47.092 22.782 47.525 22.532 C 47.958 22.282 48.450 22.150 48.950 22.150 H 122.950 C 123.450 22.150 123.942 22.282 124.375 22.532 C 124.808 22.782 125.168 23.142 125.418 23.575 C 125.668 24.008 125.800 24.500 125.800 25.000 V 49.000 C 125.800 49.500 125.668 49.992 125.418 50.425 C 125.168 50.858 124.808 51.218 124.375 51.468 C 123.942 51.718 123.450 51.850 122.950 51.850 H 85.950 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="7.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 85.950 14.000 )">Super Front Panel With Buttons!</text>
+  <path d="M 49.300 67.000 C 49.300 67.642 49.115 68.271 48.768 68.811 C 48.421 69.351 47.926 69.780 47.342 70.047 C 46.757 70.314 46.109 70.407 45.473 70.316 C 44.838 70.225 44.242 69.952 43.756 69.532 C 43.271 69.111 42.917 68.560 42.736 67.944 C 42.555 67.328 42.555 66.672 42.736 66.056 C 42.917 65.440 43.271 64.889 43.756 64.468 C 44.242 64.048 44.838 63.775 45.473 63.684 C 46.109 63.593 46.757 63.686 47.342 63.953 C 47.926 64.220 48.421 64.649 48.768 65.189 C 49.115 65.729 49.300 66.358 49.300 67.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 69.300 67.000 C 69.300 67.642 69.115 68.271 68.768 68.811 C 68.421 69.351 67.926 69.780 67.342 70.047 C 66.757 70.314 66.109 70.407 65.473 70.316 C 64.838 70.225 64.242 69.952 63.756 69.532 C 63.271 69.111 62.917 68.560 62.736 67.944 C 62.555 67.328 62.555 66.672 62.736 66.056 C 62.917 65.440 63.271 64.889 63.756 64.468 C 64.242 64.048 64.838 63.775 65.473 63.684 C 66.109 63.593 66.757 63.686 67.342 63.953 C 67.926 64.220 68.421 64.649 68.768 65.189 C 69.115 65.729 69.300 66.358 69.300 67.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 89.300 67.000 C 89.300 67.642 89.115 68.271 88.768 68.811 C 88.421 69.351 87.926 69.780 87.342 70.047 C 86.757 70.314 86.109 70.407 85.473 70.316 C 84.838 70.225 84.242 69.952 83.756 69.532 C 83.271 69.111 82.917 68.560 82.736 67.944 C 82.555 67.328 82.555 66.672 82.736 66.056 C 82.917 65.440 83.271 64.889 83.756 64.468 C 84.242 64.048 84.838 63.775 85.473 63.684 C 86.109 63.593 86.757 63.686 87.342 63.953 C 87.926 64.220 88.421 64.649 88.768 65.189 C 89.115 65.729 89.300 66.358 89.300 67.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 109.300 67.000 C 109.300 67.642 109.115 68.271 108.768 68.811 C 108.421 69.351 107.926 69.780 107.342 70.047 C 106.757 70.314 106.109 70.407 105.473 70.316 C 104.838 70.225 104.242 69.952 103.756 69.532 C 103.271 69.111 102.917 68.560 102.736 67.944 C 102.555 67.328 102.555 66.672 102.736 66.056 C 102.917 65.440 103.271 64.889 103.756 64.468 C 104.242 64.048 104.838 63.775 105.473 63.684 C 106.109 63.593 106.757 63.686 107.342 63.953 C 107.926 64.220 108.421 64.649 108.768 65.189 C 109.115 65.729 109.300 66.358 109.300 67.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 129.300 67.000 C 129.300 67.642 129.115 68.271 128.768 68.811 C 128.421 69.351 127.926 69.780 127.342 70.047 C 126.757 70.314 126.109 70.407 125.473 70.316 C 124.838 70.225 124.242 69.952 123.756 69.532 C 123.271 69.111 122.917 68.560 122.736 67.944 C 122.555 67.328 122.555 66.672 122.736 66.056 C 122.917 65.440 123.271 64.889 123.756 64.468 C 124.242 64.048 124.838 63.775 125.473 63.684 C 126.109 63.593 126.757 63.686 127.342 63.953 C 127.926 64.220 128.421 64.649 128.768 65.189 C 129.115 65.729 129.300 66.358 129.300 67.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 45.950 72.000 )">BTN_1</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( 0.000 -1.000 1.000 0.000 70.950 67.000 )">BTN_2</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( -1.000 0.000 -0.000 -1.000 85.950 62.000 )">BTN_3</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( 0.000 1.000 -1.000 0.000 100.950 67.000 )">BTN_4</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 125.950 65.500 )">5</text>
+  <path d="M 39.600 27.000 C 39.600 26.763 39.662 26.530 39.781 26.325 C 39.899 26.120 40.070 25.949 40.275 25.831 C 40.480 25.712 40.713 25.650 40.950 25.650 C 41.187 25.650 41.420 25.712 41.625 25.831 C 41.830 25.949 42.001 26.120 42.119 26.325 C 42.238 26.530 42.300 26.763 42.300 27.000 V 30.000 C 42.300 30.054 42.329 30.103 42.375 30.130 C 42.857 30.408 43.247 30.822 43.497 31.319 C 43.747 31.816 43.845 32.376 43.781 32.929 C 43.716 33.482 43.491 34.004 43.133 34.430 C 42.775 34.856 42.301 35.169 41.767 35.328 C 41.234 35.488 40.666 35.488 40.133 35.328 C 39.599 35.169 39.125 34.856 38.767 34.430 C 38.409 34.004 38.184 33.482 38.119 32.929 C 38.055 32.376 38.153 31.816 38.403 31.319 C 38.653 30.822 39.043 30.408 39.525 30.130 C 39.571 30.103 39.600 30.054 39.600 30.000 V 27.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 129.600 27.000 C 129.600 26.763 129.662 26.530 129.781 26.325 C 129.899 26.120 130.070 25.949 130.275 25.831 C 130.480 25.712 130.713 25.650 130.950 25.650 C 131.187 25.650 131.420 25.712 131.625 25.831 C 131.830 25.949 132.001 26.120 132.119 26.325 C 132.238 26.530 132.300 26.763 132.300 27.000 V 30.000 C 132.300 30.054 132.329 30.103 132.375 30.130 C 132.857 30.408 133.247 30.822 133.497 31.319 C 133.747 31.816 133.845 32.376 133.781 32.929 C 133.716 33.482 133.491 34.004 133.133 34.430 C 132.775 34.856 132.301 35.169 131.767 35.328 C 131.234 35.488 130.666 35.488 130.133 35.328 C 129.599 35.169 129.125 34.856 128.767 34.430 C 128.409 34.004 128.184 33.482 128.119 32.929 C 128.055 32.376 128.153 31.816 128.403 31.319 C 128.653 30.822 129.043 30.408 129.525 30.130 C 129.571 30.103 129.600 30.054 129.600 30.000 V 27.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 145.950 112.000 H 175.950 V 62.000 H 145.950 V 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <path d="M 146.300 112.000 C 146.300 112.067 146.281 112.133 146.244 112.189 C 146.208 112.246 146.156 112.290 146.095 112.318 C 146.034 112.346 145.967 112.356 145.900 112.346 C 145.834 112.337 145.772 112.308 145.721 112.265 C 145.670 112.221 145.633 112.163 145.614 112.099 C 145.595 112.034 145.595 111.966 145.614 111.901 C 145.633 111.837 145.670 111.779 145.721 111.735 C 145.772 111.692 145.834 111.663 145.900 111.654 C 145.967 111.644 146.034 111.654 146.095 111.682 C 146.156 111.710 146.208 111.754 146.244 111.811 C 146.281 111.867 146.300 111.933 146.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 145.950 110.000 )">1</text>
+  <path d="M 176.300 112.000 C 176.300 112.067 176.281 112.133 176.244 112.189 C 176.208 112.246 176.156 112.290 176.095 112.318 C 176.034 112.346 175.967 112.356 175.900 112.346 C 175.834 112.337 175.772 112.308 175.721 112.265 C 175.670 112.221 175.633 112.163 175.614 112.099 C 175.595 112.034 175.595 111.966 175.614 111.901 C 175.633 111.837 175.670 111.779 175.721 111.735 C 175.772 111.692 175.834 111.663 175.900 111.654 C 175.967 111.644 176.034 111.654 176.095 111.682 C 176.156 111.710 176.208 111.754 176.244 111.811 C 176.281 111.867 176.300 111.933 176.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 175.950 110.000 )">2</text>
+  <path d="M 176.300 62.000 C 176.300 62.067 176.281 62.133 176.244 62.189 C 176.208 62.246 176.156 62.290 176.095 62.318 C 176.034 62.346 175.967 62.356 175.900 62.346 C 175.834 62.337 175.772 62.308 175.721 62.265 C 175.670 62.221 175.633 62.163 175.614 62.099 C 175.595 62.034 175.595 61.966 175.614 61.901 C 175.633 61.837 175.670 61.779 175.721 61.735 C 175.772 61.692 175.834 61.663 175.900 61.654 C 175.967 61.644 176.034 61.654 176.095 61.682 C 176.156 61.710 176.208 61.754 176.244 61.811 C 176.281 61.867 176.300 61.933 176.300 62.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 175.950 60.000 )">3</text>
+  <path d="M 146.300 62.000 C 146.300 62.067 146.281 62.133 146.244 62.189 C 146.208 62.246 146.156 62.290 146.095 62.318 C 146.034 62.346 145.967 62.356 145.900 62.346 C 145.834 62.337 145.772 62.308 145.721 62.265 C 145.670 62.221 145.633 62.163 145.614 62.099 C 145.595 62.034 145.595 61.966 145.614 61.901 C 145.633 61.837 145.670 61.779 145.721 61.735 C 145.772 61.692 145.834 61.663 145.900 61.654 C 145.967 61.644 146.034 61.654 146.095 61.682 C 146.156 61.710 146.208 61.754 146.244 61.811 C 146.281 61.867 146.300 61.933 146.300 62.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 145.950 60.000 )">4</text>
+  <path d="M 146.300 112.000 C 146.300 112.067 146.281 112.133 146.244 112.189 C 146.208 112.246 146.156 112.290 146.095 112.318 C 146.034 112.346 145.967 112.356 145.900 112.346 C 145.834 112.337 145.772 112.308 145.721 112.265 C 145.670 112.221 145.633 112.163 145.614 112.099 C 145.595 112.034 145.595 111.966 145.614 111.901 C 145.633 111.837 145.670 111.779 145.721 111.735 C 145.772 111.692 145.834 111.663 145.900 111.654 C 145.967 111.644 146.034 111.654 146.095 111.682 C 146.156 111.710 146.208 111.754 146.244 111.811 C 146.281 111.867 146.300 111.933 146.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 145.950 110.000 )">5</text>
+  <path d="M 160.950 94.350 H 154.450 C 154.301 94.350 154.154 94.311 154.025 94.236 C 153.896 94.162 153.788 94.054 153.714 93.925 C 153.639 93.796 153.600 93.649 153.600 93.500 V 80.500 C 153.600 80.351 153.639 80.204 153.714 80.075 C 153.788 79.946 153.896 79.838 154.025 79.764 C 154.154 79.689 154.301 79.650 154.450 79.650 H 167.450 C 167.599 79.650 167.746 79.689 167.875 79.764 C 168.004 79.838 168.112 79.946 168.186 80.075 C 168.261 80.204 168.300 80.351 168.300 80.500 V 93.500 C 168.300 93.649 168.261 93.796 168.186 93.925 C 168.112 94.054 168.004 94.162 167.875 94.236 C 167.746 94.311 167.599 94.350 167.450 94.350 H 160.950 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 160.950 84.000 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( 0.707 -0.707 0.707 0.707 158.829 84.879 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( 0.000 -1.000 1.000 0.000 157.950 87.000 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( -0.707 -0.707 0.707 -0.707 158.829 89.121 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( -1.000 0.000 -0.000 -1.000 160.950 90.000 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( -0.707 0.707 -0.707 -0.707 163.071 89.121 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="3.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( 0.000 1.000 -1.000 0.000 163.950 87.000 )">__Fun!</text>
+  <text dominant-baseline="hanging" font-size="2.0px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(0,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 148.950 102.000 )">Another panel, for fun</text>
+  <path d="M 185.950 112.000 H 225.950 V 72.000 H 185.950 V 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <path d="M 186.300 112.000 C 186.300 112.067 186.281 112.133 186.244 112.189 C 186.208 112.246 186.156 112.290 186.095 112.318 C 186.034 112.346 185.967 112.356 185.900 112.346 C 185.834 112.337 185.772 112.308 185.721 112.265 C 185.670 112.221 185.633 112.163 185.614 112.099 C 185.595 112.034 185.595 111.966 185.614 111.901 C 185.633 111.837 185.670 111.779 185.721 111.735 C 185.772 111.692 185.834 111.663 185.900 111.654 C 185.967 111.644 186.034 111.654 186.095 111.682 C 186.156 111.710 186.208 111.754 186.244 111.811 C 186.281 111.867 186.300 111.933 186.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 185.950 110.000 )">1</text>
+  <path d="M 226.300 112.000 C 226.300 112.067 226.281 112.133 226.244 112.189 C 226.208 112.246 226.156 112.290 226.095 112.318 C 226.034 112.346 225.967 112.356 225.900 112.346 C 225.834 112.337 225.772 112.308 225.721 112.265 C 225.670 112.221 225.633 112.163 225.614 112.099 C 225.595 112.034 225.595 111.966 225.614 111.901 C 225.633 111.837 225.670 111.779 225.721 111.735 C 225.772 111.692 225.834 111.663 225.900 111.654 C 225.967 111.644 226.034 111.654 226.095 111.682 C 226.156 111.710 226.208 111.754 226.244 111.811 C 226.281 111.867 226.300 111.933 226.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 225.950 110.000 )">2</text>
+  <path d="M 226.300 72.000 C 226.300 72.067 226.281 72.133 226.244 72.189 C 226.208 72.246 226.156 72.290 226.095 72.318 C 226.034 72.346 225.967 72.356 225.900 72.346 C 225.834 72.337 225.772 72.308 225.721 72.265 C 225.670 72.221 225.633 72.163 225.614 72.099 C 225.595 72.034 225.595 71.966 225.614 71.901 C 225.633 71.837 225.670 71.779 225.721 71.735 C 225.772 71.692 225.834 71.663 225.900 71.654 C 225.967 71.644 226.034 71.654 226.095 71.682 C 226.156 71.710 226.208 71.754 226.244 71.811 C 226.281 71.867 226.300 71.933 226.300 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 225.950 70.000 )">3</text>
+  <path d="M 186.300 72.000 C 186.300 72.067 186.281 72.133 186.244 72.189 C 186.208 72.246 186.156 72.290 186.095 72.318 C 186.034 72.346 185.967 72.356 185.900 72.346 C 185.834 72.337 185.772 72.308 185.721 72.265 C 185.670 72.221 185.633 72.163 185.614 72.099 C 185.595 72.034 185.595 71.966 185.614 71.901 C 185.633 71.837 185.670 71.779 185.721 71.735 C 185.772 71.692 185.834 71.663 185.900 71.654 C 185.967 71.644 186.034 71.654 186.095 71.682 C 186.156 71.710 186.208 71.754 186.244 71.811 C 186.281 71.867 186.300 71.933 186.300 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 185.950 70.000 )">4</text>
+  <path d="M 186.300 112.000 C 186.300 112.067 186.281 112.133 186.244 112.189 C 186.208 112.246 186.156 112.290 186.095 112.318 C 186.034 112.346 185.967 112.356 185.900 112.346 C 185.834 112.337 185.772 112.308 185.721 112.265 C 185.670 112.221 185.633 112.163 185.614 112.099 C 185.595 112.034 185.595 111.966 185.614 111.901 C 185.633 111.837 185.670 111.779 185.721 111.735 C 185.772 111.692 185.834 111.663 185.900 111.654 C 185.967 111.644 186.034 111.654 186.095 111.682 C 186.156 111.710 186.208 111.754 186.244 111.811 C 186.281 111.867 186.300 111.933 186.300 112.000 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 185.950 110.000 )">5</text>
+  <path d="M 216.800 92.000 C 216.800 94.080 216.202 96.116 215.078 97.866 C 213.953 99.616 212.349 101.005 210.457 101.870 C 208.565 102.734 206.465 103.036 204.406 102.740 C 202.347 102.444 200.417 101.562 198.845 100.200 C 197.273 98.838 196.126 97.053 195.540 95.057 C 194.953 93.061 194.953 90.939 195.540 88.943 C 196.126 86.947 197.273 85.162 198.845 83.800 C 200.417 82.438 202.347 81.556 204.406 81.260 C 206.465 80.964 208.565 81.266 210.457 82.130 C 212.349 82.995 213.953 84.384 215.078 86.134 C 216.202 87.884 216.800 89.920 216.800 92.000 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 192.300 107.500 C 192.300 107.855 192.198 108.202 192.006 108.500 C 191.815 108.799 191.541 109.035 191.219 109.183 C 190.896 109.330 190.538 109.382 190.187 109.331 C 189.836 109.281 189.507 109.130 189.239 108.898 C 188.970 108.666 188.775 108.361 188.675 108.021 C 188.575 107.681 188.575 107.319 188.675 106.979 C 188.775 106.639 188.970 106.334 189.239 106.102 C 189.507 105.870 189.836 105.719 190.187 105.669 C 190.538 105.618 190.896 105.670 191.219 105.817 C 191.541 105.965 191.815 106.201 192.006 106.500 C 192.198 106.798 192.300 107.145 192.300 107.500 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 192.300 76.500 C 192.300 76.855 192.198 77.202 192.006 77.500 C 191.815 77.799 191.541 78.035 191.219 78.183 C 190.896 78.330 190.538 78.382 190.187 78.331 C 189.836 78.281 189.507 78.130 189.239 77.898 C 188.970 77.666 188.775 77.361 188.675 77.021 C 188.575 76.681 188.575 76.319 188.675 75.979 C 188.775 75.639 188.970 75.334 189.239 75.102 C 189.507 74.870 189.836 74.719 190.187 74.669 C 190.538 74.618 190.896 74.670 191.219 74.817 C 191.541 74.965 191.815 75.201 192.006 75.500 C 192.198 75.798 192.300 76.145 192.300 76.500 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 223.300 107.500 C 223.300 107.855 223.198 108.202 223.006 108.500 C 222.815 108.799 222.541 109.035 222.219 109.183 C 221.896 109.330 221.538 109.382 221.187 109.331 C 220.836 109.281 220.507 109.130 220.239 108.898 C 219.970 108.666 219.775 108.361 219.675 108.021 C 219.575 107.681 219.575 107.319 219.675 106.979 C 219.775 106.639 219.970 106.334 220.239 106.102 C 220.507 105.870 220.836 105.719 221.187 105.669 C 221.538 105.618 221.896 105.670 222.219 105.817 C 222.541 105.965 222.815 106.201 223.006 106.500 C 223.198 106.798 223.300 107.145 223.300 107.500 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 223.300 76.500 C 223.300 76.855 223.198 77.202 223.006 77.500 C 222.815 77.799 222.541 78.035 222.219 78.183 C 221.896 78.330 221.538 78.382 221.187 78.331 C 220.836 78.281 220.507 78.130 220.239 77.898 C 219.970 77.666 219.775 77.361 219.675 77.021 C 219.575 76.681 219.575 76.319 219.675 75.979 C 219.775 75.639 219.970 75.334 220.239 75.102 C 220.507 74.870 220.836 74.719 221.187 74.669 C 221.538 74.618 221.896 74.670 222.219 74.817 C 222.541 74.965 222.815 75.201 223.006 75.500 C 223.198 75.798 223.300 76.145 223.300 76.500 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+</g>
+</svg>
