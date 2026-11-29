@@ -1,0 +1,64 @@
+# Porting progress: the remaining boxes.py generators
+
+Working notes for an in-flight job. Delete this file once every branch below is
+merged and PORTING.md §9 is rewritten.
+
+The plan: port the 52 stable boxes.py generators that have no port yet, and
+skip the 8 that boxes.py marks Unstable or hides from its own web UI (Castle,
+OrganPipe, Planetary2, Platonic, Rotary, Silverware, Lamp, JigsawPuzzle). The
+full plan is at
+`~/.claude/plans/i-want-you-to-purring-finch-of-ff4f48ea-762c-4136-8ad5-dc6fd813b9f8.md`.
+
+- **Base branch:** `port-remaining-generators`. Phase 0 is done (`f73a598`):
+  synced to boxes.py `9ae1b7a`, the reference venv needs `affine>=3`, and
+  every golden regenerates byte-identical.
+- **Agent branches:** `port/*`, one git worktree each under
+  `.claude/worktrees/agent-*`. Each worktree symlinks `node_modules` and
+  `.venv-ref` from the main checkout.
+- **Commits marked `WIP:`** were committed by hand after the agents stopped.
+  Typecheck and golden tests pass on them, but nobody has run the full
+  `npm test`.
+
+## Branch status (2026-11-30)
+
+| Branch | Done (committed) | WIP commit (goldens pass) | Not started |
+|---|---|---|---|
+| `port/p1-small-a` | – | Arcade, BirdHouse, DiceTower, EngravingFrame, OttoLegs, OttoSoles, SideHingeBox. **upstream.json entries are missing** | – |
+| `port/p1-small-b` | BeeQueenCage, DinRailBox, SlidingLidBox, Shoe | – | HobbyCase, FatBallDispenser |
+| `port/p1-subclass` | Rack19Box, Rack10Box, SevenSegmentPattern, SevenSegmentClock, FilamentSpool, SideDoorHousing | – | Keypad and Atreus21 (need `src/lib/keyboard.ts`) |
+| `port/p1-large-a` | Shadowbox, StevensonScreenBox | – | PhotoFrame |
+| `port/p1-large-b` | – | Sphere | BeeQueenTransportBox |
+| `port/p2-parts` | roundKnob, wavyKnob, concaveKnob and nutHole engine pieces; WavyKnob, ConcaveKnob, PoleHook | CoinBankSafe | – |
+| `port/p3-hinges` | – | `edges/hinge.ts` (iIjJkK), `chesthinge.ts` (oOpPqQ), `cabinethinge.ts` (uUvV); `i`/`k`/`v` tops on UniversalBox, with goldens; `gen-golden.py` maps the `hinge_`/`chesthinge_`/`cabinethinge_` keys; edge glyphs and names | The chest hinge has no golden yet; `hexHolesCircle`; back-filling the other `top_edge` boxes; all 7 generators (Ramp, NightLightBox, DiceBox, IntegratedHingeBox, PirateChest, OttoBody, HingeBox) |
+| `port/p5-mech` | NEMA, showBorderPoly and flex2D engine pieces; NemaMount, NemaPattern, FlexTest2, Pulley (`src/lib/pulley.ts`) | – | FrontPanel; RobotArm (servos.py and robot.py) |
+| `port/p5-fillholes` | – | A start on `src/lib/geom/polygon.ts`, plus scratch `test/_probe*.test.ts` to delete | fillHoles itself; FillTest, HolePattern, CanStorage |
+
+`port/p5-mech` has a commit, "Accept a hole pattern's inner cuts as its
+default rendering", that touches shared test code. Review it before merging.
+
+## Still to come after these branches
+
+- **Wave 2, Phase 4** (needs p2-parts and p3-hinges merged first): the
+  SlideOnLid (`lLmMnN`) and Click (`cC`) edges; `L`/`c` tops back-filled;
+  `addTopEdgeSettings`; then RoyalGame, SmallPartsTray2, UBox, and Kamishibai
+  last.
+- **Wave 3, Phase 6:** the RackEdge `R`, then AllEdges and TriangularWall,
+  and RectangularWall's edge choices widened to match.
+- **At the end:** rewrite PORTING.md §9. Its claim about what is left is
+  wrong, its "Not ported" list is stale (it still lists Grooved), and the 8
+  skips need their reasons recorded.
+
+## Merging
+
+- Conflicts will land in `registry.ts`, `test/golden.cases.json`,
+  `scripts/upstream.json`, `boxes.ts` `buildObjects`, and `scripts/gen-golden.py`.
+  All of these are append-style.
+- p5-mech and p5-fillholes both add `showBorderPoly`, so keep one.
+- After each merge, run `./scripts/gen-golden.sh && npm test && npm run check`.
+
+## Resuming
+
+Run **at most two or three agents at once**: nine in parallel burned through
+the usage limit. For each one, point it at its worktree and this file, and tell
+it to carry on from its branch's last commit. Merge each branch into
+`port-remaining-generators` as it finishes, before starting the next.
