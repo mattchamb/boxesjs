@@ -8422,5 +8422,523 @@
       "length5": 40,
       "servo5b": "Servo9g"
     }
+  },
+  {
+    "name": "ref_universalbox_slideonlid_L",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_slideonlid_L_options_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "L",
+      "vertical_edges": "finger holes",
+      "slideonlid_spring": "left",
+      "slideonlid_second_pin": false,
+      "slideonlid_hole_width": 20,
+      "slideonlid_edge_width": 1.5,
+      "slideonlid_play": 0.1,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_slideonlid_L_right_nopin",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 50,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "slideonlid_spring": "right",
+      "slideonlid_second_pin": false,
+      "slideonlid_finger": 2.5,
+      "slideonlid_space": 1.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_slideonlid_L_nospring",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 50,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "slideonlid_spring": "none",
+      "slideonlid_surroundingspaces": 1,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_click_c",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "c",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_click_c_options_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "c",
+      "vertical_edges": "finger holes",
+      "click_depth": 4,
+      "click_angle": 8,
+      "click_bottom_radius": 0.2,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_slideonlid_L",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_click_c_labelled",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "c",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_basedbox_slideonlid_L",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "outside": true,
+      "top_edge": "L",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_basedbox_click_c",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "outside": true,
+      "top_edge": "c",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_slideonlid_L",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*2",
+      "sh": "50*2",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_click_c",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*2",
+      "sh": "50*2",
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "c",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "radius": 30,
+      "top_edge": "e",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_labelled",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 120,
+      "y": 80,
+      "h": 70,
+      "radius": 20,
+      "top_edge": "f",
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ubox_top_F",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 25,
+      "top_edge": "F",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_full_radius",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 60,
+      "h": 80,
+      "radius": 50,
+      "top_edge": "e",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_hinge_i",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "i",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_hinge_k_labelled",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "k",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ubox_cabinet_v",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "v",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_slideonlid_L",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "L",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_click_c",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "c",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_handle_t",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "t",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_stackable_S",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "S",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_lid_flat",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "e",
+      "lid_style": "flat",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_lid_chest_flex",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "e",
+      "lid_style": "chest",
+      "flex_distance": 0.6,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_royalgame",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 200,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_royalgame_labelled",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 200,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_royalgame_thick",
+    "generator": "royalgame",
+    "pythonClass": "RoyalGame",
+    "params": {
+      "x": 280,
+      "thickness": 4,
+      "burn": 0.15,
+      "fj_finger": 2.5,
+      "fj_space": 1.5
+    }
+  },
+  {
+    "name": "ref_smallpartstray2",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*3",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_labelled",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "40*2",
+      "sy": "60*2",
+      "h": 40,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_inside_thick",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "30:50",
+      "sy": "50:70",
+      "h": 45,
+      "hi": 35,
+      "outside": false,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_back_height",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*2",
+      "sy": "50*2",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "back_height": 20,
+      "radius": 10,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_handle_labelled",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*2",
+      "sy": "50*2",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "handle": true,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_single",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "80",
+      "sy": "60",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

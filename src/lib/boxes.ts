@@ -27,6 +27,8 @@ import { MountingSettings } from './edges/mounting';
 import { HingeSettings } from './edges/hinge';
 import { ChestHingeSettings } from './edges/chesthinge';
 import { CabinetHingeSettings } from './edges/cabinethinge';
+import { SlideOnLidSettings } from './edges/slideonlid';
+import { ClickSettings } from './edges/click';
 import { Lid, LidSettings } from './lids';
 import { HexHolesSettings, type HexHoleSkip } from './hexholes';
 import { Parts } from './parts';
@@ -239,6 +241,9 @@ export abstract class Boxes {
     new HingeSettings(t, true, this.settingsFor('Hinge')).edgeObjects(this);
     new ChestHingeSettings(t, true, this.settingsFor('ChestHinge')).edgeObjects(this);
     new CabinetHingeSettings(t, true, this.settingsFor('CabinetHinge')).edgeObjects(this);
+    // Slide-on and click-on lids
+    new SlideOnLidSettings(t, true, this.settingsFor('SlideOnLid')).edgeObjects(this);
+    new ClickSettings(t, true, this.settingsFor('Click')).edgeObjects(this);
 
     this.lidSettings = new LidSettings(t, true, this.settingsFor('Lid'));
     this.lidObj = new Lid(this, this.lidSettings);

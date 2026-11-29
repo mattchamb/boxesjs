@@ -5,9 +5,8 @@
  * left, back, right, front — plus which extra lid parts to draw. This keeps
  * that mapping in one place.
  *
- * Only the edge families this build ports appear here. Click-lids and slide-on
- * lids are absent rather than silently degraded, and the UI's choice list is
- * derived from `TOP_EDGE_CHOICES` so it can only offer what works.
+ * Only the edge families this build ports appear here, and the UI's choice
+ * list is derived from `TOP_EDGE_CHOICES` so it can only offer what works.
  */
 import type { Boxes, EdgeSpec } from './boxes';
 import { MOUNTING_SIDE, type MountingSettings } from './edges/mounting';
@@ -15,7 +14,7 @@ import type { HingeSettings } from './edges/hinge';
 import type { CabinetHingeEdge } from './edges/cabinethinge';
 
 /** Top edges this build supports, in menu order. */
-export const TOP_EDGE_CHOICES = 'efFhSikvtG';
+export const TOP_EDGE_CHOICES = 'efFhcSikvLtG';
 
 /** Bottom edges this build supports, in menu order. */
 export const BOTTOM_EDGE_CHOICES = 'Fhse';
@@ -37,6 +36,11 @@ export function topEdges(box: Boxes, topEdge: string): [EdgeSpec, EdgeSpec, Edge
     tb = 'j';
   } else if (base === 'k') {
     tl = tr = 'e';
+  } else if (base === 'L') {
+    // The lid slides in from the front, under rails on the sides.
+    tl = 'M';
+    tf = 'e';
+    tr = 'N';
   } else if (base === 'v') {
     tl = tr = tf = 'e';
   } else if (base === 't') {
@@ -66,10 +70,16 @@ export function isClosedTop(topEdge: string): boolean {
  * Returns false when the top edge needs no extra parts.
  */
 export function drawLid(box: Boxes, x: number, y: number, topEdge: string): boolean {
-  if (topEdge === 'f') {
+  // boxes.py passes the bottom's bed bolts to the click-on lid, but the click
+  // edges ignore them, so they are not taken here.
+  if (topEdge === 'c') {
+    box.rectangularWall(x, y, 'CCCC', { move: 'up', label: 'Top' });
+  } else if (topEdge === 'f') {
     box.rectangularWall(x, y, 'FFFF', { move: 'up', label: 'Top' });
   } else if ('FhŠ'.includes(topEdge)) {
     box.rectangularWall(x, y, 'ffff', { move: 'up', label: 'Top' });
+  } else if (topEdge === 'L') {
+    box.rectangularWall(x, y, 'Enlm', { move: 'up', label: 'Lid top' });
   } else if (topEdge === 'i') {
     box.rectangularWall(x, y, 'JeIE', { move: 'up', label: 'Lid top' });
   } else if (topEdge === 'k') {
@@ -95,4 +105,38 @@ export function drawLid(box: Boxes, x: number, y: number, topEdge: string): bool
     return false;
   }
   return true;
+}
+
+/** Per-family overrides, keyed by the setting's boxes.py name. */
+type FamilyOverrides = Record<string, number | string | boolean>;
+
+/** Form-key prefix of each settings family `addTopEdgeSettings` takes. */
+const TOP_EDGE_SETTING_PREFIXES = {
+  fingerjoint: 'fj_',
+  stackable: 'st_',
+  hinge: 'hinge_',
+  cabinethinge: 'cabinethinge_',
+  slideonlid: 'slideonlid_',
+  click: 'click_',
+  roundedtriangle: 'rt_',
+  mounting: 'mount_',
+  handle: 'he_',
+} as const;
+
+/**
+ * `_TopEdge.addTopEdgeSettings` (lids.py): a generator's own defaults for the
+ * settings families its top edges use. boxes.py registers each family with
+ * the overrides as argument defaults; here they become `paramDefaults` form
+ * keys (PORTING §5), so `addTopEdgeSettings({ fingerjoint: { surroundingspaces:
+ * 0.5 } })` reads exactly as the Python does.
+ */
+export function addTopEdgeSettings(
+  overrides: Partial<Record<keyof typeof TOP_EDGE_SETTING_PREFIXES, FamilyOverrides>> = {},
+): Record<string, number | string | boolean> {
+  const out: Record<string, number | string | boolean> = {};
+  for (const [family, values] of Object.entries(overrides)) {
+    const prefix = TOP_EDGE_SETTING_PREFIXES[family as keyof typeof TOP_EDGE_SETTING_PREFIXES];
+    for (const [k, v] of Object.entries(values ?? {})) out[prefix + k] = v;
+  }
+  return out;
 }

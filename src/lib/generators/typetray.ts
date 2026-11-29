@@ -18,11 +18,11 @@ import type { FingerJointSettings } from '../edges/fingerjoint';
 import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { SlottedEdge } from '../edges/slots';
 import { ETCHING } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
-import { BOTTOM_EDGE_CHOICES, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
+import { BOTTOM_EDGE_CHOICES, addTopEdgeSettings, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
 
 type FingerHolesMode = 'none' | 'inside-only' | 'front' | 'back' | 'front-and-back';
@@ -416,7 +416,10 @@ export const typeTray: GeneratorDef = {
   // them with no fingers at all, so this generator starts with a smaller one.
   // M4 rather than the shared M3: a bolted tray is a drawer carrying weight,
   // and in the 6 mm ply that suits one an M4 leaves plenty of wall either side.
-  paramDefaults: { fj_surroundingspaces: 0.5, rt_outset: 1, bolt_size: 'M4' },
+  paramDefaults: {
+    ...addTopEdgeSettings({ fingerjoint: { surroundingspaces: 0.5 }, roundedtriangle: { outset: 1 } }),
+    bolt_size: 'M4',
+  },
   params: [
     {
       key: 'sx',
@@ -470,6 +473,8 @@ export const typeTray: GeneratorDef = {
     ...LID_PARAMS,
     ...hingeParams(),
     ...cabinetHingeParams(),
+    ...slideOnLidParams(),
+    ...clickParams(),
     {
       key: 'fingerholes',
       kind: 'enum',

@@ -1044,6 +1044,24 @@
         "boxes/servos.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "ubox": {
+      "files": [
+        "boxes/generators/ubox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "royalgame": {
+      "files": [
+        "boxes/generators/royalgame.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "smallpartstray2": {
+      "files": [
+        "boxes/generators/smallpartstray2.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

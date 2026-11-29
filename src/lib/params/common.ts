@@ -1527,6 +1527,149 @@ export function cabinetHingeParams(uses: (v: ParamValues) => boolean = (v) => an
   ]);
 }
 
+/**
+ * Slide-on lid options (`slideonlid_*`, boxes.py's `SlideOnLid_*`), for
+ * `lLmMnN` edges. These are finger-joint settings of their own: the lid's back
+ * joint does not follow the box's finger joints.
+ */
+export function slideOnLidParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'lLmMnN')): ParamSpec[] {
+  return inSection('Slide-on lid', uses, [
+    {
+      key: 'slideonlid_spring',
+      kind: 'enum',
+      label: 'Locking springs',
+      default: 'both',
+      choices: [
+        { value: 'both', label: 'Both sides' },
+        { value: 'none', label: 'None' },
+        { value: 'left', label: 'Left only' },
+        { value: 'right', label: 'Right only' },
+      ],
+      group: 'top',
+      help: 'Springs cut into the lid that click into the side rails to hold it shut.',
+    },
+    {
+      key: 'slideonlid_second_pin',
+      kind: 'bool',
+      label: 'Second pin',
+      default: true,
+      group: 'top',
+      help: 'An extra pin on each side of the lid for better positioning.',
+    },
+    {
+      key: 'slideonlid_hole_width',
+      kind: 'number',
+      label: 'Finger hole width',
+      unit: 'mm',
+      default: 0,
+      min: 0,
+      max: 100,
+      step: 1,
+      // boxes.py declares the default as an int, so its argument parser takes nothing else.
+      integer: true,
+      group: 'top',
+      help: 'A finger grip in the middle of the lid’s back edge. 0 for none.',
+    },
+    {
+      key: 'slideonlid_edge_width',
+      kind: 'number',
+      label: 'Rail height',
+      unit: '× thickness',
+      default: 1.0,
+      min: 0.5,
+      max: 5,
+      step: 0.1,
+      group: 'top',
+      help: 'How far the sides stand above the lid, forming the rails it slides under.',
+    },
+    {
+      key: 'slideonlid_play',
+      kind: 'number',
+      label: 'Play',
+      unit: '× thickness',
+      default: 0.05,
+      min: 0,
+      max: 0.5,
+      step: 0.01,
+      group: 'top',
+      help: 'Slack between the lid and the rails, so it slides.',
+    },
+    {
+      key: 'slideonlid_finger',
+      kind: 'number',
+      label: 'Back finger width',
+      unit: '× thickness',
+      default: 3.0,
+      min: 0.5,
+      max: 10,
+      step: 0.1,
+      group: 'top',
+    },
+    {
+      key: 'slideonlid_space',
+      kind: 'number',
+      label: 'Back finger spacing',
+      unit: '× thickness',
+      default: 2.0,
+      min: 0.5,
+      max: 10,
+      step: 0.1,
+      group: 'top',
+    },
+    {
+      key: 'slideonlid_surroundingspaces',
+      kind: 'number',
+      label: 'Back edge margin',
+      unit: '× space',
+      default: 2.0,
+      min: 0,
+      max: 5,
+      step: 0.5,
+      group: 'top',
+    },
+  ]);
+}
+
+/** Click-on lid options (`click_*`, boxes.py's `Click_*`), for `cC` edges. */
+export function clickParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'cC')): ParamSpec[] {
+  return inSection('Click-on lid', uses, [
+    {
+      key: 'click_depth',
+      kind: 'number',
+      label: 'Hook length',
+      unit: '× thickness',
+      default: 3.0,
+      min: 1,
+      max: 10,
+      step: 0.1,
+      group: 'top',
+    },
+    {
+      key: 'click_angle',
+      kind: 'number',
+      label: 'Hook angle',
+      unit: '°',
+      default: 5.0,
+      min: 0,
+      max: 20,
+      step: 0.5,
+      group: 'top',
+      help: 'How far the hooks bend outward. More grips harder.',
+    },
+    {
+      key: 'click_bottom_radius',
+      kind: 'number',
+      label: 'Hook root radius',
+      unit: '× thickness',
+      default: 0.1,
+      min: 0,
+      max: 1,
+      step: 0.05,
+      group: 'top',
+    },
+  ]);
+}
+
 /** Split the flat form values into the engine configuration. */
 export function toBoxesConfig(values: ParamValues): BoxesConfig {
   const num = (k: string, d: number) => (typeof values[k] === 'number' ? (values[k] as number) : d);
@@ -1683,6 +1826,20 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
     hingeFamilies[family] = settings;
   }
 
+  // Slide-on and click-on lids, routed the same way.
+  const lidFamilies: Record<string, Record<string, number | string | boolean>> = {};
+  for (const [prefix, family, specs] of [
+    ['slideonlid_', 'SlideOnLid', slideOnLidParams()],
+    ['click_', 'Click', clickParams()],
+  ] as const) {
+    const keys = new Set(specs.map((s) => s.key));
+    const settings: Record<string, number | string | boolean> = {};
+    for (const [k, v] of Object.entries(values)) {
+      if (keys.has(k) && v !== undefined) settings[k.slice(prefix.length)] = v;
+    }
+    lidFamilies[family] = settings;
+  }
+
   const wedgedTenon: Record<string, number | string> = {};
   for (const [k, v] of Object.entries(values)) {
     if (k.startsWith('wt_') && v !== undefined && typeof v !== 'boolean') wedgedTenon[k.slice(3)] = v;
@@ -1713,6 +1870,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
       WedgedTenon: wedgedTenon,
       ...wallFamilies,
       ...hingeFamilies,
+      ...lidFamilies,
     },
   };
 }
