@@ -855,6 +855,19 @@
         "boxes/generators/shoe.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "shadowbox": {
+      "files": [
+        "boxes/generators/shadowbox.py",
+        "boxes/lids.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "stevensonscreenbox": {
+      "files": [
+        "boxes/generators/stevensonscreenbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

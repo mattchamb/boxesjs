@@ -6951,5 +6951,125 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_shadowbox",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {}
+  },
+  {
+    "name": "ref_shadowbox_labels",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "layers": 3,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_shadowbox_nojoinery",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "x": 150,
+      "y": 120,
+      "layers": 2,
+      "casejoinery": false,
+      "framewidth": 12,
+      "frameheight": 8,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_shadowbox_back_outset",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "layers": 2,
+      "back_edge": "E"
+    }
+  },
+  {
+    "name": "ref_shadowbox_back_fingers",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "layers": 2,
+      "back_edge": "f",
+      "dt_angle": 20,
+      "dt_size": 2,
+      "dt_depth": 1,
+      "dt_radius": 0.2
+    }
+  },
+  {
+    "name": "ref_shadowbox_back_slots",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "layers": 2,
+      "back_edge": "F",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_shadowbox_back_holes",
+    "generator": "shadowbox",
+    "pythonClass": "Shadowbox",
+    "params": {
+      "layers": 2,
+      "back_edge": "h",
+      "extraheight": 35
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {}
+  },
+  {
+    "name": "ref_stevensonscreenbox_labels",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_glued",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "roof_top": "glued",
+      "x": 140,
+      "y": 120,
+      "h": 160,
+      "bottom_width": 70,
+      "top_slope": 10
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_thick",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "x": 120,
+      "h": 130,
+      "top_slope": 3,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_stevensonscreenbox_glued_labels",
+    "generator": "stevensonscreenbox",
+    "pythonClass": "StevensonScreenBox",
+    "params": {
+      "roof_top": "glued",
+      "labels": true
+    }
   }
 ]
