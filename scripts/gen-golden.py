@@ -88,6 +88,10 @@ def main() -> int:
                 pass
             elif key.startswith("fj_"):
                 key = "FingerJoint_" + key[3:]
+            # BeeQueenTransportBox registers its LidSettings subclass under
+            # its own class name, so its lid settings carry that prefix.
+            elif key.startswith("lid_") and f"--{cls_name}Lid_{key[4:]}" in box.argparser._option_string_actions:
+                key = f"{cls_name}Lid_" + key[4:]
             elif key.startswith("lid_"):
                 key = "Lid_" + key[4:]
             elif key.startswith("rt_"):

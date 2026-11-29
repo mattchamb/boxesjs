@@ -60,7 +60,7 @@ export class LidSettings extends Settings {
 
 export class Lid {
   constructor(
-    private boxes: Boxes,
+    protected boxes: Boxes,
     public settings: LidSettings,
   ) {}
 
@@ -256,8 +256,11 @@ export class Lid {
     b.move(tw, th, move, false, label);
   }
 
-  /** Cuts the opening the handle passes through. */
-  private handleCallback(x: number, y: number): (() => void) | null {
+  /**
+   * Cuts the opening the handle passes through. Protected so a lid subclass
+   * can decorate the plates instead, as BeeQueenTransportBoxLid does.
+   */
+  protected handleCallback(x: number, y: number): (() => void) | null {
     const b = this.boxes;
     const t = b.thickness;
     const handle = this.settings.handle;
