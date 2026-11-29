@@ -175,6 +175,8 @@ import { nightLightBox } from './nightlightbox';
 import { hobbyCase } from './hobbycase';
 import { fatBallDispenser } from './fatballdispenser';
 import { photoFrame } from './photoframe';
+import { frontPanel } from './frontpanel';
+import { robotArm } from './robotarm';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -350,6 +352,8 @@ const DEFS: GeneratorDef[] = [
   hobbyCase,
   fatBallDispenser,
   photoFrame,
+  frontPanel,
+  robotArm,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

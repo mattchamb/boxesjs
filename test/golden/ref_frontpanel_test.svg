@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="101.49mm" viewBox="0.0 0.0 109.68 101.49" width="109.68mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+FrontPanel - Mounting Holes and cutouts for all your holy needs.
+
+
+
+<script type="module" src="https://md-block.verou.me/md-block.js"></script>
+<md-block>
+
+
+This will help you create font (and side and top) panels for your
+boxes that are pre-configured for all the bits and bobs you'd like to
+install
+
+    The layout can create several types of holes including rectangles,
+    circles and mounting holes.  The default shows an example layout with all
+    currently supported objects.
+
+####
+`rect x y w h [cr=0] [cx=True] [cy=True]`
+
+     x: x position
+     y: y position
+     w: width
+     h: height
+    cr: optional, Corner radius, default=0
+    cx: optional, Center x.  the x position denotes the center of the rectangle.
+        accepts t, T, 1, or other true-like values.
+    cy: optional, Center y.  the y position denotes the center of the rectangle.
+
+#### outline
+`rect w h`
+
+    w: width
+    h: height
+
+`outline` has a special meaning: You can create multiple panel outlines with one command.
+This has the effect of making it easy to manage all the holes on all the sides of
+your boxes.
+
+#### circle
+`circle x y r`
+
+    x: x position
+    y: y position
+    r: radius
+
+#### mountinghole
+mountinghole x y d_shaft [d_head=0] [angle=0]
+
+          x: x position
+          y: y position
+    d_shaft: diameter of the shaft part of the mounting hole
+     d_head: optional. diameter of the head
+      angle: optional. angle of the mounting hole
+
+#### text
+`text x y size "some text" [angle=0] [align=bottom|left]`
+
+        x: x position
+        y: y position
+     size: size, in mm
+     text: text to render.  This *must* be in quotation marks
+    angle: angle (in degrees)
+    align: string with combinations of (top|middle|bottom) and (left|center|right),
+           separated by '|'.  Default is 'bottom|left'
+
+
+
+#### nema
+`nema x y size [screwhole_size=0]`
+
+        x: x position (center of shaft)
+        y: y position (center of shaft)
+     size: nema size.  One of [8, 11, 14, 16, 17, 23, 24, 34, 42]
+    screw: screw size, in mm.  Optional.  Default=0, which means the default size
+</md-block>
+    
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes FrontPanel - -layout - -thickness - -reference - -labels
+-->
+<title>FrontPanel</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Holes - FrontPanel</dc:title>
+<dc:source>boxes FrontPanel --layout 'outline 60 60\nsquare 10 20 25 34\ncircle 10 20 40\n' --thickness 4 --reference 0 --labels 0</dc:source>
+<dc:description>Mounting Holes and cutouts for all your holy needs.
+
+
+&lt;script type="module" src="https://md-block.verou.me/md-block.js"&gt;&lt;/script&gt;
+&lt;md-block&gt;
+
+
+This will help you create font (and side and top) panels for your
+boxes that are pre-configured for all the bits and bobs you'd like to
+install
+
+    The layout can create several types of holes including rectangles,
+    circles and mounting holes.  The default shows an example layout with all
+    currently supported objects.
+
+####
+`rect x y w h [cr=0] [cx=True] [cy=True]`
+
+     x: x position
+     y: y position
+     w: width
+     h: height
+    cr: optional, Corner radius, default=0
+    cx: optional, Center x.  the x position denotes the center of the rectangle.
+        accepts t, T, 1, or other true-like values.
+    cy: optional, Center y.  the y position denotes the center of the rectangle.
+
+#### outline
+`rect w h`
+
+    w: width
+    h: height
+
+`outline` has a special meaning: You can create multiple panel outlines with one command.
+This has the effect of making it easy to manage all the holes on all the sides of
+your boxes.
+
+#### circle
+`circle x y r`
+
+    x: x position
+    y: y position
+    r: radius
+
+#### mountinghole
+mountinghole x y d_shaft [d_head=0] [angle=0]
+
+          x: x position
+          y: y position
+    d_shaft: diameter of the shaft part of the mounting hole
+     d_head: optional. diameter of the head
+      angle: optional. angle of the mounting hole
+
+#### text
+`text x y size "some text" [angle=0] [align=bottom|left]`
+
+        x: x position
+        y: y position
+     size: size, in mm
+     text: text to render.  This *must* be in quotation marks
+    angle: angle (in degrees)
+    align: string with combinations of (top|middle|bottom) and (left|center|right),
+           separated by '|'.  Default is 'bottom|left'
+
+
+
+#### nema
+`nema x y size [screwhole_size=0]`
+
+        x: x position (center of shaft)
+        y: y position (center of shaft)
+     size: nema size.  One of [8, 11, 14, 16, 17, 23, 24, 34, 42]
+    screw: screw size, in mm.  Optional.  Default=0, which means the default size
+&lt;/md-block&gt;
+    
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes FrontPanel --layout 'outline 60 60\nsquare 10 20 25 34\ncircle 10 20 40\n' --thickness 4 --reference 0 --labels 0
+Command line short: boxes FrontPanel --layout --thickness --reference --labels
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 38.284 72.000 H 98.284 V 12.000 H 38.284 V 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <path d="M 38.684 72.000 C 38.684 72.077 38.662 72.152 38.620 72.216 C 38.579 72.281 38.520 72.332 38.450 72.364 C 38.380 72.396 38.303 72.407 38.227 72.396 C 38.151 72.385 38.080 72.353 38.022 72.302 C 37.964 72.252 37.922 72.186 37.900 72.113 C 37.878 72.039 37.878 71.961 37.900 71.887 C 37.922 71.814 37.964 71.748 38.022 71.698 C 38.080 71.647 38.151 71.615 38.227 71.604 C 38.303 71.593 38.380 71.604 38.450 71.636 C 38.520 71.668 38.579 71.719 38.620 71.784 C 38.662 71.848 38.684 71.923 38.684 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 38.284 70.000 )">1</text>
+  <path d="M 98.684 72.000 C 98.684 72.077 98.662 72.152 98.620 72.216 C 98.579 72.281 98.520 72.332 98.450 72.364 C 98.380 72.396 98.303 72.407 98.227 72.396 C 98.151 72.385 98.080 72.353 98.022 72.302 C 97.964 72.252 97.922 72.186 97.900 72.113 C 97.878 72.039 97.878 71.961 97.900 71.887 C 97.922 71.814 97.964 71.748 98.022 71.698 C 98.080 71.647 98.151 71.615 98.227 71.604 C 98.303 71.593 98.380 71.604 98.450 71.636 C 98.520 71.668 98.579 71.719 98.620 71.784 C 98.662 71.848 98.684 71.923 98.684 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 98.284 70.000 )">2</text>
+  <path d="M 98.684 12.000 C 98.684 12.077 98.662 12.152 98.620 12.216 C 98.579 12.281 98.520 12.332 98.450 12.364 C 98.380 12.396 98.303 12.407 98.227 12.396 C 98.151 12.385 98.080 12.353 98.022 12.302 C 97.964 12.252 97.922 12.186 97.900 12.113 C 97.878 12.039 97.878 11.961 97.900 11.887 C 97.922 11.814 97.964 11.748 98.022 11.698 C 98.080 11.647 98.151 11.615 98.227 11.604 C 98.303 11.593 98.380 11.604 98.450 11.636 C 98.520 11.668 98.579 11.719 98.620 11.784 C 98.662 11.848 98.684 11.923 98.684 12.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 98.284 10.000 )">3</text>
+  <path d="M 38.684 12.000 C 38.684 12.077 38.662 12.152 38.620 12.216 C 38.579 12.281 38.520 12.332 38.450 12.364 C 38.380 12.396 38.303 12.407 38.227 12.396 C 38.151 12.385 38.080 12.353 38.022 12.302 C 37.964 12.252 37.922 12.186 37.900 12.113 C 37.878 12.039 37.878 11.961 37.900 11.887 C 37.922 11.814 37.964 11.748 38.022 11.698 C 38.080 11.647 38.151 11.615 38.227 11.604 C 38.303 11.593 38.380 11.604 38.450 11.636 C 38.520 11.668 38.579 11.719 38.620 11.784 C 38.662 11.848 38.684 11.923 38.684 12.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 38.284 10.000 )">4</text>
+  <path d="M 38.684 72.000 C 38.684 72.077 38.662 72.152 38.620 72.216 C 38.579 72.281 38.520 72.332 38.450 72.364 C 38.380 72.396 38.303 72.407 38.227 72.396 C 38.151 72.385 38.080 72.353 38.022 72.302 C 37.964 72.252 37.922 72.186 37.900 72.113 C 37.878 72.039 37.878 71.961 37.900 71.887 C 37.922 71.814 37.964 71.748 38.022 71.698 C 38.080 71.647 38.151 71.615 38.227 71.604 C 38.303 71.593 38.380 71.604 38.450 71.636 C 38.520 71.668 38.579 71.719 38.620 71.784 C 38.662 71.848 38.684 71.923 38.684 72.000 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+  <text dominant-baseline="hanging" font-size="2px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="left" transform="matrix( 1.000 0.000 0.000 1.000 38.284 70.000 )">5</text>
+  <path d="M 88.184 52.000 C 88.184 59.649 85.985 67.137 81.850 73.572 C 77.714 80.006 71.817 85.117 64.859 88.294 C 57.901 91.472 50.177 92.582 42.605 91.494 C 35.034 90.405 27.936 87.163 22.155 82.154 C 16.374 77.145 12.155 70.580 10.000 63.241 C 7.845 55.902 7.845 48.098 10.000 40.759 C 12.155 33.420 16.374 26.855 22.155 21.846 C 27.936 16.837 35.034 13.595 42.605 12.506 C 50.177 11.418 57.901 12.528 64.859 15.706 C 71.817 18.883 77.714 23.994 81.850 30.428 C 85.985 36.863 88.184 44.351 88.184 52.000 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+</g>
+</svg>
