@@ -6496,5 +6496,60 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_dicebox",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 18,
+      "outside": true,
+      "lidheight": 18,
+      "hex_hole_corner_radius": 5,
+      "magnet_diameter": 6,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_dicebox_plain_hinge",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 25,
+      "outside": false,
+      "lidheight": 20,
+      "hex_hole_corner_radius": 3,
+      "magnet_diameter": 8,
+      "chesthinge_finger_joints_on_box": false,
+      "chesthinge_finger_joints_on_lid": false,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_dicebox_labelled",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 110,
+      "y": 110,
+      "h": 20,
+      "outside": true,
+      "lidheight": 18,
+      "hex_hole_corner_radius": 5,
+      "magnet_diameter": 6,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]

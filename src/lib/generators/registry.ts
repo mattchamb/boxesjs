@@ -140,6 +140,7 @@ import { slimLightTrapVent } from './slimlighttrap';
 import { ramp } from './ramp';
 import { hingeBox } from './hingebox';
 import { integratedHingeBox } from './integratedhingebox';
+import { diceBox } from './dicebox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -278,6 +279,7 @@ const DEFS: GeneratorDef[] = [
   ramp,
   hingeBox,
   integratedHingeBox,
+  diceBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
