@@ -8314,5 +8314,192 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_ubox",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "radius": 30,
+      "top_edge": "e",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_labelled",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 120,
+      "y": 80,
+      "h": 70,
+      "radius": 20,
+      "top_edge": "f",
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ubox_top_F",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 25,
+      "top_edge": "F",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_full_radius",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 60,
+      "h": 80,
+      "radius": 50,
+      "top_edge": "e",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_hinge_i",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "i",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_hinge_k_labelled",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "k",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ubox_cabinet_v",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "v",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_slideonlid_L",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "L",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_click_c",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "c",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_handle_t",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "t",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_stackable_S",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "S",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_lid_flat",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "e",
+      "lid_style": "flat",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_lid_chest_flex",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "radius": 20,
+      "top_edge": "e",
+      "lid_style": "chest",
+      "flex_distance": 0.6,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

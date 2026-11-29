@@ -1012,6 +1012,12 @@
         "boxes/generators/nightlightbox.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "ubox": {
+      "files": [
+        "boxes/generators/ubox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
