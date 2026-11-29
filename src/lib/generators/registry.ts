@@ -145,6 +145,10 @@ import { wavyKnob } from './wavyknob';
 import { concaveKnob } from './concaveknob';
 import { poleHook } from './polehook';
 import { coinBankSafe } from './coinbanksafe';
+import { beeQueenCage } from './beequeencage';
+import { dinRailBox } from './dinrailbox';
+import { slidingLidBox } from './slidinglidbox';
+import { shoe } from './shoe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -288,6 +292,10 @@ const DEFS: GeneratorDef[] = [
   concaveKnob,
   poleHook,
   coinBankSafe,
+  beeQueenCage,
+  dinRailBox,
+  slidingLidBox,
+  shoe,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

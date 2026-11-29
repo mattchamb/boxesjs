@@ -6769,5 +6769,187 @@
       "thickness": 3,
       "burn": 0.05
     }
+  },
+  {
+    "name": "ref_beequeencage",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {}
+  },
+  {
+    "name": "ref_beequeencage_labels",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {
+      "x": 40,
+      "y": 30,
+      "h": 80,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_beequeencage_wide",
+    "generator": "beequeencage",
+    "pythonClass": "BeeQueenCage",
+    "params": {
+      "x": 50,
+      "y": 45,
+      "h": 60,
+      "outside": false,
+      "d": 20,
+      "holes_left": false,
+      "holes_back": false,
+      "BeeQueenCageWall_airhole_width": 4.2,
+      "BeeQueenCageWall_airhole_separation": 2,
+      "BeeQueenCageWall_radius": 0.5,
+      "BeeQueenCageWall_top_margin": 6,
+      "BeeQueenCageWall_bottom_margin": 15,
+      "BeeQueenCageWall_side_margin": 5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_dinrailbox",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {}
+  },
+  {
+    "name": "ref_dinrailbox_labels",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {
+      "x": 90,
+      "y": 110,
+      "h": 50,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_dinrailbox_offset",
+    "generator": "dinrailbox",
+    "pythonClass": "DinRailBox",
+    "params": {
+      "x": 60,
+      "y": 100,
+      "h": 45,
+      "rail_width": 15,
+      "rail_offset": 10,
+      "fj_surroundingspaces": 1.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_slidinglidbox",
+    "generator": "slidinglidbox",
+    "pythonClass": "SlidingLidBox",
+    "params": {}
+  },
+  {
+    "name": "ref_slidinglidbox_labels",
+    "generator": "slidinglidbox",
+    "pythonClass": "SlidingLidBox",
+    "params": {
+      "x": 80,
+      "y": 150,
+      "h": 50,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_slidinglidbox_lip",
+    "generator": "slidinglidbox",
+    "pythonClass": "SlidingLidBox",
+    "params": {
+      "x": 70,
+      "y": 120,
+      "h": 40,
+      "lid_type": "lip",
+      "bottom_edge": "h",
+      "outside": true,
+      "rail": 2,
+      "margin_t": 0.2,
+      "margin_s": 0.1,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_slidinglidbox_plain",
+    "generator": "slidinglidbox",
+    "pythonClass": "SlidingLidBox",
+    "params": {
+      "x": 90,
+      "y": 100,
+      "h": 50,
+      "lid_type": "none",
+      "bottom_edge": "s",
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_slidinglidbox_hole",
+    "generator": "slidinglidbox",
+    "pythonClass": "SlidingLidBox",
+    "params": {
+      "x": 100,
+      "y": 160,
+      "h": 45,
+      "hole_length": 50,
+      "hole_width": 15,
+      "hole_radius": 5,
+      "thickness": 5,
+      "burn": 0.2
+    }
+  },
+  {
+    "name": "ref_shoe",
+    "generator": "shoe",
+    "pythonClass": "Shoe",
+    "params": {}
+  },
+  {
+    "name": "ref_shoe_labels",
+    "generator": "shoe",
+    "pythonClass": "Shoe",
+    "params": {
+      "width": 70,
+      "length": 200,
+      "height": 110,
+      "frontheight": 40,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_shoe_flex",
+    "generator": "shoe",
+    "pythonClass": "Shoe",
+    "params": {
+      "width": 60,
+      "length": 160,
+      "height": 90,
+      "frontheight": 30,
+      "fronttop": 25,
+      "tophole": 60,
+      "radius": 20,
+      "flex_distance": 0.7,
+      "flex_connection": 1.5,
+      "flex_width": 4,
+      "flex_stretch": 1.1,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

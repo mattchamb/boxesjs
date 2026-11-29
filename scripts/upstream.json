@@ -831,6 +831,30 @@
         "boxes/parts.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "beequeencage": {
+      "files": [
+        "boxes/generators/beequeencage.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "dinrailbox": {
+      "files": [
+        "boxes/generators/dinrailbox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "slidinglidbox": {
+      "files": [
+        "boxes/generators/slidinglidbox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "shoe": {
+      "files": [
+        "boxes/generators/shoe.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

@@ -1399,6 +1399,8 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
     flex_distance: 'distance',
     flex_connection: 'connection',
     flex_width: 'width',
+    // Only generators that size a bent panel read it (Shoe); none offers it otherwise.
+    flex_stretch: 'stretch',
   };
   for (const [formKey, settingKey] of Object.entries(flexMap)) {
     const v = values[formKey];
