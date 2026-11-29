@@ -164,7 +164,8 @@ export const uBox: GeneratorDef = {
     },
     ...FLEX_PARAMS,
     ...HANDLE_PARAMS,
-    ...LID_PARAMS,
+    // The bent wall and a chest lid share the flex settings, offered once above.
+    ...LID_PARAMS.filter((spec) => !spec.key.startsWith('flex_')),
     ...hingeParams(),
     ...cabinetHingeParams(),
     ...slideOnLidParams(),
