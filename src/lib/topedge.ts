@@ -5,15 +5,17 @@
  * left, back, right, front — plus which extra lid parts to draw. This keeps
  * that mapping in one place.
  *
- * Only the edge families this build ports appear here. Hinges, click-lids and
- * slide-on lids are absent rather than silently degraded, and the UI's choice
- * list is derived from `TOP_EDGE_CHOICES` so it can only offer what works.
+ * Only the edge families this build ports appear here. Click-lids and slide-on
+ * lids are absent rather than silently degraded, and the UI's choice list is
+ * derived from `TOP_EDGE_CHOICES` so it can only offer what works.
  */
 import type { Boxes, EdgeSpec } from './boxes';
 import { MOUNTING_SIDE, type MountingSettings } from './edges/mounting';
+import type { HingeSettings } from './edges/hinge';
+import type { CabinetHingeEdge } from './edges/cabinethinge';
 
 /** Top edges this build supports, in menu order. */
-export const TOP_EDGE_CHOICES = 'efFhStG';
+export const TOP_EDGE_CHOICES = 'efFhSikvtG';
 
 /** Bottom edges this build supports, in menu order. */
 export const BOTTOM_EDGE_CHOICES = 'Fhse';
@@ -29,7 +31,15 @@ export function topEdges(box: Boxes, topEdge: string): [EdgeSpec, EdgeSpec, Edge
   let tr: EdgeSpec = base;
   let tf: EdgeSpec = base;
 
-  if (base === 't') {
+  if (base === 'i') {
+    // The lid is hinged at the back only; its eye is at the start of the back.
+    tl = tr = 'e';
+    tb = 'j';
+  } else if (base === 'k') {
+    tl = tr = 'e';
+  } else if (base === 'v') {
+    tl = tr = tf = 'e';
+  } else if (base === 't') {
     // The handle triangle only makes sense on the two long sides.
     tf = 'e';
     tb = 'e';
@@ -60,6 +70,24 @@ export function drawLid(box: Boxes, x: number, y: number, topEdge: string): bool
     box.rectangularWall(x, y, 'FFFF', { move: 'up', label: 'Top' });
   } else if ('FhŠ'.includes(topEdge)) {
     box.rectangularWall(x, y, 'ffff', { move: 'up', label: 'Top' });
+  } else if (topEdge === 'i') {
+    box.rectangularWall(x, y, 'JeIE', { move: 'up', label: 'Lid top' });
+  } else if (topEdge === 'k') {
+    // Two half lids, each hinged at one side, with a grip where they meet.
+    // boxes.py restores `outset` afterwards but leaves `grip_length` at five
+    // thicknesses, so anything drawn later with these edges keeps the grip.
+    const settings = box.edges['k']!.settings as HingeSettings;
+    const outset = settings.outset;
+    settings.setValues(box.thickness, true, { outset: true });
+    const lx = x / 2.0 - 0.1 * box.thickness;
+    settings.setValues(box.thickness, true, { grip_length: 5 });
+    box.rectangularWall(lx, y, 'IeJe', { move: 'right', label: 'Lid top left' });
+    box.rectangularWall(lx, y, 'IeJe', { move: 'mirror up', label: 'Lid top right' });
+    box.rectangularWall(lx, y, 'IeJe', { move: 'left only' });
+    settings.setValues(box.thickness, true, { outset });
+  } else if (topEdge === 'v') {
+    box.rectangularWall(x, y, 'VEEE', { move: 'up', label: 'Lid top' });
+    (box.edges['v'] as CabinetHingeEdge).parts('up');
   } else if (topEdge === 'E') {
     box.rectangularWall(x, y, 'EEEE', { move: 'up', label: 'Lid top' });
     box.rectangularWall(x, y, 'eeee', { move: 'up', label: 'Lid bottom' });

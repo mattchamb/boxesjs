@@ -6163,5 +6163,115 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_universalbox_hinge_i",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_i_inset_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "i",
+      "vertical_edges": "finger holes",
+      "hinge_outset": false,
+      "hinge_axle": 2.5,
+      "hinge_pinwidth": 0.4,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_k",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "k",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_k_grip_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 70,
+      "outside": false,
+      "bottom_edge": "s",
+      "top_edge": "k",
+      "vertical_edges": "finger joints",
+      "hinge_grip_percentage": 20,
+      "hinge_hingestrength": 2,
+      "hinge_grip_length": 2,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_cabinet_v",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "v",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_cabinet_v_outside_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 150,
+      "y": 100,
+      "h": 90,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "v",
+      "vertical_edges": "finger holes",
+      "cabinethinge_style": "outside",
+      "cabinethinge_hinges": 3,
+      "cabinethinge_eyes_per_hinge": 4,
+      "cabinethinge_eye": 2,
+      "cabinethinge_bore": 3.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]

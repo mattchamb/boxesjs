@@ -24,6 +24,9 @@ import { RoundedTriangleEdgeSettings } from './edges/roundedtriangle';
 import { HandleEdgeSettings } from './edges/handle';
 import { FlexEdge, FlexSettings } from './edges/flex';
 import { MountingSettings } from './edges/mounting';
+import { HingeSettings } from './edges/hinge';
+import { ChestHingeSettings } from './edges/chesthinge';
+import { CabinetHingeSettings } from './edges/cabinethinge';
 import { Lid, LidSettings } from './lids';
 import { HexHolesSettings, type HexHoleSkip } from './hexholes';
 import { Parts } from './parts';
@@ -232,6 +235,10 @@ export abstract class Boxes {
     new MountingSettings(t, true, this.settingsFor('Mounting')).edgeObjects(this);
     new HandleEdgeSettings(t, true, this.settingsFor('HandleEdge')).edgeObjects(this);
     this.addPart(new FlexEdge(this, new FlexSettings(t, true, this.settingsFor('Flex'))));
+    // Hinges
+    new HingeSettings(t, true, this.settingsFor('Hinge')).edgeObjects(this);
+    new ChestHingeSettings(t, true, this.settingsFor('ChestHinge')).edgeObjects(this);
+    new CabinetHingeSettings(t, true, this.settingsFor('CabinetHinge')).edgeObjects(this);
 
     this.lidSettings = new LidSettings(t, true, this.settingsFor('Lid'));
     this.lidObj = new Lid(this, this.lidSettings);

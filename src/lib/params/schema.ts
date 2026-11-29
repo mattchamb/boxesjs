@@ -156,6 +156,22 @@ export const EDGE_INFO: Record<string, { name: string; description: string }> = 
   t: { name: 'Triangle handle', description: 'Rounded triangular bump with a hole' },
   T: { name: 'Triangle handle + joint', description: 'Triangle handle on a joined edge' },
   G: { name: 'Mounting holes', description: 'Keyholes to hang the box on screws' },
+  i: { name: 'Hinged lid', description: 'A hinge eye at the start of the edge; as a top edge, a lid hinged at the back' },
+  I: { name: 'Hinge tongue', description: 'The lid’s slotted tongue for an `i` eye' },
+  j: { name: 'Hinge eye (end)', description: 'A hinge eye at the end of the edge' },
+  J: { name: 'Hinge tongue (end)', description: 'The lid’s slotted tongue for a `j` eye' },
+  k: { name: 'Split hinged lid', description: 'Hinge eyes at both ends; as a top edge, a lid in two halves hinged at the sides' },
+  K: { name: 'Hinge tongue (both ends)', description: 'The lid’s slotted tongues for a `k` edge' },
+  o: { name: 'Chest hinge', description: 'A knuckle with a hole for the lid’s pin, at the start' },
+  O: { name: 'Chest hinge (end)', description: 'A knuckle with a hole for the lid’s pin, at the end' },
+  p: { name: 'Chest hinge hook', description: 'The lid side’s hook round an `o` knuckle' },
+  P: { name: 'Chest hinge hook (end)', description: 'The lid side’s hook round an `O` knuckle' },
+  q: { name: 'Chest hinge pins', description: 'The lid back’s pins for the knuckles' },
+  Q: { name: 'Chest hinge front', description: 'Straight, standing as tall as the knuckles' },
+  u: { name: 'Cabinet hinge', description: 'Slots for loose hinge eyes on a metal pin' },
+  U: { name: 'Cabinet hinge (lid)', description: 'The lid’s slots for a `u` edge’s eyes' },
+  v: { name: 'Cabinet-hinged lid', description: 'Cabinet hinge for a lid opening through 90°; as a top edge, a hinged lid' },
+  V: { name: 'Cabinet hinge (90° lid)', description: 'The lid’s slots for a `v` edge’s eyes' },
 };
 
 export function edgeName(char: string): string {
