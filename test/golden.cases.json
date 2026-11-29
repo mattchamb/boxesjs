@@ -8940,5 +8940,171 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_kamishibai",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "thickness": 5,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_labelled",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_kamishibai_slide",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "FrontCoverStyle": "slide-on lid",
+      "FrontExtraDepth": 1,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_threepart",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "FrontCoverStyle": "three-part lid, hinges not provided",
+      "FrontExtraDepth": 0,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_threepart_depth",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "FrontCoverStyle": "three-part lid, hinges not provided",
+      "FrontExtraDepth": 3,
+      "LockScrewDiameter": 3,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_simple",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "FrontLockStyle": "simple",
+      "FrontExtraTopAndBottomLocks": false,
+      "FrontExtraDepth": 1,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_nolock",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "FrontLockStyle": "none",
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_screws",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "LockScrewDiameter": 3,
+      "HandleThickness": 3,
+      "HandleMargin": 1,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_screws_slide",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "LockScrewDiameter": 3,
+      "FrontCoverStyle": "slide-on lid",
+      "DoorFeetScrewLength": 0,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_screws_nofeet",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "LockScrewDiameter": 3,
+      "DoorFeetScrewLength": 0,
+      "LockScrewExtraFeetScewDiameter": 0,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_nohandle",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "HandleThickness": 0,
+      "BackExtraDepth": 2,
+      "thickness": 4,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_kamishibai_back0",
+    "generator": "kamishibai",
+    "pythonClass": "Kamishibai",
+    "params": {
+      "SheetWidth": 200,
+      "SheetHeight": 150,
+      "SheetsStackDepth": 25,
+      "BackExtraDepth": 0,
+      "HandleWidth": 0,
+      "thickness": 4,
+      "burn": 0.1
+    }
   }
 ]
