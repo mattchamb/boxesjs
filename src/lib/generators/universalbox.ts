@@ -14,7 +14,8 @@ import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { checkBolts } from '../edges/bolts';
 import { BoltsPolicy, type FingerJointSettings } from '../edges/fingerjoint';
 import { Color } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
+import type { HingeSettings } from '../edges/hinge';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, TOP_EDGE_CHOICES, drawLid, topEdges } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
@@ -99,7 +100,13 @@ class UniversalBox extends Boxes {
 
     // Dropping the widths of edges 1 and 6 runs the side joints past the top and
     // bottom edges, so the corners still close when those edges add height.
-    const ignoreWidths = [1, 6];
+    let ignoreWidths = [1, 6];
+    // A hinged lid sits between the walls. boxes.py switches the style only
+    // after sizing the box, so `outside` still allows for the outset eye.
+    if ('ik'.includes(this.o.topEdge)) {
+      (this.edges[this.o.topEdge]!.settings as HingeSettings).style = 'flush_inset';
+      ignoreWidths = [1, 3, 4, 6];
+    }
 
     this.savedContext(() => {
       this.rectangularWall(x, h, [b, sideedge, tf, sideedge], {
@@ -168,8 +175,9 @@ export const universalBox: GeneratorDef = {
     thumbnail: { top_edge: 't', bottom_edge: 's' },
   },
   // boxes.py widens the handle triangle by one thickness so it clears the side
-  // walls when the top edge is the carry handle.
-  paramDefaults: { rt_outset: 1 },
+  // walls when the top edge is the carry handle, and overlaps a hinged lid
+  // with the sides.
+  paramDefaults: { rt_outset: 1, hinge_outset: true },
   params: [
     { key: 'x', kind: 'length', label: 'Width', unit: 'mm', default: 100, min: 10, max: 1000, step: 1, group: 'dimensions' },
     { key: 'y', kind: 'length', label: 'Depth', unit: 'mm', default: 100, min: 10, max: 1000, step: 1, group: 'dimensions' },
@@ -207,6 +215,8 @@ export const universalBox: GeneratorDef = {
     },
     ...HANDLE_PARAMS,
     ...LID_PARAMS,
+    ...hingeParams(),
+    ...cabinetHingeParams(),
     assemblyParam(['bolts'], 'Only the bottom is bolted, so it comes off; the walls stay glued.'),
     ...BOLT_PARAMS,
   ],

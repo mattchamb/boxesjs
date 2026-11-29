@@ -16,7 +16,7 @@ import { checkBolts, shelfBolts, wallsBetween } from '../edges/bolts';
 import type { FingerJointSettings } from '../edges/fingerjoint';
 import { SlottedEdge } from '../edges/slots';
 import { tenonFootprints, wedgeClearance, type FaceRect } from '../edges/wedgedtenon';
-import { HANDLE_PARAMS, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, BOLT_PARAMS, assemblyParam } from '../params/common';
+import { HANDLE_PARAMS, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, BOLT_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
@@ -384,6 +384,8 @@ export const storageShelf: GeneratorDef = {
       help: 'Straight leaves the shelf open at the top. Finger joints close it with a panel; stackable with holes closes it and still takes the feet of a shelf stacked on it.',
     },
     ...HANDLE_PARAMS,
+    ...hingeParams(),
+    ...cabinetHingeParams(),
     // Shelf heights are scaled to fit the outside height, so the depth of the
     // stackable feet changes how much room the shelves actually get.
     ...STACKABLE_PARAMS,

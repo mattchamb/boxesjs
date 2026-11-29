@@ -7569,5 +7569,541 @@
       "diode_enable": true,
       "burn": 0.05
     }
+  },
+  {
+    "name": "ref_universalbox_hinge_i",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_i_inset_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "i",
+      "vertical_edges": "finger holes",
+      "hinge_outset": false,
+      "hinge_axle": 2.5,
+      "hinge_pinwidth": 0.4,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_k",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "k",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_hinge_k_grip_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 70,
+      "outside": false,
+      "bottom_edge": "s",
+      "top_edge": "k",
+      "vertical_edges": "finger joints",
+      "hinge_grip_percentage": 20,
+      "hinge_hingestrength": 2,
+      "hinge_grip_length": 2,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_cabinet_v",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "v",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_universalbox_cabinet_v_outside_labelled",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 150,
+      "y": 100,
+      "h": 90,
+      "outside": false,
+      "bottom_edge": "F",
+      "top_edge": "v",
+      "vertical_edges": "finger holes",
+      "cabinethinge_style": "outside",
+      "cabinethinge_hinges": 3,
+      "cabinethinge_eyes_per_hinge": 4,
+      "cabinethinge_eye": 2,
+      "cabinethinge_bore": 3.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_hinge_i",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_hinge_k_labelled",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "k",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_cabinet_v",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "v",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_basedbox_hinge_k",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "outside": true,
+      "top_edge": "k",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_hinge_i",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*2",
+      "sh": "50*2",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ramp",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "n": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ramp_ribs",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 200,
+      "y": 60,
+      "h": 150,
+      "n": 2,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_ramp_labelled",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 150,
+      "y": 80,
+      "h": 120,
+      "n": 1,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_hingebox",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "lidheight": 20,
+      "splitlid": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_hingebox_split",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": true,
+      "lidheight": 25,
+      "splitlid": 40,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_hingebox_outside_style_labelled",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 110,
+      "y": 80,
+      "h": 70,
+      "outside": false,
+      "lidheight": 20,
+      "splitlid": 30,
+      "cabinethinge_style": "outside",
+      "cabinethinge_hinges": 3,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_integratedhingebox",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "lidheight": 20,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_integratedhingebox_fingers",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 120,
+      "y": 80,
+      "h": 60,
+      "outside": false,
+      "lidheight": 30,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "chesthinge_pin_height": 2.5,
+      "chesthinge_play": 0.2,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_integratedhingebox_labelled",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 110,
+      "y": 90,
+      "h": 70,
+      "outside": true,
+      "lidheight": 25,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_dicebox",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 18,
+      "outside": true,
+      "lidheight": 18,
+      "hex_hole_corner_radius": 5,
+      "magnet_diameter": 6,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_dicebox_plain_hinge",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 25,
+      "outside": false,
+      "lidheight": 20,
+      "hex_hole_corner_radius": 3,
+      "magnet_diameter": 8,
+      "chesthinge_finger_joints_on_box": false,
+      "chesthinge_finger_joints_on_lid": false,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_dicebox_labelled",
+    "generator": "dicebox",
+    "pythonClass": "DiceBox",
+    "params": {
+      "x": 110,
+      "y": 110,
+      "h": 20,
+      "outside": true,
+      "lidheight": 18,
+      "hex_hole_corner_radius": 5,
+      "magnet_diameter": 6,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_piratechest",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "n": 5,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_piratechest_even",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 70,
+      "outside": false,
+      "n": 4,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_piratechest_three_labelled",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "n": 3,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ottobody",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ottobody_fingers",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "chesthinge_hinge_strength": 1.5,
+      "thickness": 4,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_ottobody_labelled",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_nightlightbox",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "large face",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nightlightbox_minimalist",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "minimalist",
+      "PlateVisibleWidth": 120,
+      "PlateVisibleHeight": 90,
+      "WoodPlatesCount": 2,
+      "WoodPlateThickness": 4,
+      "DiffuserPlateThickness": 3,
+      "BackgroundDepth": 50,
+      "InterPlateSpacing": 8,
+      "Margin": 0.3,
+      "BackExtraHoles": "C 20 15 6",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_nightlightbox_custom_hooks",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "extra customizable face",
+      "hooks": true,
+      "WoodPlatesCount": 4,
+      "fj_surroundingspaces": 1,
+      "hinge_outset": false,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_nightlightbox_labelled",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "large face",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]

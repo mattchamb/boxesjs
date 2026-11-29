@@ -970,6 +970,48 @@
         "boxes/generators/keyboard.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "ramp": {
+      "files": [
+        "boxes/generators/ramp.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "hingebox": {
+      "files": [
+        "boxes/generators/hingebox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "integratedhingebox": {
+      "files": [
+        "boxes/generators/integratedhingebox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "dicebox": {
+      "files": [
+        "boxes/generators/dicebox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "piratechest": {
+      "files": [
+        "boxes/generators/piratechest.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "ottobody": {
+      "files": [
+        "boxes/generators/ottobody.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "nightlightbox": {
+      "files": [
+        "boxes/generators/nightlightbox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

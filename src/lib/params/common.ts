@@ -1300,6 +1300,233 @@ export const FLEX_PARAMS: ParamSpec[] = inSection(
   }),
 );
 
+/**
+ * Pin hinge options (`hinge_*`, boxes.py's `Hinge_*`), for generators with
+ * `i`/`I`, `j`/`J` or `k`/`K` edges. `uses` says whether the current values
+ * put a hinge anywhere, as for `groovedParams`.
+ */
+export function hingeParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'iIjJkK')): ParamSpec[] {
+  return inSection('Hinges', uses, [
+    {
+      key: 'hinge_outset',
+      kind: 'bool',
+      label: 'Lid overlaps the sides',
+      default: false,
+      group: 'joints',
+      help: 'Extends the lid by a thickness past each side, like an outset straight edge.',
+    },
+    {
+      key: 'hinge_axle',
+      kind: 'number',
+      label: 'Pin diameter',
+      unit: '× thickness',
+      default: 2.0,
+      // Under one thickness the slot for the pin has no width.
+      min: 1,
+      max: 5,
+      step: 0.1,
+      group: 'joints',
+    },
+    {
+      key: 'hinge_hingestrength',
+      kind: 'number',
+      label: 'Eye wall',
+      unit: '× thickness',
+      default: 1,
+      // Whole thicknesses: boxes.py declares the default as an int, so its
+      // argument parser takes nothing else.
+      min: 1,
+      max: 5,
+      step: 1,
+      integer: true,
+      group: 'joints',
+      help: 'Thickness of the arc holding the pin in place.',
+    },
+    {
+      key: 'hinge_pinwidth',
+      kind: 'number',
+      label: 'Pin tongue width',
+      unit: '× pin',
+      default: 0.5,
+      min: 0.1,
+      max: 1,
+      step: 0.05,
+      group: 'joints',
+      help: 'Lower values leave a disc of material round the pin.',
+    },
+    {
+      key: 'hinge_grip_percentage',
+      kind: 'number',
+      label: 'Grip share',
+      unit: '%',
+      default: 0,
+      min: 0,
+      max: 100,
+      step: 1,
+      integer: true,
+      group: 'joints',
+      help: 'Share of the lid edge given a corrugated grip. Only with the lid overlapping the sides.',
+    },
+    {
+      key: 'hinge_grip_length',
+      kind: 'number',
+      label: 'Grip length',
+      unit: '× thickness',
+      default: 0,
+      // Whole thicknesses, like the eye wall.
+      min: 0,
+      max: 20,
+      step: 1,
+      integer: true,
+      group: 'joints',
+      help: 'A fixed length of grip, added to the share. Only with the lid overlapping the sides.',
+    },
+  ]);
+}
+
+/** Chest hinge options (`chesthinge_*`, boxes.py's `ChestHinge_*`), for `oOpPqQ` edges. */
+export function chestHingeParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'oOpPqQ')): ParamSpec[] {
+  return inSection('Chest hinge', uses, [
+    {
+      key: 'chesthinge_pin_height',
+      kind: 'number',
+      label: 'Pin disc radius',
+      unit: '× thickness',
+      default: 2.0,
+      // ChestHingeSettings rejects anything smaller.
+      min: 1.2,
+      max: 5,
+      step: 0.1,
+      group: 'joints',
+    },
+    {
+      key: 'chesthinge_hinge_strength',
+      kind: 'number',
+      label: 'Knuckle wall',
+      unit: '× thickness',
+      default: 1.0,
+      min: 0.2,
+      max: 4,
+      step: 0.1,
+      group: 'joints',
+      help: 'Thickness of the arc holding the pin in place.',
+    },
+    {
+      key: 'chesthinge_play',
+      kind: 'number',
+      label: 'Hinge play',
+      unit: '× thickness',
+      default: 0.1,
+      min: 0,
+      max: 1,
+      step: 0.05,
+      group: 'joints',
+    },
+    {
+      key: 'chesthinge_finger_joints_on_box',
+      kind: 'bool',
+      label: 'Fingers on the box side',
+      default: false,
+      group: 'joints',
+      help: 'Finger joints along the box side’s hinged edge, rather than a plain one.',
+    },
+    {
+      key: 'chesthinge_finger_joints_on_lid',
+      kind: 'bool',
+      label: 'Fingers on the lid side',
+      default: false,
+      group: 'joints',
+      help: 'Finger joints along the lid side’s hinged edge and the lid back, rather than plain ones.',
+    },
+  ]);
+}
+
+/** Cabinet hinge options (`cabinethinge_*`, boxes.py's `CabinetHinge_*`), for `uUvV` edges. */
+export function cabinetHingeParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'uUvV')): ParamSpec[] {
+  return inSection('Cabinet hinges', uses, [
+    {
+      key: 'cabinethinge_style',
+      kind: 'enum',
+      label: 'Hinge style',
+      default: 'inside',
+      choices: [
+        { value: 'inside', label: 'Inside' },
+        { value: 'outside', label: 'Outside' },
+      ],
+      group: 'joints',
+    },
+    {
+      key: 'cabinethinge_hinges',
+      kind: 'number',
+      label: 'Hinges per edge',
+      default: 2,
+      min: 1,
+      max: 10,
+      step: 1,
+      integer: true,
+      group: 'joints',
+      help: 'As many of these as fit are cut.',
+    },
+    {
+      key: 'cabinethinge_eyes_per_hinge',
+      kind: 'number',
+      label: 'Eyes per hinge',
+      default: 5,
+      min: 1,
+      max: 15,
+      step: 1,
+      integer: true,
+      group: 'joints',
+    },
+    {
+      key: 'cabinethinge_bore',
+      kind: 'length',
+      label: 'Pin hole diameter',
+      unit: 'mm',
+      default: 3.2,
+      min: 0.5,
+      max: 10,
+      step: 0.1,
+      group: 'joints',
+      help: 'Sized for the metal pin; a piece of nail does fine.',
+    },
+    {
+      key: 'cabinethinge_eye',
+      kind: 'number',
+      label: 'Eye radius',
+      unit: '× thickness',
+      default: 1.5,
+      // Smaller, and the outside style's eyes cannot close.
+      min: 0.5,
+      max: 5,
+      step: 0.1,
+      group: 'joints',
+    },
+    {
+      key: 'cabinethinge_play',
+      kind: 'number',
+      label: 'Play between eyes',
+      unit: '× thickness',
+      default: 0.05,
+      min: 0,
+      max: 0.5,
+      step: 0.01,
+      group: 'joints',
+    },
+    {
+      key: 'cabinethinge_spacing',
+      kind: 'number',
+      label: 'Space around hinges',
+      unit: '× thickness',
+      default: 2.0,
+      min: 0,
+      max: 10,
+      step: 0.5,
+      group: 'joints',
+    },
+  ]);
+}
+
 /** Split the flat form values into the engine configuration. */
 export function toBoxesConfig(values: ParamValues): BoxesConfig {
   const num = (k: string, d: number) => (typeof values[k] === 'number' ? (values[k] as number) : d);
@@ -1439,6 +1666,20 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
     if (k.startsWith('mount_') && v !== undefined && typeof v !== 'boolean') mounting[k.slice(6)] = v;
   }
 
+  // The hinge families have boolean settings, so they keep them, as Grooved does.
+  const hingeFamilies: Record<string, Record<string, number | string | boolean>> = {};
+  for (const [prefix, family] of [
+    ['hinge_', 'Hinge'],
+    ['chesthinge_', 'ChestHinge'],
+    ['cabinethinge_', 'CabinetHinge'],
+  ] as const) {
+    const settings: Record<string, number | string | boolean> = {};
+    for (const [k, v] of Object.entries(values)) {
+      if (k.startsWith(prefix) && v !== undefined) settings[k.slice(prefix.length)] = v;
+    }
+    hingeFamilies[family] = settings;
+  }
+
   const wedgedTenon: Record<string, number | string> = {};
   for (const [k, v] of Object.entries(values)) {
     if (k.startsWith('wt_') && v !== undefined && typeof v !== 'boolean') wedgedTenon[k.slice(3)] = v;
@@ -1468,6 +1709,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
       Mounting: mounting,
       WedgedTenon: wedgedTenon,
       ...wallFamilies,
+      ...hingeFamilies,
     },
   };
 }
