@@ -137,6 +137,13 @@ import { wallHook } from './wallhook';
 import { wallRollHolder } from './wallrollholder';
 import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
+import { arcade } from './arcade';
+import { birdHouse } from './birdhouse';
+import { diceTower } from './dicetower';
+import { engravingFrame } from './engravingframe';
+import { ottoLegs } from './ottolegs';
+import { ottoSoles } from './ottosoles';
+import { sideHingeBox } from './sidehingebox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -272,6 +279,13 @@ const DEFS: GeneratorDef[] = [
   slidingDrawer,
   unevenHeightBox,
   rectangularWall,
+  arcade,
+  birdHouse,
+  diceTower,
+  engravingFrame,
+  ottoLegs,
+  ottoSoles,
+  sideHingeBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

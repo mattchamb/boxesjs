@@ -6163,5 +6163,208 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_arcade",
+    "generator": "arcade",
+    "pythonClass": "Arcade",
+    "params": {}
+  },
+  {
+    "name": "ref_arcade_t4_labels",
+    "generator": "arcade",
+    "pythonClass": "Arcade",
+    "params": {
+      "width": 380,
+      "monitor_height": 300,
+      "keyboard_depth": 120,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_birdhouse",
+    "generator": "birdhouse",
+    "pythonClass": "BirdHouse",
+    "params": {}
+  },
+  {
+    "name": "ref_birdhouse_t4_labels",
+    "generator": "birdhouse",
+    "pythonClass": "BirdHouse",
+    "params": {
+      "x": 150,
+      "y": 180,
+      "h": 160,
+      "roof_overhang": 0.25,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_dicetower",
+    "generator": "dicetower",
+    "pythonClass": "DiceTower",
+    "params": {}
+  },
+  {
+    "name": "ref_dicetower_labels",
+    "generator": "dicetower",
+    "pythonClass": "DiceTower",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_dicetower_nobottom",
+    "generator": "dicetower",
+    "pythonClass": "DiceTower",
+    "params": {
+      "width": 70,
+      "depth": 90,
+      "height": 200,
+      "outside": false,
+      "bottom": false,
+      "ramps": 4,
+      "angle": 40,
+      "tray_height": 3,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_dicetower_notray",
+    "generator": "dicetower",
+    "pythonClass": "DiceTower",
+    "params": {
+      "ramps": 2,
+      "angle": 25,
+      "tray_height": 0
+    }
+  },
+  {
+    "name": "ref_engravingframe",
+    "generator": "engravingframe",
+    "pythonClass": "EngravingFrame",
+    "params": {}
+  },
+  {
+    "name": "ref_engravingframe_labels",
+    "generator": "engravingframe",
+    "pythonClass": "EngravingFrame",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_engravingframe_dummy_hanging",
+    "generator": "engravingframe",
+    "pythonClass": "EngravingFrame",
+    "params": {
+      "EngravingWidth": 150,
+      "EngravingHeight": 90,
+      "EngravingThickness": 3,
+      "Margin": 0.5,
+      "FrameThickness": 25,
+      "FrameOuterCornersRadius": 2,
+      "FrameInnerCornersRadius": 0,
+      "AddCoveringFrontPlate": false,
+      "AddDummyFingers": true,
+      "BackSupportAngle": 0,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_engravingframe_steep",
+    "generator": "engravingframe",
+    "pythonClass": "EngravingFrame",
+    "params": {
+      "EngravingWidth": 80,
+      "EngravingHeight": 120,
+      "BackSupportAngle": 20,
+      "thickness": 2.5,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_ottolegs",
+    "generator": "ottolegs",
+    "pythonClass": "OttoLegs",
+    "params": {}
+  },
+  {
+    "name": "ref_ottolegs_labels",
+    "generator": "ottolegs",
+    "pythonClass": "OttoLegs",
+    "params": {
+      "length": 45,
+      "anklebolt1": 3.5,
+      "anklebolt2": 2.2,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ottosoles",
+    "generator": "ottosoles",
+    "pythonClass": "OttoSoles",
+    "params": {}
+  },
+  {
+    "name": "ref_ottosoles_labels",
+    "generator": "ottosoles",
+    "pythonClass": "OttoSoles",
+    "params": {
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_ottosoles_narrow_chamfer",
+    "generator": "ottosoles",
+    "pythonClass": "OttoSoles",
+    "params": {
+      "x": 60,
+      "y": 40,
+      "width": 6,
+      "chamfer": 2,
+      "num": 1,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_sidehingebox",
+    "generator": "sidehingebox",
+    "pythonClass": "SideHingeBox",
+    "params": {}
+  },
+  {
+    "name": "ref_sidehingebox_labels",
+    "generator": "sidehingebox",
+    "pythonClass": "SideHingeBox",
+    "params": {
+      "cherrymx_latches": "1",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sidehingebox_two_latches",
+    "generator": "sidehingebox",
+    "pythonClass": "SideHingeBox",
+    "params": {
+      "x": 150,
+      "y": 120,
+      "h": 80,
+      "outside": false,
+      "play": 0.2,
+      "hinge_center": 12,
+      "hinge_radius": 4,
+      "cherrymx_latches": "2",
+      "thickness": 4,
+      "burn": 0.15
+    }
   }
 ]
