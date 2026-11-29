@@ -1024,6 +1024,12 @@
         "boxes/generators/royalgame.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "smallpartstray2": {
+      "files": [
+        "boxes/generators/smallpartstray2.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

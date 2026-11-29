@@ -8534,5 +8534,94 @@
       "fj_finger": 2.5,
       "fj_space": 1.5
     }
+  },
+  {
+    "name": "ref_smallpartstray2",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*3",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_labelled",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "40*2",
+      "sy": "60*2",
+      "h": 40,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_inside_thick",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "30:50",
+      "sy": "50:70",
+      "h": 45,
+      "hi": 35,
+      "outside": false,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_back_height",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*2",
+      "sy": "50*2",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "back_height": 20,
+      "radius": 10,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_handle_labelled",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "50*2",
+      "sy": "50*2",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "handle": true,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_smallpartstray2_single",
+    "generator": "smallpartstray2",
+    "pythonClass": "SmallPartsTray2",
+    "params": {
+      "sx": "80",
+      "sy": "60",
+      "h": 30,
+      "hi": 0,
+      "outside": true,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

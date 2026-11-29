@@ -174,6 +174,7 @@ import { ottoBody } from './ottobody';
 import { nightLightBox } from './nightlightbox';
 import { uBox } from './ubox';
 import { royalGame } from './royalgame';
+import { smallPartsTray2 } from './smallpartstray2';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -348,6 +349,7 @@ const DEFS: GeneratorDef[] = [
   nightLightBox,
   uBox,
   royalGame,
+  smallPartsTray2,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
