@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="442.25mm" viewBox="0.0 0.0 310.04 442.25" width="310.04mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+PhotoFrame - 3-layer photo frame with a slot at the top to slide matboard/acrylic/glass over the photo after glue-up.
+
+
+
+3-layer photo frame.
+
+Selected excellent features:
+
+* easy to change the photo after glue-up, without disassembling the frame
+* calculates the ideal matting size for your photo based on ancient Greek mathematics
+* can make the frame in one piece or split into 4 pieces to save material
+* can make a frame to fit the piece of glass/acrylic you already have
+* adds a hole for hanging the frame on the wall
+
+Features available in the mysterious future:
+
+* rounded corners
+* a stand on the back to display the frame on a table
+
+## How to frame things like a pro
+
+There are 1 or 2 things that you can't change when framing: the size of the artwork
+and the size of the glass. So we generate everything else to fit those measurements.
+
+Set `x` and `y` to the dimensions of the actual artwork.
+
+* If your photo has a border, measure inside it.
+* If your photo does not have a border, still measure the actual artwork. Don't reduce the dimensions to allow for mounting. We do that separately.
+
+A real pro measures the photo, calculates the matting, and cuts the glass to fit the matting.
+We will assume that you are not in fact a real pro, and can't be trusted with a glass cutter.
+So measure your glass and we'll calculate the matting to suit it. If you aren't using glass,
+we'll calculate the matting size based on "golden ratio of areas" like the pros do. Everyone
+will think your frame is perfect, but they won't know why.
+
+Matting is just cardboard. Its jobs are to keep the glass off the photo, provide a clean border around the artwork,
+and make the whole thing look fancy. You can attach the photo to the matting or to the back of the frame.
+Either way, the matting conceals all sorts of sins like bad cuts, glue marks, or mounting with blue painter's tape.
+Matting also lets you reuse the frame for different sized photos. Just generate a new mat with the same glass dimensions.
+
+The hole in the matting is smaller than the photo. This is so the photo doesn't fall out.
+Even if your photo has a border, the hole needs to be a bit smaller than the photo,
+or you will struggle to line up the photo without the edges showing.
+Recommended overlaps are given in the settings. Don't worry about "losing" too much of the photo.
+The matting will make the photo look bigger and more important. There's never anything
+interesting in the last 2mm of a photo anyway.
+
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes PhotoFrame - -x - -y - -thickness - -burn - -reference
+-->
+<title>PhotoFrame</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Misc - PhotoFrame</dc:title>
+<dc:source>boxes PhotoFrame --x 127 --y 89 --thickness 4 --burn 0.15 --labels 1 --reference 0</dc:source>
+<dc:description>3-layer photo frame with a slot at the top to slide matboard/acrylic/glass over the photo after glue-up.
+
+
+3-layer photo frame.
+
+Selected excellent features:
+
+* easy to change the photo after glue-up, without disassembling the frame
+* calculates the ideal matting size for your photo based on ancient Greek mathematics
+* can make the frame in one piece or split into 4 pieces to save material
+* can make a frame to fit the piece of glass/acrylic you already have
+* adds a hole for hanging the frame on the wall
+
+Features available in the mysterious future:
+
+* rounded corners
+* a stand on the back to display the frame on a table
+
+## How to frame things like a pro
+
+There are 1 or 2 things that you can't change when framing: the size of the artwork
+and the size of the glass. So we generate everything else to fit those measurements.
+
+Set `x` and `y` to the dimensions of the actual artwork.
+
+* If your photo has a border, measure inside it.
+* If your photo does not have a border, still measure the actual artwork. Don't reduce the dimensions to allow for mounting. We do that separately.
+
+A real pro measures the photo, calculates the matting, and cuts the glass to fit the matting.
+We will assume that you are not in fact a real pro, and can't be trusted with a glass cutter.
+So measure your glass and we'll calculate the matting to suit it. If you aren't using glass,
+we'll calculate the matting size based on "golden ratio of areas" like the pros do. Everyone
+will think your frame is perfect, but they won't know why.
+
+Matting is just cardboard. Its jobs are to keep the glass off the photo, provide a clean border around the artwork,
+and make the whole thing look fancy. You can attach the photo to the matting or to the back of the frame.
+Either way, the matting conceals all sorts of sins like bad cuts, glue marks, or mounting with blue painter's tape.
+Matting also lets you reuse the frame for different sized photos. Just generate a new mat with the same glass dimensions.
+
+The hole in the matting is smaller than the photo. This is so the photo doesn't fall out.
+Even if your photo has a border, the hole needs to be a bit smaller than the photo,
+or you will struggle to line up the photo without the edges showing.
+Recommended overlaps are given in the settings. Don't worry about "losing" too much of the photo.
+The matting will make the photo look bigger and more important. There's never anything
+interesting in the last 2mm of a photo anyway.
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes PhotoFrame --x 127 --y 89 --thickness 4 --burn 0.15 --labels 1 --reference 0
+Command line short: boxes PhotoFrame --x --y --thickness --burn --reference
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 105.372 400.373 H 42.022 C 41.872 400.373 42.022 400.523 42.022 400.373 V 311.673 C 42.022 311.523 41.872 311.673 42.022 311.673 H 168.722 C 168.872 311.673 168.722 311.523 168.722 311.673 V 400.373 C 168.722 400.523 168.872 400.373 168.722 400.373 H 105.372 Z" stroke="rgb(0,255,0)" stroke-width="0.30" />
+  <path d="M 10.150 432.245 H 200.594 C 200.677 432.245 200.744 432.178 200.744 432.095 V 279.651 C 200.744 279.568 200.677 279.501 200.594 279.501 H 10.150 C 10.067 279.501 10.000 279.568 10.000 279.651 V 432.095 C 10.000 432.178 10.067 432.245 10.150 432.245 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <path d="M 164.939 287.501 C 164.939 287.176 165.024 286.857 165.186 286.576 C 165.349 286.295 165.582 286.061 165.864 285.899 C 166.145 285.736 166.464 285.651 166.789 285.651 C 167.113 285.651 167.432 285.736 167.714 285.899 C 167.995 286.061 168.228 286.295 168.391 286.576 C 168.553 286.857 168.639 287.176 168.639 287.501 V 291.501 C 168.639 291.555 168.667 291.604 168.714 291.631 C 169.365 292.007 169.892 292.565 170.229 293.237 C 170.567 293.909 170.700 294.665 170.613 295.412 C 170.525 296.159 170.221 296.864 169.738 297.440 C 169.255 298.016 168.613 298.438 167.893 298.653 C 167.172 298.869 166.405 298.869 165.684 298.653 C 164.964 298.438 164.323 298.016 163.839 297.440 C 163.356 296.864 163.052 296.159 162.965 295.412 C 162.877 294.665 163.011 293.909 163.348 293.237 C 163.686 292.565 164.212 292.007 164.864 291.631 C 164.910 291.604 164.939 291.555 164.939 291.501 V 287.501 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 103.522 287.501 C 103.522 287.176 103.608 286.857 103.770 286.576 C 103.932 286.295 104.166 286.061 104.447 285.899 C 104.728 285.736 105.047 285.651 105.372 285.651 C 105.697 285.651 106.016 285.736 106.297 285.899 C 106.578 286.061 106.812 286.295 106.974 286.576 C 107.137 286.857 107.222 287.176 107.222 287.501 V 291.501 C 107.222 291.555 107.251 291.604 107.297 291.631 C 107.948 292.007 108.475 292.565 108.813 293.237 C 109.150 293.909 109.283 294.665 109.196 295.412 C 109.109 296.159 108.805 296.864 108.321 297.440 C 107.838 298.016 107.197 298.438 106.476 298.653 C 105.756 298.869 104.988 298.869 104.268 298.653 C 103.548 298.438 102.906 298.016 102.423 297.440 C 101.939 296.864 101.635 296.159 101.548 295.412 C 101.461 294.665 101.594 293.909 101.932 293.237 C 102.269 292.565 102.796 292.007 103.447 291.631 C 103.493 291.604 103.522 291.555 103.522 291.501 V 287.501 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 42.106 287.501 C 42.106 287.176 42.191 286.857 42.353 286.576 C 42.516 286.295 42.749 286.061 43.031 285.899 C 43.312 285.736 43.631 285.651 43.956 285.651 C 44.280 285.651 44.599 285.736 44.881 285.899 C 45.162 286.061 45.395 286.295 45.558 286.576 C 45.720 286.857 45.806 287.176 45.806 287.501 V 291.501 C 45.806 291.555 45.834 291.604 45.881 291.631 C 46.532 292.007 47.059 292.565 47.396 293.237 C 47.733 293.909 47.867 294.665 47.779 295.412 C 47.692 296.159 47.388 296.864 46.905 297.440 C 46.421 298.016 45.780 298.438 45.060 298.653 C 44.339 298.869 43.572 298.869 42.851 298.653 C 42.131 298.438 41.490 298.016 41.006 297.440 C 40.523 296.864 40.219 296.159 40.132 295.412 C 40.044 294.665 40.178 293.909 40.515 293.237 C 40.852 292.565 41.379 292.007 42.031 291.631 C 42.077 291.604 42.106 291.555 42.106 291.501 V 287.501 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 105.372 354.023 )">Base 190x152 for photo 127x89</text>
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.150 277.501 H 200.594 C 200.677 277.501 200.744 277.434 200.744 277.351 V 262.351 C 200.744 262.268 200.677 262.201 200.594 262.201 H 186.594 H 24.150 H 10.150 C 10.067 262.201 10.000 262.268 10.000 262.351 V 277.351 C 10.000 277.434 10.067 277.501 10.150 277.501 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 105.372 268.001 )">Middle btm 190x15</text>
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.150 260.201 H 147.594 C 147.677 260.201 147.744 260.134 147.744 260.051 V 246.051 C 147.744 245.968 147.677 245.901 147.594 245.901 H 10.150 C 10.067 245.901 10.000 245.968 10.000 246.051 V 260.051 C 10.000 260.134 10.067 260.201 10.150 260.201 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 80.872 251.201 )">Middle side 14x137</text>
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.150 243.901 H 147.594 C 147.677 243.901 147.744 243.834 147.744 243.751 V 229.751 C 147.744 229.668 147.677 229.601 147.594 229.601 H 10.150 C 10.067 229.601 10.000 229.668 10.000 229.751 V 243.751 C 10.000 243.834 10.067 243.901 10.150 243.901 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 80.872 234.901 )">Middle side 14x137</text>
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 12.978 227.601 H 203.423 C 203.452 227.601 203.481 227.592 203.506 227.576 C 203.531 227.559 203.550 227.536 203.561 227.508 C 203.572 227.481 203.575 227.451 203.570 227.422 C 203.564 227.393 203.550 227.366 203.529 227.345 L 196.226 220.042 C 196.131 219.948 196.068 219.827 196.045 219.695 C 196.022 219.564 196.040 219.429 196.096 219.308 C 196.153 219.187 196.245 219.086 196.360 219.020 C 196.476 218.953 196.609 218.923 196.742 218.935 L 198.562 219.094 C 198.756 219.111 198.951 219.068 199.120 218.971 C 199.289 218.873 199.423 218.726 199.506 218.549 C 199.588 218.373 199.614 218.175 199.580 217.983 C 199.547 217.791 199.454 217.614 199.317 217.476 L 193.397 211.557 C 193.260 211.419 193.083 211.327 192.891 211.293 C 192.699 211.259 192.501 211.285 192.324 211.368 C 192.147 211.450 192.000 211.585 191.903 211.754 C 191.805 211.922 191.762 212.117 191.779 212.311 L 191.938 214.131 C 191.950 214.264 191.921 214.397 191.854 214.513 C 191.787 214.629 191.687 214.721 191.566 214.777 C 191.445 214.833 191.309 214.851 191.178 214.828 C 191.047 214.805 190.926 214.742 190.831 214.648 L 183.529 207.345 C 183.500 207.317 183.462 207.301 183.423 207.301 H 32.978 C 32.939 207.301 32.900 207.317 32.872 207.345 L 25.570 214.648 C 25.475 214.742 25.354 214.805 25.223 214.828 C 25.091 214.851 24.956 214.833 24.835 214.777 C 24.714 214.721 24.614 214.629 24.547 214.513 C 24.480 214.397 24.451 214.264 24.462 214.131 L 24.622 212.311 C 24.639 212.117 24.596 211.922 24.498 211.754 C 24.401 211.585 24.253 211.450 24.077 211.368 C 23.900 211.285 23.702 211.259 23.510 211.293 C 23.318 211.327 23.141 211.419 23.004 211.557 L 17.084 217.476 C 16.946 217.614 16.854 217.791 16.821 217.983 C 16.787 218.175 16.813 218.373 16.895 218.549 C 16.977 218.726 17.112 218.873 17.281 218.971 C 17.450 219.068 17.645 219.111 17.839 219.094 L 19.659 218.935 C 19.792 218.923 19.925 218.953 20.041 219.020 C 20.156 219.086 20.248 219.187 20.305 219.308 C 20.361 219.429 20.379 219.564 20.356 219.695 C 20.332 219.827 20.269 219.948 20.175 220.042 L 12.872 227.345 C 12.838 227.379 12.823 227.428 12.830 227.476 C 12.843 227.548 12.905 227.601 12.978 227.601 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 108.200 214.187 )">Front top 190x20</text>
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 12.978 202.473 H 203.423 C 203.452 202.473 203.481 202.464 203.506 202.447 C 203.531 202.431 203.550 202.407 203.561 202.380 C 203.572 202.352 203.575 202.322 203.570 202.293 C 203.564 202.264 203.550 202.237 203.529 202.216 L 196.226 194.914 C 196.131 194.819 196.068 194.698 196.045 194.567 C 196.022 194.436 196.040 194.300 196.096 194.179 C 196.153 194.058 196.245 193.958 196.360 193.891 C 196.476 193.824 196.609 193.795 196.742 193.807 L 198.562 193.966 C 198.756 193.983 198.951 193.940 199.120 193.842 C 199.289 193.745 199.423 193.598 199.506 193.421 C 199.588 193.244 199.614 193.046 199.580 192.854 C 199.547 192.662 199.454 192.485 199.317 192.348 L 193.397 186.428 C 193.260 186.291 193.083 186.198 192.891 186.165 C 192.699 186.131 192.501 186.157 192.324 186.239 C 192.147 186.322 192.000 186.456 191.903 186.625 C 191.805 186.794 191.762 186.989 191.779 187.183 L 191.938 189.003 C 191.950 189.136 191.921 189.269 191.854 189.385 C 191.787 189.500 191.687 189.592 191.566 189.649 C 191.445 189.705 191.309 189.723 191.178 189.700 C 191.047 189.677 190.926 189.614 190.831 189.519 L 183.529 182.216 C 183.500 182.188 183.462 182.173 183.423 182.173 H 32.978 C 32.939 182.173 32.900 182.188 32.872 182.216 L 25.570 189.519 C 25.475 189.614 25.354 189.677 25.223 189.700 C 25.091 189.723 24.956 189.705 24.835 189.649 C 24.714 189.592 24.614 189.500 24.547 189.385 C 24.480 189.269 24.451 189.136 24.462 189.003 L 24.622 187.183 C 24.639 186.989 24.596 186.794 24.498 186.625 C 24.401 186.456 24.253 186.322 24.077 186.239 C 23.900 186.157 23.702 186.131 23.510 186.165 C 23.318 186.198 23.141 186.291 23.004 186.428 L 17.084 192.348 C 16.946 192.485 16.854 192.662 16.821 192.854 C 16.787 193.046 16.813 193.244 16.895 193.421 C 16.977 193.598 17.112 193.745 17.281 193.842 C 17.450 193.940 17.645 193.983 17.839 193.966 L 19.659 193.807 C 19.792 193.795 19.925 193.824 20.041 193.891 C 20.156 193.958 20.248 194.058 20.305 194.179 C 20.361 194.300 20.379 194.436 20.356 194.567 C 20.332 194.698 20.269 194.819 20.175 194.914 L 12.872 202.216 C 12.838 202.251 12.823 202.299 12.830 202.347 C 12.843 202.419 12.905 202.473 12.978 202.473 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 108.200 189.058 )">Front btm 190x20</text>
+</g>
+<g id="p-6" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.150 177.344 H 162.594 C 162.624 177.344 162.653 177.335 162.677 177.319 C 162.702 177.302 162.721 177.279 162.733 177.251 C 162.744 177.224 162.747 177.194 162.741 177.165 C 162.735 177.136 162.721 177.109 162.700 177.088 L 155.397 169.785 C 155.260 169.647 155.083 169.555 154.891 169.521 C 154.699 169.488 154.501 169.514 154.324 169.596 C 154.147 169.678 154.000 169.813 153.903 169.982 C 153.805 170.151 153.762 170.346 153.779 170.540 L 153.938 172.360 C 153.950 172.493 153.921 172.626 153.854 172.741 C 153.787 172.857 153.687 172.949 153.566 173.006 C 153.445 173.062 153.309 173.080 153.178 173.057 C 153.047 173.033 152.926 172.970 152.831 172.876 L 146.912 166.957 C 146.818 166.863 146.755 166.741 146.732 166.610 C 146.708 166.479 146.726 166.343 146.783 166.223 C 146.839 166.102 146.931 166.001 147.047 165.934 C 147.162 165.868 147.295 165.838 147.428 165.850 L 149.248 166.009 C 149.443 166.026 149.637 165.983 149.806 165.885 C 149.975 165.788 150.110 165.641 150.192 165.464 C 150.275 165.287 150.301 165.090 150.267 164.898 C 150.233 164.706 150.141 164.529 150.003 164.391 L 142.700 157.088 C 142.672 157.060 142.634 157.044 142.594 157.044 H 30.150 C 30.110 157.044 30.072 157.060 30.044 157.088 L 22.741 164.391 C 22.603 164.529 22.511 164.706 22.477 164.898 C 22.444 165.090 22.470 165.287 22.552 165.464 C 22.634 165.641 22.769 165.788 22.938 165.885 C 23.107 165.983 23.302 166.026 23.496 166.009 L 25.316 165.850 C 25.449 165.838 25.582 165.868 25.697 165.934 C 25.813 166.001 25.905 166.102 25.961 166.223 C 26.018 166.343 26.036 166.479 26.012 166.610 C 25.989 166.741 25.926 166.863 25.832 166.957 L 19.913 172.876 C 19.818 172.970 19.697 173.033 19.566 173.057 C 19.435 173.080 19.299 173.062 19.178 173.006 C 19.058 172.949 18.957 172.857 18.890 172.741 C 18.824 172.626 18.794 172.493 18.806 172.360 L 18.965 170.540 C 18.982 170.346 18.939 170.151 18.841 169.982 C 18.744 169.813 18.597 169.678 18.420 169.596 C 18.243 169.514 18.045 169.488 17.853 169.521 C 17.661 169.555 17.485 169.647 17.347 169.785 L 10.044 177.088 C 10.008 177.123 9.993 177.174 10.003 177.223 C 10.017 177.294 10.078 177.344 10.150 177.344 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 86.372 165.344 )">Front side L 20x152</text>
+</g>
+<g id="p-7" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.150 155.044 H 162.594 C 162.624 155.044 162.653 155.035 162.677 155.019 C 162.702 155.002 162.721 154.979 162.733 154.951 C 162.744 154.924 162.747 154.894 162.741 154.865 C 162.735 154.836 162.721 154.809 162.700 154.788 L 155.397 147.485 C 155.260 147.347 155.083 147.255 154.891 147.221 C 154.699 147.188 154.501 147.214 154.324 147.296 C 154.147 147.378 154.000 147.513 153.903 147.682 C 153.805 147.851 153.762 148.046 153.779 148.240 L 153.938 150.060 C 153.950 150.193 153.921 150.326 153.854 150.441 C 153.787 150.557 153.687 150.649 153.566 150.706 C 153.445 150.762 153.309 150.780 153.178 150.757 C 153.047 150.733 152.926 150.670 152.831 150.576 L 146.912 144.657 C 146.818 144.563 146.755 144.441 146.732 144.310 C 146.708 144.179 146.726 144.043 146.783 143.923 C 146.839 143.802 146.931 143.701 147.047 143.634 C 147.162 143.568 147.295 143.538 147.428 143.550 L 149.248 143.709 C 149.443 143.726 149.637 143.683 149.806 143.585 C 149.975 143.488 150.110 143.341 150.192 143.164 C 150.275 142.987 150.301 142.790 150.267 142.598 C 150.233 142.406 150.141 142.229 150.003 142.091 L 142.700 134.788 C 142.672 134.760 142.634 134.744 142.594 134.744 H 30.150 C 30.110 134.744 30.072 134.760 30.044 134.788 L 22.741 142.091 C 22.603 142.229 22.511 142.406 22.477 142.598 C 22.444 142.790 22.470 142.987 22.552 143.164 C 22.634 143.341 22.769 143.488 22.938 143.585 C 23.107 143.683 23.302 143.726 23.496 143.709 L 25.316 143.550 C 25.449 143.538 25.582 143.568 25.697 143.634 C 25.813 143.701 25.905 143.802 25.961 143.923 C 26.018 144.043 26.036 144.179 26.012 144.310 C 25.989 144.441 25.926 144.563 25.832 144.657 L 19.913 150.576 C 19.818 150.670 19.697 150.733 19.566 150.757 C 19.435 150.780 19.299 150.762 19.178 150.706 C 19.058 150.649 18.957 150.557 18.890 150.441 C 18.824 150.326 18.794 150.193 18.806 150.060 L 18.965 148.240 C 18.982 148.046 18.939 147.851 18.841 147.682 C 18.744 147.513 18.597 147.378 18.420 147.296 C 18.243 147.214 18.045 147.188 17.853 147.221 C 17.661 147.255 17.485 147.347 17.347 147.485 L 10.044 154.788 C 10.008 154.823 9.993 154.874 10.003 154.923 C 10.017 154.994 10.078 155.044 10.150 155.044 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 86.372 143.044 )">Front side R 20x152</text>
+</g>
+<g id="p-8" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 90.372 113.722 H 29.022 C 28.872 113.722 29.022 113.872 29.022 113.722 V 29.022 C 29.022 28.872 28.872 29.022 29.022 29.022 H 151.722 C 151.872 29.022 151.722 28.872 151.722 29.022 V 113.722 C 151.722 113.872 151.872 113.722 151.722 113.722 H 90.372 Z" stroke="rgb(0,0,255)" stroke-width="0.30" />
+  <path d="M 10.150 132.744 H 170.594 C 170.677 132.744 170.744 132.677 170.744 132.594 V 10.150 C 170.744 10.067 170.677 10.000 170.594 10.000 H 10.150 C 10.067 10.000 10.000 10.067 10.000 10.150 V 132.594 C 10.000 132.677 10.067 132.744 10.150 132.744 Z" stroke="rgb(0,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 90.372 75.122 )">Overlaps photo 2, frame 5</text>
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 90.372 69.522 )">Borders 14w 14h</text>
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 90.372 63.922 )">Matting 160x122 - 123x85 (ratio 1.62)</text>
+</g>
+<g id="p-9" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 172.894 132.744 H 299.894 C 299.977 132.744 300.044 132.677 300.044 132.594 V 43.594 C 300.044 43.511 299.977 43.444 299.894 43.444 H 172.894 C 172.811 43.444 172.744 43.511 172.744 43.594 V 132.594 C 172.744 132.677 172.811 132.744 172.894 132.744 Z" stroke="rgb(255,0,0)" stroke-width="0.30" />
+  <text dominant-baseline="hanging" font-size="4px" style="font-family: sans-serif ; font-weight: normal; font-style: normal; fill: rgb(255,0,0)" text-anchor="middle" transform="matrix( 1.000 0.000 0.000 1.000 236.394 86.244 )">Photo 127x89</text>
+</g>
+</svg>

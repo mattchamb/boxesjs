@@ -1012,6 +1012,24 @@
         "boxes/generators/nightlightbox.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "hobbycase": {
+      "files": [
+        "boxes/generators/hobbycase.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "fatballdispenser": {
+      "files": [
+        "boxes/generators/fatballdispenser.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "photoframe": {
+      "files": [
+        "boxes/generators/photoframe.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

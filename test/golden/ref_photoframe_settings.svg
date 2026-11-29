@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="656.41mm" viewBox="0.0 0.0 268.90 656.41" width="268.90mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+PhotoFrame - 3-layer photo frame with a slot at the top to slide matboard/acrylic/glass over the photo after glue-up.
+
+
+
+3-layer photo frame.
+
+Selected excellent features:
+
+* easy to change the photo after glue-up, without disassembling the frame
+* calculates the ideal matting size for your photo based on ancient Greek mathematics
+* can make the frame in one piece or split into 4 pieces to save material
+* can make a frame to fit the piece of glass/acrylic you already have
+* adds a hole for hanging the frame on the wall
+
+Features available in the mysterious future:
+
+* rounded corners
+* a stand on the back to display the frame on a table
+
+## How to frame things like a pro
+
+There are 1 or 2 things that you can't change when framing: the size of the artwork
+and the size of the glass. So we generate everything else to fit those measurements.
+
+Set `x` and `y` to the dimensions of the actual artwork.
+
+* If your photo has a border, measure inside it.
+* If your photo does not have a border, still measure the actual artwork. Don't reduce the dimensions to allow for mounting. We do that separately.
+
+A real pro measures the photo, calculates the matting, and cuts the glass to fit the matting.
+We will assume that you are not in fact a real pro, and can't be trusted with a glass cutter.
+So measure your glass and we'll calculate the matting to suit it. If you aren't using glass,
+we'll calculate the matting size based on "golden ratio of areas" like the pros do. Everyone
+will think your frame is perfect, but they won't know why.
+
+Matting is just cardboard. Its jobs are to keep the glass off the photo, provide a clean border around the artwork,
+and make the whole thing look fancy. You can attach the photo to the matting or to the back of the frame.
+Either way, the matting conceals all sorts of sins like bad cuts, glue marks, or mounting with blue painter's tape.
+Matting also lets you reuse the frame for different sized photos. Just generate a new mat with the same glass dimensions.
+
+The hole in the matting is smaller than the photo. This is so the photo doesn't fall out.
+Even if your photo has a border, the hole needs to be a bit smaller than the photo,
+or you will struggle to line up the photo without the edges showing.
+Recommended overlaps are given in the settings. Don't worry about "losing" too much of the photo.
+The matting will make the photo look bigger and more important. There's never anything
+interesting in the last 2mm of a photo anyway.
+
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes PhotoFrame - -golden_mat - -matting_w - -matting_h - -Mounting_num - -Mounting_style - -Mounting_d_head - -Mounting_d_shaft - -DoveTail_size - -DoveTail_depth - -DoveTail_angle - -thickness - -reference - -labels
+-->
+<title>PhotoFrame</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Misc - PhotoFrame</dc:title>
+<dc:source>boxes PhotoFrame --golden_mat 0 --matting_w 20 --matting_h 30 --Mounting_num 2 --Mounting_style 'straight edge, extended' --Mounting_d_head 6.5 --Mounting_d_shaft 3 --DoveTail_size 3 --DoveTail_depth 1.5 --DoveTail_angle 45 --thickness 5 --reference 0 --labels 0</dc:source>
+<dc:description>3-layer photo frame with a slot at the top to slide matboard/acrylic/glass over the photo after glue-up.
+
+
+3-layer photo frame.
+
+Selected excellent features:
+
+* easy to change the photo after glue-up, without disassembling the frame
+* calculates the ideal matting size for your photo based on ancient Greek mathematics
+* can make the frame in one piece or split into 4 pieces to save material
+* can make a frame to fit the piece of glass/acrylic you already have
+* adds a hole for hanging the frame on the wall
+
+Features available in the mysterious future:
+
+* rounded corners
+* a stand on the back to display the frame on a table
+
+## How to frame things like a pro
+
+There are 1 or 2 things that you can't change when framing: the size of the artwork
+and the size of the glass. So we generate everything else to fit those measurements.
+
+Set `x` and `y` to the dimensions of the actual artwork.
+
+* If your photo has a border, measure inside it.
+* If your photo does not have a border, still measure the actual artwork. Don't reduce the dimensions to allow for mounting. We do that separately.
+
+A real pro measures the photo, calculates the matting, and cuts the glass to fit the matting.
+We will assume that you are not in fact a real pro, and can't be trusted with a glass cutter.
+So measure your glass and we'll calculate the matting to suit it. If you aren't using glass,
+we'll calculate the matting size based on "golden ratio of areas" like the pros do. Everyone
+will think your frame is perfect, but they won't know why.
+
+Matting is just cardboard. Its jobs are to keep the glass off the photo, provide a clean border around the artwork,
+and make the whole thing look fancy. You can attach the photo to the matting or to the back of the frame.
+Either way, the matting conceals all sorts of sins like bad cuts, glue marks, or mounting with blue painter's tape.
+Matting also lets you reuse the frame for different sized photos. Just generate a new mat with the same glass dimensions.
+
+The hole in the matting is smaller than the photo. This is so the photo doesn't fall out.
+Even if your photo has a border, the hole needs to be a bit smaller than the photo,
+or you will struggle to line up the photo without the edges showing.
+Recommended overlaps are given in the settings. Don't worry about "losing" too much of the photo.
+The matting will make the photo look bigger and more important. There's never anything
+interesting in the last 2mm of a photo anyway.
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes PhotoFrame --golden_mat 0 --matting_w 20 --matting_h 30 --Mounting_num 2 --Mounting_style 'straight edge, extended' --Mounting_d_head 6.5 --Mounting_d_shaft 3 --DoveTail_size 3 --DoveTail_depth 1.5 --DoveTail_angle 45 --thickness 5 --reference 0 --labels 0
+Command line short: boxes PhotoFrame --golden_mat --matting_w --matting_h --Mounting_num --Mounting_style --Mounting_d_head --Mounting_d_shaft --DoveTail_size --DoveTail_depth --DoveTail_angle --thickness --reference --labels
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 98.100 598.307 H 48.200 C 48.100 598.307 48.200 598.407 48.200 598.307 V 448.507 C 48.200 448.407 48.100 448.507 48.200 448.507 H 148.000 C 148.100 448.507 148.000 448.407 148.000 448.507 V 598.307 C 148.000 598.407 148.100 598.307 148.000 598.307 H 98.100 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 10.100 646.407 H 186.100 C 186.155 646.407 186.200 646.362 186.200 646.307 V 400.307 V 381.307 C 186.200 381.251 186.155 381.207 186.100 381.207 H 10.100 C 10.045 381.207 10.000 381.251 10.000 381.307 V 400.307 V 646.307 C 10.000 646.362 10.045 646.407 10.100 646.407 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 151.950 390.207 C 151.950 389.961 152.015 389.719 152.138 389.507 C 152.260 389.294 152.437 389.117 152.650 388.994 C 152.863 388.871 153.104 388.807 153.350 388.807 C 153.596 388.807 153.837 388.871 154.050 388.994 C 154.263 389.117 154.440 389.294 154.562 389.507 C 154.685 389.719 154.750 389.961 154.750 390.207 V 393.207 C 154.750 393.244 154.771 393.278 154.804 393.295 C 155.359 393.584 155.815 394.032 156.115 394.581 C 156.415 395.130 156.544 395.756 156.487 396.379 C 156.429 397.002 156.188 397.594 155.792 398.079 C 155.397 398.564 154.867 398.921 154.268 399.103 C 153.670 399.285 153.030 399.285 152.432 399.103 C 151.833 398.921 151.303 398.564 150.908 398.079 C 150.512 397.594 150.271 397.002 150.213 396.379 C 150.156 395.756 150.285 395.130 150.585 394.581 C 150.885 394.032 151.341 393.584 151.896 393.295 C 151.929 393.278 151.950 393.244 151.950 393.207 V 390.207 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 41.450 390.207 C 41.450 389.961 41.515 389.719 41.638 389.507 C 41.760 389.294 41.937 389.117 42.150 388.994 C 42.363 388.871 42.604 388.807 42.850 388.807 C 43.096 388.807 43.337 388.871 43.550 388.994 C 43.763 389.117 43.940 389.294 44.062 389.507 C 44.185 389.719 44.250 389.961 44.250 390.207 V 393.207 C 44.250 393.244 44.271 393.278 44.304 393.295 C 44.859 393.584 45.315 394.032 45.615 394.581 C 45.915 395.130 46.044 395.756 45.987 396.379 C 45.929 397.002 45.688 397.594 45.292 398.079 C 44.897 398.564 44.367 398.921 43.768 399.103 C 43.170 399.285 42.530 399.285 41.932 399.103 C 41.333 398.921 40.803 398.564 40.408 398.079 C 40.012 397.594 39.771 397.002 39.713 396.379 C 39.656 395.756 39.785 395.130 40.085 394.581 C 40.385 394.032 40.841 393.584 41.396 393.295 C 41.429 393.278 41.450 393.244 41.450 393.207 V 390.207 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 378.707 H 186.100 C 186.155 378.707 186.200 378.662 186.200 378.607 V 363.607 C 186.200 363.551 186.155 363.507 186.100 363.507 H 172.100 H 24.100 H 10.100 C 10.045 363.507 10.000 363.551 10.000 363.607 V 378.607 C 10.000 378.662 10.045 378.707 10.100 378.707 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 361.007 H 241.100 C 241.155 361.007 241.200 360.962 241.200 360.907 V 346.907 C 241.200 346.851 241.155 346.807 241.100 346.807 H 10.100 C 10.045 346.807 10.000 346.851 10.000 346.907 V 360.907 C 10.000 360.962 10.045 361.007 10.100 361.007 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 344.307 H 241.100 C 241.155 344.307 241.200 344.262 241.200 344.207 V 330.207 C 241.200 330.151 241.155 330.107 241.100 330.107 H 10.100 C 10.045 330.107 10.000 330.151 10.000 330.207 V 344.207 C 10.000 344.262 10.045 344.307 10.100 344.307 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 15.403 327.607 H 191.403 C 191.423 327.607 191.442 327.601 191.459 327.590 C 191.475 327.579 191.488 327.563 191.496 327.545 C 191.503 327.527 191.505 327.506 191.501 327.487 C 191.498 327.468 191.488 327.450 191.474 327.436 L 171.474 307.436 C 171.455 307.417 171.430 307.407 171.403 307.407 H 35.403 C 35.377 307.407 35.351 307.417 35.333 307.436 L 15.333 327.436 C 15.310 327.459 15.299 327.491 15.305 327.523 C 15.313 327.571 15.354 327.607 15.403 327.607 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 15.403 299.603 H 191.403 C 191.423 299.603 191.442 299.597 191.459 299.586 C 191.475 299.575 191.488 299.560 191.496 299.542 C 191.503 299.523 191.505 299.503 191.501 299.484 C 191.498 299.464 191.488 299.447 191.474 299.433 L 171.474 279.433 C 171.455 279.414 171.430 279.403 171.403 279.403 H 35.403 C 35.377 279.403 35.351 279.414 35.333 279.433 L 15.333 299.433 C 15.310 299.455 15.299 299.488 15.305 299.520 C 15.313 299.568 15.354 299.603 15.403 299.603 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-6" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 271.600 H 256.100 C 256.120 271.600 256.139 271.594 256.156 271.583 C 256.172 271.572 256.185 271.557 256.192 271.538 C 256.200 271.520 256.202 271.500 256.198 271.480 C 256.194 271.461 256.185 271.443 256.171 271.429 L 236.171 251.429 C 236.152 251.411 236.127 251.400 236.100 251.400 H 30.100 C 30.073 251.400 30.048 251.411 30.029 251.429 L 10.029 271.429 C 10.007 271.451 9.997 271.482 10.001 271.512 C 10.007 271.562 10.050 271.600 10.100 271.600 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-7" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 248.900 H 256.100 C 256.120 248.900 256.139 248.894 256.156 248.883 C 256.172 248.872 256.185 248.857 256.192 248.838 C 256.200 248.820 256.202 248.800 256.198 248.780 C 256.194 248.761 256.185 248.743 256.171 248.729 L 236.171 228.729 C 236.152 228.711 236.127 228.700 236.100 228.700 H 30.100 C 30.073 228.700 30.048 228.711 30.029 228.729 L 10.029 248.729 C 10.007 248.751 9.997 248.782 10.001 248.812 C 10.007 248.862 10.050 248.900 10.100 248.900 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-8" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 83.100 191.000 H 35.200 C 35.100 191.000 35.200 191.100 35.200 191.000 V 45.200 C 35.200 45.100 35.100 45.200 35.200 45.200 H 131.000 C 131.100 45.200 131.000 45.100 131.000 45.200 V 191.000 C 131.000 191.100 131.100 191.000 131.000 191.000 H 83.100 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 10.100 226.200 H 156.100 C 156.155 226.200 156.200 226.155 156.200 226.100 V 10.100 C 156.200 10.045 156.155 10.000 156.100 10.000 H 10.100 C 10.045 10.000 10.000 10.045 10.000 10.100 V 226.100 C 10.000 226.155 10.045 226.200 10.100 226.200 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-9" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 158.800 226.200 H 258.800 C 258.855 226.200 258.900 226.155 258.900 226.100 V 76.100 C 258.900 76.045 258.855 76.000 258.800 76.000 H 158.800 C 158.745 76.000 158.700 76.045 158.700 76.100 V 226.100 C 158.700 226.155 158.745 226.200 158.800 226.200 Z" stroke="rgb(255,0,0)" stroke-width="0.20" />
+</g>
+</svg>

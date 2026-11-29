@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg height="581.52mm" viewBox="0.0 0.0 447.66 581.52" width="447.66mm" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!--
+FatBallDispenser - Birdhouse for fat balls.
+
+
+
+### Description
+Fat balls are quite common to feed tits. Here you can build a dispenser that protects
+the fat balls from rain and snow. The design was tested using 4mm plywood for the
+main structural parts. For the spacer of the locking mechanism two layers of 3mm
+plywood have been stacked. The poles were made from 8mm diameter beech rod and 19cm
+in length. Some basic consistency checks have been made for different numbers, but
+only the defaults have ever been built.
+
+The final dispenser consists of two parts which slide into each other. You can mount
+a hook to hang it into a tree. All edges that have angles different from 90 degrees (chamfers)
+have engraved guiding lines which indicate the angle. You have to sand the edge such
+that the pieces fit together.
+
+The top part (roof) consists of the the following elements for a N sided dispenser:
+
+  * The N sided roof bottom plate which supports the roof tiles. It has a central cut out
+    which is needed for assembly and on the bottom side an engraved line which indicates the
+    position of the mounting bracket.
+  * N triangles forming the roof. They also have a small arc at the tip (roof_hole_diameter)
+  which acts as a drilling guide if you want to mount a hook.
+  * The N sided roof support piece which has a central hole for the hook. It is been mounted
+  to the roof tiles through the hole in the roof bottom plate to support the roof
+  tiles and acts as a mounting plate for the hook.
+  * Spacer(s); in the reference builds 2 spacers using 3mm plywood have been used. The spacer
+  needs to be a bit thicker than the ceiling (see below). That's the smaller
+  "U" shaped part which is glued to the bottom side of the roof bottom plate.
+  * The bracket is also "U" shaped and a bit wider than the spacer. This is glued to the
+  bottom of the spacer and holds the cage (bottom part).
+
+The bottom part (cage) consists of the following elements:
+
+  * The ceiling is N sided with the central refill hole and N smaller holes into which
+  the poles are fitted.
+  * The N sided floor part with finger joints for the balcony walls and holes for
+  the poles. A central hole to drain rain water can be added as well.
+  * N balcony walls surrounding the floor.
+  * N poles that join floor and ceiling (not part of the drawing)
+
+Other parts needed for assembly:
+
+  * Wooden rod (N times the length of the poles).
+  * A hook (e.g. M5x50mm)
+  * A washer to distribute the load of the hook to the support piece
+  * One or two nuts to secure the hook
+  * Optional, a piece of wire mesh
+
+Assembly:
+
+  * Sand all chamfers
+  * Glue balcony walls to the floor
+  * Glue pairs of roof tiles and use the roof bottom plate as a jig, Hot glue may be used to
+    tack the parts.
+  * Glue all roof tiles to form the roof
+  * Glue spacer(s) and the bracket into a stack
+  * Glue roof tiles to the roof bottom plate and attach the support piece
+  * Glue the stack to the roof bottom plate
+  * Cut the poles to length
+  * If you want to use multiple colors paint now, otherwise you also can paint later
+  * After painting you may need to get the paint out of the pole holes again using a drillbit
+  * Glue the poles into floor plate and ceiling
+  * Attach the hanger
+  * Attach the wire mesh
+    
+
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line (remove spaces between dashes): boxes FatBallDispenser - -sides - -balcony_height - -drain_hole_diameter - -ball_diameter - -roof_height - -pole_clearance - -balcony_width - -reference - -labels
+-->
+<title>FatBallDispenser</title>
+<metadata>
+<rdf:RDF><cc:Work>
+<dc:title>Misc - FatBallDispenser</dc:title>
+<dc:source>boxes FatBallDispenser --sides 4 --balcony_height 0 --drain_hole_diameter 0 --ball_diameter 60 --roof_height 70 --pole_clearance 5 --balcony_width 25 --reference 0 --labels 0</dc:source>
+<dc:description>Birdhouse for fat balls.
+
+
+### Description
+Fat balls are quite common to feed tits. Here you can build a dispenser that protects
+the fat balls from rain and snow. The design was tested using 4mm plywood for the
+main structural parts. For the spacer of the locking mechanism two layers of 3mm
+plywood have been stacked. The poles were made from 8mm diameter beech rod and 19cm
+in length. Some basic consistency checks have been made for different numbers, but
+only the defaults have ever been built.
+
+The final dispenser consists of two parts which slide into each other. You can mount
+a hook to hang it into a tree. All edges that have angles different from 90 degrees (chamfers)
+have engraved guiding lines which indicate the angle. You have to sand the edge such
+that the pieces fit together.
+
+The top part (roof) consists of the the following elements for a N sided dispenser:
+
+  * The N sided roof bottom plate which supports the roof tiles. It has a central cut out
+    which is needed for assembly and on the bottom side an engraved line which indicates the
+    position of the mounting bracket.
+  * N triangles forming the roof. They also have a small arc at the tip (roof_hole_diameter)
+  which acts as a drilling guide if you want to mount a hook.
+  * The N sided roof support piece which has a central hole for the hook. It is been mounted
+  to the roof tiles through the hole in the roof bottom plate to support the roof
+  tiles and acts as a mounting plate for the hook.
+  * Spacer(s); in the reference builds 2 spacers using 3mm plywood have been used. The spacer
+  needs to be a bit thicker than the ceiling (see below). That's the smaller
+  "U" shaped part which is glued to the bottom side of the roof bottom plate.
+  * The bracket is also "U" shaped and a bit wider than the spacer. This is glued to the
+  bottom of the spacer and holds the cage (bottom part).
+
+The bottom part (cage) consists of the following elements:
+
+  * The ceiling is N sided with the central refill hole and N smaller holes into which
+  the poles are fitted.
+  * The N sided floor part with finger joints for the balcony walls and holes for
+  the poles. A central hole to drain rain water can be added as well.
+  * N balcony walls surrounding the floor.
+  * N poles that join floor and ceiling (not part of the drawing)
+
+Other parts needed for assembly:
+
+  * Wooden rod (N times the length of the poles).
+  * A hook (e.g. M5x50mm)
+  * A washer to distribute the load of the hook to the support piece
+  * One or two nuts to secure the hook
+  * Optional, a piece of wire mesh
+
+Assembly:
+
+  * Sand all chamfers
+  * Glue balcony walls to the floor
+  * Glue pairs of roof tiles and use the roof bottom plate as a jig, Hot glue may be used to
+    tack the parts.
+  * Glue all roof tiles to form the roof
+  * Glue spacer(s) and the bracket into a stack
+  * Glue roof tiles to the roof bottom plate and attach the support piece
+  * Glue the stack to the roof bottom plate
+  * Cut the poles to length
+  * If you want to use multiple colors paint now, otherwise you also can paint later
+  * After painting you may need to get the paint out of the pole holes again using a drillbit
+  * Glue the poles into floor plate and ceiling
+  * Attach the hanger
+  * Attach the wire mesh
+    
+
+Created with Boxes.py (https://boxes.hackerspace-bamberg.de/)
+Command line: boxes FatBallDispenser --sides 4 --balcony_height 0 --drain_hole_diameter 0 --ball_diameter 60 --roof_height 70 --pole_clearance 5 --balcony_width 25 --reference 0 --labels 0
+Command line short: boxes FatBallDispenser --sides --balcony_height --drain_hole_diameter --ball_diameter --roof_height --pole_clearance --balcony_width --reference --labels
+</dc:description>
+</cc:Work></rdf:RDF></metadata>
+<g id="p-0" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 76.870 534.552 C 76.870 540.284 75.222 545.895 72.124 550.717 C 69.025 555.540 64.605 559.369 59.391 561.750 C 54.177 564.131 48.388 564.964 42.715 564.148 C 37.041 563.332 31.722 560.903 27.390 557.149 C 23.058 553.396 19.896 548.476 18.281 542.976 C 16.666 537.476 16.666 531.628 18.281 526.129 C 19.896 520.629 23.058 515.709 27.390 511.955 C 31.722 508.202 37.041 505.772 42.715 504.957 C 48.388 504.141 54.177 504.973 59.391 507.354 C 64.605 509.735 69.025 513.565 72.124 518.387 C 75.222 523.209 76.870 528.820 76.870 534.552 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 21.828 563.594 C 21.828 564.342 21.614 565.073 21.209 565.702 C 20.805 566.331 20.229 566.831 19.549 567.142 C 18.868 567.452 18.113 567.561 17.373 567.454 C 16.633 567.348 15.940 567.031 15.374 566.541 C 14.809 566.052 14.397 565.410 14.186 564.693 C 13.976 563.975 13.976 563.213 14.186 562.495 C 14.397 561.778 14.809 561.136 15.374 560.647 C 15.940 560.157 16.633 559.840 17.373 559.734 C 18.113 559.627 18.868 559.736 19.549 560.046 C 20.229 560.357 20.805 560.856 21.209 561.485 C 21.614 562.114 21.828 562.846 21.828 563.594 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 10.100 566.922 H 79.340 V 502.182 H 10.100" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 10.100 571.522 H 83.840 C 83.895 571.522 83.940 571.478 83.940 571.422 V 497.682 C 83.940 497.627 83.895 497.582 83.840 497.582 H 10.100 C 10.045 497.582 10.000 497.627 10.000 497.682 V 571.422 C 10.000 571.478 10.045 571.522 10.100 571.522 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 76.012 559.694 C 76.759 559.694 77.491 559.909 78.120 560.313 C 78.749 560.717 79.249 561.294 79.559 561.974 C 79.870 562.654 79.978 563.409 79.872 564.149 C 79.766 564.889 79.449 565.583 78.959 566.148 C 78.470 566.713 77.828 567.125 77.110 567.336 C 76.393 567.547 75.630 567.547 74.913 567.336 C 74.196 567.125 73.554 566.713 73.064 566.148 C 72.575 565.583 72.258 564.889 72.151 564.149 C 72.045 563.409 72.154 562.654 72.464 561.974 C 72.775 561.294 73.274 560.717 73.903 560.313 C 74.532 559.909 75.264 559.694 76.012 559.694 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 72.112 505.511 C 72.112 504.763 72.327 504.031 72.731 503.402 C 73.135 502.773 73.711 502.274 74.392 501.963 C 75.072 501.653 75.827 501.544 76.567 501.650 C 77.307 501.757 78.001 502.074 78.566 502.563 C 79.131 503.053 79.543 503.695 79.754 504.412 C 79.964 505.129 79.964 505.892 79.754 506.609 C 79.543 507.327 79.131 507.969 78.566 508.458 C 78.001 508.948 77.307 509.265 76.567 509.371 C 75.827 509.477 75.072 509.369 74.392 509.058 C 73.711 508.748 73.135 508.248 72.731 507.619 C 72.327 506.990 72.112 506.258 72.112 505.511 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 17.928 509.411 C 17.181 509.411 16.449 509.196 15.820 508.792 C 15.191 508.387 14.691 507.811 14.381 507.131 C 14.070 506.451 13.962 505.696 14.068 504.956 C 14.175 504.216 14.491 503.522 14.981 502.957 C 15.471 502.392 16.112 501.979 16.830 501.769 C 17.547 501.558 18.310 501.558 19.027 501.769 C 19.745 501.979 20.386 502.392 20.876 502.957 C 21.365 503.522 21.682 504.216 21.789 504.956 C 21.895 505.696 21.787 506.451 21.476 507.131 C 21.165 507.811 20.666 508.387 20.037 508.792 C 19.408 509.196 18.676 509.411 17.928 509.411 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+</g>
+<g id="p-1" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 105.832 432.292 C 105.832 438.435 104.066 444.448 100.745 449.616 C 97.424 454.783 92.688 458.887 87.101 461.439 C 81.513 463.991 75.310 464.883 69.230 464.008 C 63.150 463.134 57.449 460.531 52.807 456.508 C 48.164 452.486 44.776 447.214 43.046 441.320 C 41.315 435.426 41.315 429.159 43.046 423.265 C 44.776 417.371 48.164 412.099 52.807 408.077 C 57.449 404.054 63.150 401.451 69.230 400.576 C 75.310 399.702 81.513 400.594 87.101 403.146 C 92.688 405.698 97.424 409.802 100.745 414.969 C 104.066 420.137 105.832 426.150 105.832 432.292 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 36.920 469.262 H 110.660 C 110.715 469.262 110.760 469.218 110.760 469.162 V 395.422 C 110.760 395.367 110.715 395.322 110.660 395.322 H 36.920 C 36.865 395.322 36.820 395.367 36.820 395.422 V 469.162 C 36.820 469.218 36.865 469.262 36.920 469.262 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 10.100 496.082 H 137.480 C 137.535 496.082 137.580 496.037 137.580 495.982 V 368.603 C 137.580 368.547 137.535 368.503 137.480 368.503 H 10.100 C 10.045 368.503 10.000 368.547 10.000 368.603 V 495.982 C 10.000 496.037 10.045 496.082 10.100 496.082 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-2" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 34.506 346.396 C 34.506 347.144 34.291 347.876 33.887 348.505 C 33.483 349.134 32.906 349.633 32.226 349.944 C 31.546 350.255 30.791 350.363 30.051 350.257 C 29.311 350.150 28.617 349.833 28.052 349.344 C 27.487 348.854 27.075 348.213 26.864 347.495 C 26.653 346.778 26.653 346.015 26.864 345.298 C 27.075 344.580 27.487 343.939 28.052 343.449 C 28.617 342.959 29.311 342.643 30.051 342.536 C 30.791 342.430 31.546 342.538 32.226 342.849 C 32.906 343.159 33.483 343.659 33.887 344.288 C 34.291 344.917 34.506 345.649 34.506 346.396 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 10.100 367.003 H 109.195 C 109.251 367.003 109.295 366.958 109.295 366.903 V 267.807 C 109.295 267.752 109.251 267.707 109.195 267.707 H 10.100 C 10.045 267.707 10.000 267.752 10.000 267.807 V 366.903 C 10.000 366.958 10.045 367.003 10.100 367.003 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 88.689 342.496 C 89.437 342.496 90.169 342.711 90.798 343.116 C 91.427 343.520 91.926 344.096 92.237 344.776 C 92.548 345.456 92.656 346.211 92.550 346.951 C 92.443 347.692 92.126 348.385 91.637 348.950 C 91.147 349.515 90.505 349.928 89.788 350.138 C 89.071 350.349 88.308 350.349 87.591 350.138 C 86.873 349.928 86.232 349.515 85.742 348.950 C 85.252 348.385 84.935 347.692 84.829 346.951 C 84.723 346.211 84.831 345.456 85.142 344.776 C 85.452 344.096 85.952 343.520 86.581 343.116 C 87.210 342.711 87.942 342.496 88.689 342.496 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 84.789 288.313 C 84.789 287.566 85.004 286.834 85.408 286.205 C 85.813 285.576 86.389 285.076 87.069 284.766 C 87.749 284.455 88.504 284.346 89.244 284.453 C 89.984 284.559 90.678 284.876 91.243 285.366 C 91.808 285.855 92.221 286.497 92.431 287.214 C 92.642 287.932 92.642 288.695 92.431 289.412 C 92.221 290.129 91.808 290.771 91.243 291.261 C 90.678 291.750 89.984 292.067 89.244 292.173 C 88.504 292.280 87.749 292.171 87.069 291.861 C 86.389 291.550 85.813 291.051 85.408 290.422 C 85.004 289.793 84.789 289.061 84.789 288.313 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 30.606 292.213 C 29.858 292.213 29.127 291.998 28.498 291.594 C 27.869 291.190 27.369 290.613 27.059 289.933 C 26.748 289.253 26.639 288.498 26.746 287.758 C 26.852 287.018 27.169 286.324 27.659 285.759 C 28.148 285.194 28.790 284.782 29.507 284.571 C 30.225 284.361 30.987 284.361 31.705 284.571 C 32.422 284.782 33.064 285.194 33.554 285.759 C 34.043 286.324 34.360 287.018 34.466 287.758 C 34.573 288.498 34.464 289.253 34.154 289.933 C 33.843 290.613 33.344 291.190 32.715 291.594 C 32.086 291.998 31.354 292.213 30.606 292.213 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+</g>
+<g id="p-3" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 31.607 247.000 C 31.607 247.460 31.475 247.911 31.226 248.298 C 30.977 248.685 30.622 248.992 30.204 249.183 C 29.785 249.374 29.321 249.441 28.865 249.376 C 28.410 249.310 27.983 249.115 27.635 248.814 C 27.288 248.513 27.034 248.118 26.904 247.676 C 26.775 247.235 26.775 246.765 26.904 246.324 C 27.034 245.883 27.288 245.488 27.635 245.186 C 27.983 244.885 28.410 244.690 28.865 244.625 C 29.321 244.559 29.785 244.626 30.204 244.817 C 30.622 245.008 30.977 245.316 31.226 245.703 C 31.475 246.090 31.607 246.540 31.607 247.000 Z" stroke="rgb(0,0,255)" stroke-width="0.20" />
+  <path d="M 14.421 261.886 H 43.993 C 44.048 261.886 44.093 261.841 44.093 261.786 V 232.214 C 44.093 232.159 44.048 232.114 43.993 232.114 H 14.421 C 14.366 232.114 14.321 232.159 14.321 232.214 V 261.786 C 14.321 261.841 14.366 261.886 14.421 261.886 Z" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 10.100 266.207 H 48.314 C 48.369 266.207 48.414 266.162 48.414 266.107 V 227.893 C 48.414 227.838 48.369 227.793 48.314 227.793 H 10.100 C 10.045 227.793 10.000 227.838 10.000 227.893 V 266.107 C 10.000 266.162 10.045 266.207 10.100 266.207 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-4" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 226.293 H 106.468 C 106.523 226.293 106.568 226.248 106.568 226.193 V 129.826 C 106.568 129.770 106.523 129.726 106.468 129.726 H 10.100 C 10.080 129.726 10.061 129.732 10.044 129.742 C 10.028 129.753 10.015 129.769 10.008 129.787 C 10.000 129.806 9.998 129.826 10.002 129.845 C 10.006 129.865 10.015 129.882 10.029 129.896 L 20.636 140.503 C 20.655 140.522 20.680 140.532 20.707 140.532 H 95.761 C 95.861 140.532 95.761 140.432 95.761 140.532 V 215.487 C 95.761 215.587 95.861 215.487 95.761 215.487 H 20.707 C 20.680 215.487 20.655 215.497 20.636 215.516 L 10.029 226.122 C 10.015 226.136 10.006 226.154 10.002 226.174 C 9.998 226.193 10.000 226.213 10.008 226.231 C 10.015 226.250 10.028 226.265 10.044 226.276 C 10.061 226.287 10.080 226.293 10.100 226.293 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-5" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 10.100 106.568 H 106.468 C 106.523 106.568 106.568 106.523 106.568 106.468 V 10.100 C 106.568 10.045 106.523 10.000 106.468 10.000 H 10.100 C 10.080 10.000 10.061 10.006 10.044 10.017 C 10.028 10.028 10.015 10.043 10.008 10.062 C 10.000 10.080 9.998 10.100 10.002 10.120 C 10.006 10.139 10.015 10.157 10.029 10.171 L 25.843 25.984 C 25.862 26.003 25.887 26.014 25.914 26.014 H 90.554 C 90.654 26.014 90.554 25.914 90.554 26.014 V 90.554 C 90.554 90.654 90.654 90.554 90.554 90.554 H 25.914 C 25.887 90.554 25.862 90.564 25.843 90.583 L 10.029 106.397 C 10.015 106.411 10.006 106.429 10.002 106.448 C 9.998 106.467 10.000 106.488 10.008 106.506 C 10.015 106.524 10.028 106.540 10.044 106.551 C 10.061 106.562 10.080 106.568 10.100 106.568 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+</g>
+<g id="p-6" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 114.013 106.568 H 241.393 C 241.411 106.568 241.429 106.563 241.444 106.553 C 241.460 106.544 241.473 106.531 241.481 106.515 C 241.490 106.499 241.494 106.480 241.493 106.462 C 241.492 106.444 241.486 106.427 241.476 106.412 L 179.182 13.848 C 179.151 13.802 179.089 13.790 179.043 13.820 C 178.647 14.087 178.180 14.229 177.703 14.229 C 177.226 14.229 176.759 14.087 176.363 13.820 C 176.317 13.790 176.255 13.802 176.224 13.848 L 113.930 106.412 C 113.920 106.427 113.914 106.444 113.913 106.462 C 113.912 106.480 113.916 106.499 113.925 106.515 C 113.933 106.531 113.946 106.544 113.962 106.553 C 113.977 106.563 113.995 106.568 114.013 106.568 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 116.232 103.270 H 239.174" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 116.617 106.568 L 178.693 15.227 M 238.789 106.568 L 176.713 15.227" stroke="rgb(0,255,0)" stroke-width="0.20" />
+</g>
+<g id="p-7" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 306.783 11.929 H 179.403 C 179.385 11.929 179.367 11.934 179.352 11.944 C 179.336 11.953 179.323 11.966 179.315 11.982 C 179.306 11.998 179.302 12.016 179.303 12.034 C 179.304 12.053 179.310 12.070 179.320 12.085 L 241.614 104.649 C 241.645 104.695 241.707 104.707 241.753 104.676 C 242.149 104.410 242.616 104.268 243.093 104.268 C 243.570 104.268 244.037 104.410 244.433 104.676 C 244.479 104.707 244.541 104.695 244.572 104.649 L 306.866 12.085 C 306.876 12.070 306.882 12.053 306.883 12.034 C 306.884 12.016 306.880 11.998 306.871 11.982 C 306.863 11.966 306.850 11.953 306.834 11.944 C 306.819 11.934 306.801 11.929 306.783 11.929 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 304.564 15.227 H 181.622" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 304.179 11.929 L 242.103 103.270 M 182.007 11.929 L 244.083 103.270" stroke="rgb(0,255,0)" stroke-width="0.20" />
+</g>
+<g id="p-8" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 244.793 106.568 H 372.173 C 372.191 106.568 372.209 106.563 372.224 106.553 C 372.240 106.544 372.252 106.531 372.261 106.515 C 372.269 106.499 372.273 106.480 372.273 106.462 C 372.272 106.444 372.266 106.427 372.256 106.412 L 309.962 13.848 C 309.931 13.802 309.869 13.790 309.823 13.820 C 309.427 14.087 308.960 14.229 308.483 14.229 C 308.005 14.229 307.539 14.087 307.143 13.820 C 307.097 13.790 307.035 13.802 307.004 13.848 L 244.710 106.412 C 244.700 106.427 244.694 106.444 244.693 106.462 C 244.692 106.480 244.696 106.499 244.705 106.515 C 244.713 106.531 244.726 106.544 244.741 106.553 C 244.757 106.563 244.775 106.568 244.793 106.568 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 247.012 103.270 H 369.954" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 247.396 106.568 L 309.473 15.227 M 369.569 106.568 L 307.493 15.227" stroke="rgb(0,255,0)" stroke-width="0.20" />
+</g>
+<g id="p-9" style="fill:none;stroke-linecap:round;stroke-linejoin:round;">
+  <path d="M 437.563 11.929 H 310.183 C 310.165 11.929 310.147 11.934 310.131 11.944 C 310.116 11.953 310.103 11.966 310.095 11.982 C 310.086 11.998 310.082 12.016 310.083 12.034 C 310.084 12.053 310.090 12.070 310.100 12.085 L 372.394 104.649 C 372.425 104.695 372.487 104.707 372.533 104.676 C 372.929 104.410 373.395 104.268 373.873 104.268 C 374.350 104.268 374.817 104.410 375.213 104.676 C 375.258 104.707 375.321 104.695 375.351 104.649 L 437.645 12.085 C 437.656 12.070 437.661 12.053 437.662 12.034 C 437.663 12.016 437.659 11.998 437.651 11.982 C 437.642 11.966 437.630 11.953 437.614 11.944 C 437.598 11.934 437.581 11.929 437.563 11.929 Z" stroke="rgb(0,0,0)" stroke-width="0.20" />
+  <path d="M 435.344 15.227 H 312.402" stroke="rgb(0,255,0)" stroke-width="0.20" />
+  <path d="M 434.959 11.929 L 372.883 103.270 M 312.786 11.929 L 374.862 103.270" stroke="rgb(0,255,0)" stroke-width="0.20" />
+</g>
+</svg>

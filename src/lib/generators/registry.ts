@@ -172,6 +172,9 @@ import { diceBox } from './dicebox';
 import { pirateChest } from './piratechest';
 import { ottoBody } from './ottobody';
 import { nightLightBox } from './nightlightbox';
+import { hobbyCase } from './hobbycase';
+import { fatBallDispenser } from './fatballdispenser';
+import { photoFrame } from './photoframe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -344,6 +347,9 @@ const DEFS: GeneratorDef[] = [
   pirateChest,
   ottoBody,
   nightLightBox,
+  hobbyCase,
+  fatBallDispenser,
+  photoFrame,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
