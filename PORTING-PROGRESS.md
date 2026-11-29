@@ -172,3 +172,34 @@ it to carry on from its branch's last commit. Merge each branch into
   - Drawing the `k` front sets the shared hinge style to `flush_inset`, so the
     door hinges drawn later are flush_inset too, as upstream.
   - `lockExtra`'s mismatched open and close `move` sizes are kept for parity.
+
+- **`port/p5-fill` (merged at `7365ef6`):** `Boxes.fillHoles`,
+  `src/lib/fillholes.ts` (form keys `fillHoles_*`, boxes.py's own names) and
+  `src/lib/geom/polygon.ts` (the shapely subset), then FillTest,
+  HolePattern and CanStorage. `hex`/`square`/`hbar`/`vbar` and all five
+  hole styles match, concave borders included. Notes:
+  - **`random` divergence:** boxes.py's is unseeded; the port uses seeded
+    Mulberry32 (`seededRandom(1)`), covered by invariants in
+    `test/fillholes.test.ts`.
+  - shapely is emulated for simple polygons only. The mitre buffer follows
+    GEOS (mitre limit 5, input simplification, the inverted-ring skip, line
+    intersection relative to the envelope centre) and answers horizontal-line
+    queries rather than building the polygon. A circle is GEOS's 64-gon.
+    `split` breaks only at crossings, not at touches; no golden reaches that
+    case.
+  - Upstream errors become warnings (CanStorage `canDiameter < 4t`,
+    `canNum < 4`). An empty `randrange` and divisions by zero return early.
+  - CanStorage forces `surroundingspaces` to 0, as upstream does; its debug
+    annotations are not ported.
+  - A golden with hundreds of tiny holes can fail the 0.05 mm cut-length
+    check from 3-decimal rounding alone, so keep such cases small.
+
+## Remaining work (as of `7365ef6`)
+
+- **BeeQueenTransportBox:** an agent was running on `port/p1-beequeen`
+  (worktree `.claude/worktrees/agent-a906d5ae…`) when this note was written.
+  Check that branch's commits before restarting it.
+- **Phase 6:** the RackEdge `R` (`GearSettings`, reusing `gears.ts` `rack()`),
+  then AllEdges and TriangularWall, and RectangularWall's edge choices widened
+  to match what `buildObjects` registers.
+- **PORTING.md §9 rewrite**, from the notes above. Then delete this file.
