@@ -7618,5 +7618,61 @@
       "st_height": 1.5,
       "st_angle": 60
     }
+  },
+  {
+    "name": "ref_fatballdispenser",
+    "generator": "fatballdispenser",
+    "pythonClass": "FatBallDispenser",
+    "params": {}
+  },
+  {
+    "name": "ref_fatballdispenser_labels",
+    "generator": "fatballdispenser",
+    "pythonClass": "FatBallDispenser",
+    "params": {
+      "sides": 5,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_fatballdispenser_nobalcony",
+    "generator": "fatballdispenser",
+    "pythonClass": "FatBallDispenser",
+    "params": {
+      "sides": 8,
+      "balcony_height": 0,
+      "drain_hole_diameter": 6,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_fatballdispenser_nodrain",
+    "generator": "fatballdispenser",
+    "pythonClass": "FatBallDispenser",
+    "params": {
+      "sides": 4,
+      "balcony_height": 0,
+      "drain_hole_diameter": 0,
+      "ball_diameter": 60,
+      "roof_height": 70,
+      "pole_clearance": 5,
+      "balcony_width": 25
+    }
+  },
+  {
+    "name": "ref_fatballdispenser_odd",
+    "generator": "fatballdispenser",
+    "pythonClass": "FatBallDispenser",
+    "params": {
+      "sides": 7,
+      "roof_hole_diameter": 8,
+      "roof_overhang": 30,
+      "slide_clearance": 2,
+      "spacer_width": 20,
+      "pole_clearance_factor": 0.7,
+      "roof_support_fraction": 0.4
+    }
   }
 ]
