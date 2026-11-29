@@ -29,13 +29,13 @@ full plan is at
 | `port/p1-large-a` | Shadowbox, StevensonScreenBox | – | PhotoFrame |
 | `port/p1-large-b` | – | Sphere | BeeQueenTransportBox |
 | `port/p2-parts` | roundKnob, wavyKnob, concaveKnob and nutHole engine pieces; WavyKnob, ConcaveKnob, PoleHook | CoinBankSafe | – |
-| `port/p3-hinges` | – | `edges/hinge.ts` (iIjJkK), `chesthinge.ts` (oOpPqQ), `cabinethinge.ts` (uUvV); `i`/`k`/`v` tops on UniversalBox, with goldens; `gen-golden.py` maps the `hinge_`/`chesthinge_`/`cabinethinge_` keys; edge glyphs and names | The chest hinge has no golden yet; `hexHolesCircle`; back-filling the other `top_edge` boxes; all 7 generators (Ramp, NightLightBox, DiceBox, IntegratedHingeBox, PirateChest, OttoBody, HingeBox) |
+| `port/p3-hinges` | `edges/hinge.ts` (iIjJkK), `chesthinge.ts` (oOpPqQ), `cabinethinge.ts` (uUvV); `hexHolesCircle`; `i`/`k`/`v` tops on UniversalBox, TypeTray, BasedBox and StorageShelf, with goldens; Ramp, HingeBox, IntegratedHingeBox, DiceBox, PirateChest, OttoBody, NightLightBox (`bd65c6c`) | – | – |
 | `port/p5-mech` | NEMA, showBorderPoly and flex2D engine pieces; NemaMount, NemaPattern, FlexTest2, Pulley (`src/lib/pulley.ts`) | – | FrontPanel; RobotArm (servos.py and robot.py) |
 | `port/p5-fillholes` | – | A start on `src/lib/geom/polygon.ts`, plus scratch `test/_probe*.test.ts` to delete | fillHoles itself; FillTest, HolePattern, CanStorage |
 
 **Merged into `port-remaining-generators` as of `52c1d38`:**
 `port/p5-mech`, `port/p2-parts`, `port/p1-small-b`, `port/p1-large-a`,
-`port/p1-large-b`, `port/p1-small-a` and (complete, at `b3574b6`) `port/p1-subclass`, everything committed on them at that
+`port/p1-large-b`, `port/p1-small-a`, `port/p1-subclass` (complete) and `port/p3-hinges` (complete), everything committed on them at that
 point, including the WIP commits. The full suite passes (7168 tests), the
 goldens regenerate unchanged, and the upstream.json gaps are filled. Work not
 yet started on those branches (the last column) should go on new branches
@@ -84,3 +84,23 @@ it to carry on from its branch's last commit. Merge each branch into
 - **Divergence:** boxes.py draws all eight Atreus21 plates as one unlabelled
   part. The port makes each plate its own named part, as SevenSegmentPattern
   does. The geometry is identical.
+
+- **Hinge families** (`edges/hinge.ts`, `chesthinge.ts`, `cabinethinge.ts`):
+  `i`/`k`/`v` tops are offered on UniversalBox, TypeTray, BasedBox and
+  StorageShelf. TypeTray and BasedBox gained boxes.py's `flush_inset` style.
+  `hexHolesCircle` is in `boxes.ts`; OttoBody is its first user.
+- Form keys `hinge_*` route to HingeSettings only when `hingeParams()`
+  declares them (as do the chest and cabinet hinge prefixes), because
+  SideHingeBox's own `hinge_center`/`hinge_radius` share the prefix.
+  `gen-golden.py` excludes those two keys the same way.
+- **Upstream `ValueError`s become warnings:** IntegratedHingeBox, DiceBox and
+  PirateChest (box or lid too low for the hinge, a lid with fewer than 3
+  sides) warn on the field and draw nothing, as DeskSign does.
+- PirateChest offers no hinge options: boxes.py registers HingeSettings
+  there, not ChestHingeSettings, so its chest hinge always uses defaults.
+- NightLightBox: the `style="flush"` default its argparse ignores stays
+  dropped, and `side()` sets `flush_inset` as boxes.py does. It skips blank
+  `BackExtraHoles` lines (boxes.py crashes on them) and warns on unreadable
+  ones. It shows no stackable options, since no edge param picks `s`.
+- Labels boxes.py lacks: HingeBox's walls, OttoBody's clamps, clip and
+  button, and NightLightBox's pins. The labelled goldens still match.
