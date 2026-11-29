@@ -6361,5 +6361,45 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_ramp",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "n": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ramp_ribs",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 200,
+      "y": 60,
+      "h": 150,
+      "n": 2,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_ramp_labelled",
+    "generator": "ramp",
+    "pythonClass": "Ramp",
+    "params": {
+      "x": 150,
+      "y": 80,
+      "h": 120,
+      "n": 1,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]
