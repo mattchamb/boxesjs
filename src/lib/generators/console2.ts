@@ -25,7 +25,7 @@ interface Console2Options {
   gluedPanel: boolean;
 }
 
-class Console2 extends Boxes {
+export class Console2 extends Boxes {
   /** Where the back-wall latch sits along the side wall; set in render(). */
   private latchpos = 0;
 
@@ -58,7 +58,7 @@ class Console2 extends Boxes {
    * `latch`, overriding the base class's flex-door latch with a different
    * signature, which TypeScript does not allow.
    */
-  private latchPart = (move?: string): void => {
+  protected latchPart = (move?: string): void => {
     const t = this.thickness;
     const tw = 8 * t;
     const th = 3 * t;
@@ -77,7 +77,7 @@ class Console2 extends Boxes {
   };
 
   /** U-shaped clip glued over a latch to keep it in its slot. */
-  private latchClamp = (move?: string): void => {
+  protected latchClamp = (move?: string): void => {
     const t = this.thickness;
     const s = 0.1 * t;
     const tw = 4 * t;
@@ -96,7 +96,7 @@ class Console2 extends Boxes {
   };
 
   /** The slot in the side wall that a latch drops into. */
-  private latchHole = (posx: number): void => {
+  protected latchHole = (posx: number): void => {
     this.withRestore(() =>
       this.withHoleColor(undefined, () => {
         const t = this.thickness;

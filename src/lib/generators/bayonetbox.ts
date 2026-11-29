@@ -18,9 +18,9 @@ interface BayonetBoxOptions {
   outside: boolean;
 }
 
-class BayonetBox extends Boxes {
+export class BayonetBox extends Boxes {
   constructor(
-    private o: BayonetBoxOptions,
+    protected o: BayonetBoxOptions,
     config: Partial<BoxesConfig>,
   ) {
     super(config);

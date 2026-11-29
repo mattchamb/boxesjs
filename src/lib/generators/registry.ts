@@ -159,6 +159,12 @@ import { engravingFrame } from './engravingframe';
 import { ottoLegs } from './ottolegs';
 import { ottoSoles } from './ottosoles';
 import { sideHingeBox } from './sidehingebox';
+import { rack19Box, rack10Box } from './rack19box';
+import { sevenSegmentPattern, sevenSegmentClock } from './sevensegment';
+import { filamentSpool } from './filamentspool';
+import { sideDoorHousing } from './sidedoorhousing';
+import { keypad } from './keypad';
+import { atreus21 } from './atreus21';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -316,6 +322,14 @@ const DEFS: GeneratorDef[] = [
   ottoLegs,
   ottoSoles,
   sideHingeBox,
+  rack19Box,
+  rack10Box,
+  sevenSegmentPattern,
+  sevenSegmentClock,
+  filamentSpool,
+  sideDoorHousing,
+  keypad,
+  atreus21,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

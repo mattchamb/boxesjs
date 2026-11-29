@@ -916,6 +916,60 @@
         "boxes/generators/sidehingebox.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "rack19box": {
+      "files": [
+        "boxes/generators/rack19box.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "rack10box": {
+      "files": [
+        "boxes/generators/rack10box.py",
+        "boxes/generators/rack19box.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "sevensegment": {
+      "files": [
+        "boxes/generators/sevensegment.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "sevensegmentclock": {
+      "files": [
+        "boxes/generators/sevensegmentclock.py",
+        "boxes/generators/sevensegment.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "filamentspool": {
+      "files": [
+        "boxes/generators/filamentspool.py",
+        "boxes/generators/bayonetbox.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "sidedoorhousing": {
+      "files": [
+        "boxes/generators/sidedoorhousing.py",
+        "boxes/generators/console2.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "keypad": {
+      "files": [
+        "boxes/generators/keypad.py",
+        "boxes/generators/keyboard.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "atreus21": {
+      "files": [
+        "boxes/generators/atreus21.py",
+        "boxes/generators/keyboard.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

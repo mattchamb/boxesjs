@@ -7324,5 +7324,250 @@
       "thickness": 4,
       "burn": 0.15
     }
+  },
+  {
+    "name": "ref_rack19box",
+    "generator": "rack19box",
+    "pythonClass": "Rack19Box",
+    "params": {}
+  },
+  {
+    "name": "ref_rack19box_labels",
+    "generator": "rack19box",
+    "pythonClass": "Rack19Box",
+    "params": {
+      "depth": 180,
+      "height": 3,
+      "triangle": 30,
+      "d1": 2.5,
+      "d2": 4,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_rack10box",
+    "generator": "rack10box",
+    "pythonClass": "Rack10Box",
+    "params": {}
+  },
+  {
+    "name": "ref_rack10box_labels",
+    "generator": "rack10box",
+    "pythonClass": "Rack10Box",
+    "params": {
+      "depth": 120,
+      "height": 1,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sevensegment",
+    "generator": "sevensegment",
+    "pythonClass": "SevenSegmentPattern",
+    "pythonModule": "sevensegment",
+    "params": {}
+  },
+  {
+    "name": "ref_sevensegment_labels",
+    "generator": "sevensegment",
+    "pythonClass": "SevenSegmentPattern",
+    "pythonModule": "sevensegment",
+    "params": {
+      "digit": 150,
+      "h": 25,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sevensegmentclock",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {}
+  },
+  {
+    "name": "ref_sevensegmentclock_outside",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {
+      "height": 120,
+      "h": 30,
+      "outside": true,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_sevensegmentclock_labels",
+    "generator": "sevensegmentclock",
+    "pythonClass": "SevenSegmentClock",
+    "params": {
+      "height": 80,
+      "h": 25,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_filamentspool",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {}
+  },
+  {
+    "name": "ref_filamentspool_six",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {
+      "h": 60,
+      "outer_diameter": 180,
+      "inner_diameter": 80,
+      "axle_diameter": 30,
+      "sides": 6,
+      "alignment_pins": 1.5,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_filamentspool_labels",
+    "generator": "filamentspool",
+    "pythonClass": "FilamentSpool",
+    "params": {
+      "sides": 10,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {}
+  },
+  {
+    "name": "ref_sidedoorhousing_single_F",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 80,
+      "double_door": false,
+      "bottom_edge": "F",
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_h",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 120,
+      "y": 110,
+      "h": 90,
+      "bottom_edge": "h"
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_e",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "double_door": false,
+      "bottom_edge": "e"
+    }
+  },
+  {
+    "name": "ref_sidedoorhousing_labels",
+    "generator": "sidedoorhousing",
+    "pythonClass": "SideDoorHousing",
+    "params": {
+      "x": 150,
+      "y": 120,
+      "h": 110,
+      "thickness": 3,
+      "burn": 0.05,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_keypad",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {}
+  },
+  {
+    "name": "ref_keypad_labels",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "columns_definition": "3x2 / 4@11",
+      "h": 40,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_keypad_simple_top2",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "cutout_type": "simple",
+      "top2_enable": true,
+      "top2_thickness": 1.2,
+      "led_enable": true,
+      "diode_enable": true,
+      "pcb_mount_enable": false
+    }
+  },
+  {
+    "name": "ref_keypad_top2_castle",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "top2_enable": true,
+      "columns_definition": "2@5x2/3",
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_atreus21",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {}
+  },
+  {
+    "name": "ref_atreus21_labels",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {
+      "columns_definition": "3x2 / 4@11",
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_atreus21_simple",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {
+      "cutout_type": "simple",
+      "hotswap_enable": false,
+      "pcb_mount_enable": false,
+      "led_enable": true,
+      "diode_enable": true,
+      "burn": 0.05
+    }
   }
 ]
