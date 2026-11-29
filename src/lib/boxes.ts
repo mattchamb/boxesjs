@@ -898,6 +898,107 @@ export abstract class Boxes {
     }
   }
 
+  /** NEMA stepper frame sizes: motor width, flange diameter, hole spacing, screw diameter (mm). */
+  static readonly nemaSizes: Readonly<Record<number, readonly [number, number, number, number]>> = {
+    8: [20.3, 16, 15.4, 3],
+    11: [28.2, 22, 23, 4],
+    14: [35.2, 22, 26, 4],
+    16: [39.2, 22, 31, 4],
+    17: [42.2, 22, 31, 4],
+    23: [56.4, 38.1, 47.1, 5.2],
+    24: [60, 36, 49.8, 5.1],
+    34: [86.3, 73, 69.8, 6.6],
+    42: [110, 55.5, 89, 8.5],
+  };
+
+  /**
+   * Holes for mounting a NEMA stepper: the flange and four screws, centred on
+   * (x, y). `size` is the nominal frame size in tenths of an inch.
+   * `screwholes` replaces the standard screw diameter when non-zero.
+   */
+  NEMA(size: number, x = 0, y = 0, angle = 0, screwholes = 0): void {
+    this.withRestore(() => {
+      const [width, flange, holedistance, standard] = Boxes.nemaSizes[size]!;
+      const diameter = screwholes || standard;
+      this.moveTo(x, y, angle);
+      if (this.debug) this.rectangularHole(0, 0, width, width);
+      this.hole(0, 0, 0.5 * flange);
+      for (const sx of [-1, 1]) {
+        for (const sy of [-1, 1]) {
+          this.hole(sx * 0.5 * holedistance, sy * 0.5 * holedistance, 0.5 * diameter);
+        }
+      }
+    });
+  }
+
+  /**
+   * Outline a polygon on the annotation layer, numbering its corners. boxes.py
+   * meant it for debugging; FrontPanel uses it to show each panel's outline.
+   *
+   * The outline is left unstroked here: the first corner's `hole` strokes it
+   * on entry, while the colour is still the annotation one.
+   */
+  showBorderPoly(border: readonly Vec[], color: RGB = ANNOTATIONS): void {
+    this.withRestore(() => {
+      this.setSourceColor(color);
+      this.savedContext(() => {
+        this.ctx.moveTo(border[0]![0], border[0]![1]);
+        for (const [x, y] of border.slice(1)) this.ctx.lineTo(x, y);
+        this.ctx.lineTo(border[0]![0], border[0]![1]);
+      });
+
+      let i = 0;
+      for (const [x, y] of border) {
+        i += 1;
+        this.hole(x, y, 0.5, 0, 0, color);
+        this.text(String(i), x, y, 0, '', 2, color);
+      }
+    });
+  }
+
+  /**
+   * Fill an `x` by `y` rectangle with interlocking spiral cuts, so the panel
+   * bends along both axes. `width` is the spacing between cuts in multiples
+   * of thickness. boxes.py has no `@restore` on this; it ends on a stroke.
+   */
+  flex2D(x: number, y: number, width = 1): void {
+    width *= this.thickness;
+    const cx = Math.floor(x / (5 * width));
+    const cy = Math.floor(y / (5 * width));
+
+    if (cx === 0 || cy === 0) return;
+
+    const wx = x / 5 / cx;
+    const wy = y / 5 / cy;
+
+    const armx = [4 * wx, 90, 4 * wy, 90, 2 * wx, 90, 2 * wy];
+    const army = [4 * wy, 90, 4 * wx, 90, 2 * wy, 90, 2 * wx];
+    for (let i = 0; i < cx; i++) {
+      for (let j = 0; j < cy; j++) {
+        if ((i + j) % 2) {
+          this.savedContext(() => {
+            this.moveTo(5 * i * wx, 5 * j * wy);
+            this.polyline(...armx);
+          });
+          this.savedContext(() => {
+            this.moveTo((5 * i + 5) * wx, (5 * j + 5) * wy, -180);
+            this.polyline(...armx);
+          });
+        } else {
+          this.savedContext(() => {
+            this.moveTo((5 * i + 5) * wx, 5 * j * wy, 90);
+            this.polyline(...army);
+          });
+          this.savedContext(() => {
+            this.moveTo(5 * i * wx, (5 * j + 5) * wy, -90);
+            this.polyline(...army);
+          });
+        }
+      }
+    }
+    this.ctx.stroke();
+  }
+
   /**
    * Text, drawn on the annotation layer by default so it is never cut.
    * `align` combines (top|middle|bottom) with (left|center|right).
