@@ -6273,5 +6273,93 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_typetray_hinge_i",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_hinge_k_labelled",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "k",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_cabinet_v",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*2",
+      "sy": "40*2",
+      "h": 50,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "v",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_basedbox_hinge_k",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 60,
+      "outside": true,
+      "top_edge": "k",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_hinge_i",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*2",
+      "sh": "50*2",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "i",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

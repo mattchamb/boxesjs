@@ -18,7 +18,8 @@ import type { FingerJointSettings } from '../edges/fingerjoint';
 import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { SlottedEdge } from '../edges/slots';
 import { ETCHING } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
+import type { HingeSettings } from '../edges/hinge';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
@@ -232,7 +233,12 @@ class TypeTray extends Boxes {
     let tb: EdgeSpec = tb0;
     let tf: EdgeSpec = tf0;
     const closedtop = isClosedTop(this.o.topEdge);
-    const ignoreWidths = [1, 6];
+    let ignoreWidths = [1, 6];
+    // A hinged lid sits between the walls, as in UniversalBox.
+    if ('ik'.includes(this.o.topEdge)) {
+      (this.edges[this.o.topEdge]!.settings as HingeSettings).style = 'flush_inset';
+      ignoreWidths = [1, 3, 4, 6];
+    }
 
     const be = bottom !== 'e' ? 'f' : 'e';
     // When the dividers are taller than the walls, the extra height has no
@@ -462,6 +468,8 @@ export const typeTray: GeneratorDef = {
     },
     ...HANDLE_PARAMS,
     ...LID_PARAMS,
+    ...hingeParams(),
+    ...cabinetHingeParams(),
     {
       key: 'fingerholes',
       kind: 'enum',

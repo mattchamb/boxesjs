@@ -906,6 +906,19 @@ export abstract class Boxes {
   }
 
   /**
+   * The same grid, kept to a circle of diameter `d` whose bounding square
+   * starts at the cursor. A hole is kept while its centre is within `d/2 - r`
+   * of the middle, so a hole's rim can reach the circle but not cross it.
+   */
+  hexHolesCircle(d: number, settings?: HexHolesSettings): void {
+    this.hexHolesRectangle(d, d, settings, (x, y, r, _b, px, py) => {
+      const cx = x / 2.0;
+      const cy = y / 2.0;
+      return Math.hypot(px - cx, py - cy) > cx - r;
+    });
+  }
+
+  /**
    * Text, drawn on the annotation layer by default so it is never cut.
    * `align` combines (top|middle|bottom) with (left|center|right).
    *
