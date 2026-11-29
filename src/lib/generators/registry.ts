@@ -177,6 +177,9 @@ import { fatBallDispenser } from './fatballdispenser';
 import { photoFrame } from './photoframe';
 import { frontPanel } from './frontpanel';
 import { robotArm } from './robotarm';
+import { fillTest } from './filltest';
+import { holePattern } from './holepattern';
+import { canStorage } from './canstorage';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -354,6 +357,9 @@ const DEFS: GeneratorDef[] = [
   photoFrame,
   frontPanel,
   robotArm,
+  fillTest,
+  holePattern,
+  canStorage,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

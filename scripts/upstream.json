@@ -1044,6 +1044,24 @@
         "boxes/servos.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "filltest": {
+      "files": [
+        "boxes/generators/filltest.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "holepattern": {
+      "files": [
+        "boxes/generators/holepattern.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "canstorage": {
+      "files": [
+        "boxes/generators/can_storage.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
