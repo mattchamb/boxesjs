@@ -33,8 +33,16 @@ full plan is at
 | `port/p5-mech` | NEMA, showBorderPoly and flex2D engine pieces; NemaMount, NemaPattern, FlexTest2, Pulley (`src/lib/pulley.ts`) | – | FrontPanel; RobotArm (servos.py and robot.py) |
 | `port/p5-fillholes` | – | A start on `src/lib/geom/polygon.ts`, plus scratch `test/_probe*.test.ts` to delete | fillHoles itself; FillTest, HolePattern, CanStorage |
 
-`port/p5-mech` has a commit, "Accept a hole pattern's inner cuts as its
-default rendering", that touches shared test code. Review it before merging.
+**Merged into `port-remaining-generators` as of `52c1d38`:**
+`port/p5-mech`, `port/p2-parts`, `port/p1-small-b`, `port/p1-large-a`,
+`port/p1-large-b` and `port/p1-small-a`, everything committed on them at that
+point, including the WIP commits. The full suite passes (7168 tests), the
+goldens regenerate unchanged, and the upstream.json gaps are filled. Work not
+yet started on those branches (the last column) should go on new branches
+cut from `port-remaining-generators`.
+
+Merge conflicts in the JSON files are resolved structurally (by case name or
+key) with a small script. `registry.ts` takes `git merge-file --union`.
 
 ## Still to come after these branches
 
