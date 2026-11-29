@@ -6449,5 +6449,52 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_integratedhingebox",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "lidheight": 20,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_integratedhingebox_fingers",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 120,
+      "y": 80,
+      "h": 60,
+      "outside": false,
+      "lidheight": 30,
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "chesthinge_pin_height": 2.5,
+      "chesthinge_play": 0.2,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_integratedhingebox_labelled",
+    "generator": "integratedhingebox",
+    "pythonClass": "IntegratedHingeBox",
+    "params": {
+      "x": 110,
+      "y": 90,
+      "h": 70,
+      "outside": true,
+      "lidheight": 25,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]

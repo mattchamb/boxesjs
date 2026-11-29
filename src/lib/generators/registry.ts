@@ -139,6 +139,7 @@ import { baffleBox, lightTrapVent } from './bafflebox';
 import { slimLightTrapVent } from './slimlighttrap';
 import { ramp } from './ramp';
 import { hingeBox } from './hingebox';
+import { integratedHingeBox } from './integratedhingebox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -276,6 +277,7 @@ const DEFS: GeneratorDef[] = [
   rectangularWall,
   ramp,
   hingeBox,
+  integratedHingeBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
