@@ -10,7 +10,7 @@
  * not ported, so they are not offered and that branch has nothing to do.
  */
 import { Boxes, type BoxesConfig } from '../boxes';
-import { HANDLE_PARAMS, LID_PARAMS, cabinetHingeParams, hingeParams } from '../params/common';
+import { HANDLE_PARAMS, LID_PARAMS, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import type { ParamValues } from '../params/schema';
 import { TOP_EDGE_CHOICES, drawLid, topEdges } from '../topedge';
@@ -100,6 +100,8 @@ export const basedBox: GeneratorDef = {
     ...LID_PARAMS,
     ...hingeParams(),
     ...cabinetHingeParams(),
+    ...slideOnLidParams(),
+    ...clickParams(),
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new BasedBox(

@@ -14,10 +14,10 @@ import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { checkBolts } from '../edges/bolts';
 import { BoltsPolicy, type FingerJointSettings } from '../edges/fingerjoint';
 import { Color } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import type { ParamValues } from '../params/schema';
-import { BOTTOM_EDGE_CHOICES, TOP_EDGE_CHOICES, drawLid, topEdges } from '../topedge';
+import { BOTTOM_EDGE_CHOICES, TOP_EDGE_CHOICES, addTopEdgeSettings, drawLid, topEdges } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
 
 interface UniversalBoxOptions {
@@ -177,7 +177,7 @@ export const universalBox: GeneratorDef = {
   // boxes.py widens the handle triangle by one thickness so it clears the side
   // walls when the top edge is the carry handle, and overlaps a hinged lid
   // with the sides.
-  paramDefaults: { rt_outset: 1, hinge_outset: true },
+  paramDefaults: addTopEdgeSettings({ roundedtriangle: { outset: 1 }, hinge: { outset: true } }),
   params: [
     { key: 'x', kind: 'length', label: 'Width', unit: 'mm', default: 100, min: 10, max: 1000, step: 1, group: 'dimensions' },
     { key: 'y', kind: 'length', label: 'Depth', unit: 'mm', default: 100, min: 10, max: 1000, step: 1, group: 'dimensions' },
@@ -217,6 +217,8 @@ export const universalBox: GeneratorDef = {
     ...LID_PARAMS,
     ...hingeParams(),
     ...cabinetHingeParams(),
+    ...slideOnLidParams(),
+    ...clickParams(),
     assemblyParam(['bolts'], 'Only the bottom is bolted, so it comes off; the walls stay glued.'),
     ...BOLT_PARAMS,
   ],

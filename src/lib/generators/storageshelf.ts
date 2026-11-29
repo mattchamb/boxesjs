@@ -16,10 +16,10 @@ import { checkBolts, shelfBolts, wallsBetween } from '../edges/bolts';
 import type { FingerJointSettings } from '../edges/fingerjoint';
 import { SlottedEdge } from '../edges/slots';
 import { tenonFootprints, wedgeClearance, type FaceRect } from '../edges/wedgedtenon';
-import { HANDLE_PARAMS, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, BOLT_PARAMS, assemblyParam, cabinetHingeParams, hingeParams } from '../params/common';
+import { HANDLE_PARAMS, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, BOLT_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
-import { BOTTOM_EDGE_CHOICES, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
+import { BOTTOM_EDGE_CHOICES, addTopEdgeSettings, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
 
 interface StorageShelfOptions {
@@ -309,7 +309,7 @@ export const storageShelf: GeneratorDef = {
   // Shelves and dividers are short walls; the standard edge margin would leave
   // many of them with no fingers at all, so this generator starts smaller. The
   // handle outset clears the side walls it rises between.
-  paramDefaults: { fj_surroundingspaces: 0.5, rt_outset: 1 },
+  paramDefaults: addTopEdgeSettings({ fingerjoint: { surroundingspaces: 0.5 }, roundedtriangle: { outset: 1 } }),
   params: [
     {
       key: 'x',
@@ -386,6 +386,8 @@ export const storageShelf: GeneratorDef = {
     ...HANDLE_PARAMS,
     ...hingeParams(),
     ...cabinetHingeParams(),
+    ...slideOnLidParams(),
+    ...clickParams(),
     // Shelf heights are scaled to fit the outside height, so the depth of the
     // stackable feet changes how much room the shelves actually get.
     ...STACKABLE_PARAMS,
