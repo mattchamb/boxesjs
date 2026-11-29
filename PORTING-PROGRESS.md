@@ -156,3 +156,19 @@ it to carry on from its branch's last commit. Merge each branch into
     lid, as boxes.py does. Its local edge is `SlopeTopEdge`.
   - UBox always sets `flush_inset` on the hinge settings, as boxes.py does;
     its "hinged" branch is true only for a `k` top.
+
+- **`port/p4-kamishibai` (merged at `3f4ffe2`):** Kamishibai, 12 cases, with
+  no engine changes. Notes:
+  - **Upstream bug kept:** every three-part-cover test compares against
+    `"three-part lid, higes not provided"`, which isn't how the choice is
+    spelt, so boxes.py never draws that cover. The port offers it as "None
+    (three-part lid)" and says so in the help. The `HingeHoles*` params and the
+    dead branches (`coverPanel3Side`, `coverPanel3Top`,
+    `boxFrontSideCallback`) are not ported.
+  - It extends `Boxes`, not `_TopEdge`: upstream never calls `topEdges`.
+  - It reads class defaults, not overrides: `HingeSettings.relative_params`
+    (so the minimum `FrontExtraDepth` is 3) and `SlideOnLidSettings` play 0.05
+    for the screw offsets. These are module constants.
+  - Drawing the `k` front sets the shared hinge style to `flush_inset`, so the
+    door hinges drawn later are flush_inset too, as upstream.
+  - `lockExtra`'s mismatched open and close `move` sizes are kept for parity.
