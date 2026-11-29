@@ -196,9 +196,12 @@ it to carry on from its branch's last commit. Merge each branch into
 
 ## Remaining work (as of `7365ef6`)
 
-- **BeeQueenTransportBox:** an agent was running on `port/p1-beequeen`
-  (worktree `.claude/worktrees/agent-a906d5ae…`) when this note was written.
-  Check that branch's commits before restarting it.
+- **BeeQueenTransportBox: merged at `816be61`** (16 cases; `Lid.boxes` and
+  `handleCallback` are now protected in lids.py). **Open bug:** the queen
+  icon's yellow outlines go to the *cut* layer, because `layerForRGB` maps
+  unknown colours to cut; boxes.py's LightBurn writer gives yellow its own
+  layer. Fix that in the colour-to-layer mapping. `debugview` is not ported.
+  More than three `sh` values warn where upstream raises AttributeError.
 - **Phase 6:** the RackEdge `R` (`GearSettings`, reusing `gears.ts` `rack()`),
   then AllEdges and TriangularWall, and RectangularWall's edge choices widened
   to match what `buildObjects` registers.
