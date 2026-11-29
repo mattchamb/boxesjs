@@ -1062,6 +1062,12 @@
         "boxes/generators/smallpartstray2.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "kamishibai": {
+      "files": [
+        "boxes/generators/kamishibai.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
