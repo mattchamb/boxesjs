@@ -778,6 +778,12 @@
         "boxes/generators/unevenheightbox.py"
       ],
       "sha": "84e392b39191"
+    },
+    "sphere": {
+      "files": [
+        "boxes/generators/sphere.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
