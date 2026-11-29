@@ -803,6 +803,34 @@
         "boxes/pulley.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "wavyknob": {
+      "files": [
+        "boxes/generators/wavyknob.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "concaveknob": {
+      "files": [
+        "boxes/generators/concaveknob.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "polehook": {
+      "files": [
+        "boxes/generators/polehook.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "coinbanksafe": {
+      "files": [
+        "boxes/generators/coinbanksafe.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

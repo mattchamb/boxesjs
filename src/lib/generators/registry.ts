@@ -141,6 +141,10 @@ import { nemaMount } from './nemamount';
 import { nemaPattern } from './nemapattern';
 import { flexTest2 } from './flextest2';
 import { pulley } from './pulley';
+import { wavyKnob } from './wavyknob';
+import { concaveKnob } from './concaveknob';
+import { poleHook } from './polehook';
+import { coinBankSafe } from './coinbanksafe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -280,6 +284,10 @@ const DEFS: GeneratorDef[] = [
   nemaPattern,
   flexTest2,
   pulley,
+  wavyKnob,
+  concaveKnob,
+  poleHook,
+  coinBankSafe,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
