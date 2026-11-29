@@ -25,7 +25,7 @@ full plan is at
 |---|---|---|---|
 | `port/p1-small-a` | – | Arcade, BirdHouse, DiceTower, EngravingFrame, OttoLegs, OttoSoles, SideHingeBox. **upstream.json entries are missing** | – |
 | `port/p1-small-b` | BeeQueenCage, DinRailBox, SlidingLidBox, Shoe | – | HobbyCase, FatBallDispenser |
-| `port/p1-subclass` | Rack19Box, Rack10Box, SevenSegmentPattern, SevenSegmentClock, FilamentSpool, SideDoorHousing | – | Keypad and Atreus21 (need `src/lib/keyboard.ts`) |
+| `port/p1-subclass` | Rack19Box, Rack10Box, SevenSegmentPattern, SevenSegmentClock, FilamentSpool, SideDoorHousing, Keypad, Atreus21 (`src/lib/keyboard.ts` mixin); full `npm test` green at `975ce3d` | – | – |
 | `port/p1-large-a` | Shadowbox, StevensonScreenBox | – | PhotoFrame |
 | `port/p1-large-b` | – | Sphere | BeeQueenTransportBox |
 | `port/p2-parts` | roundKnob, wavyKnob, concaveKnob and nutHole engine pieces; WavyKnob, ConcaveKnob, PoleHook | CoinBankSafe | – |
@@ -35,7 +35,7 @@ full plan is at
 
 **Merged into `port-remaining-generators` as of `52c1d38`:**
 `port/p5-mech`, `port/p2-parts`, `port/p1-small-b`, `port/p1-large-a`,
-`port/p1-large-b` and `port/p1-small-a`, everything committed on them at that
+`port/p1-large-b`, `port/p1-small-a` and (complete, at `b3574b6`) `port/p1-subclass`, everything committed on them at that
 point, including the WIP commits. The full suite passes (7168 tests), the
 goldens regenerate unchanged, and the upstream.json gaps are filled. Work not
 yet started on those branches (the last column) should go on new branches
@@ -70,3 +70,17 @@ Run **at most two or three agents at once**: nine in parallel burned through
 the usage limit. For each one, point it at its worktree and this file, and tell
 it to carry on from its branch's last commit. Merge each branch into
 `port-remaining-generators` as it finishes, before starting the next.
+
+## Notes for the PORTING.md §9 rewrite
+
+- **`src/lib/keyboard.ts`** (from Keypad, then Atreus21): the `keyboard.py`
+  mixin as `keyboardParts(Base)`, in the style of `drillStandParts`, plus
+  `parseColumnsDefinition` and `keyboardParams()`. The cutout type is offered
+  as castle or simple. boxes.py takes any string and treats everything but
+  "castle" as simple.
+- Keypad's deeper top edge (`gGH`) copies the finger-joint settings with a
+  larger thickness, as CoinDisplay and StackableBin do. `fj_surroundingspaces`
+  defaults to 1, as upstream.
+- **Divergence:** boxes.py draws all eight Atreus21 plates as one unlabelled
+  part. The port makes each plate its own named part, as SevenSegmentPattern
+  does. The geometry is identical.
