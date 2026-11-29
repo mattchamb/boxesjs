@@ -6401,5 +6401,53 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_hingebox",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "lidheight": 20,
+      "splitlid": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_hingebox_split",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 60,
+      "outside": true,
+      "lidheight": 25,
+      "splitlid": 40,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_hingebox_outside_style_labelled",
+    "generator": "hingebox",
+    "pythonClass": "HingeBox",
+    "params": {
+      "x": 110,
+      "y": 80,
+      "h": 70,
+      "outside": false,
+      "lidheight": 20,
+      "splitlid": 30,
+      "cabinethinge_style": "outside",
+      "cabinethinge_hinges": 3,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]

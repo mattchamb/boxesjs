@@ -784,6 +784,12 @@
         "boxes/generators/ramp.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "hingebox": {
+      "files": [
+        "boxes/generators/hingebox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
