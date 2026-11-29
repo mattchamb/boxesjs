@@ -6337,5 +6337,46 @@
       "burn": 0.05,
       "labels": true
     }
+  },
+  {
+    "name": "ref_keypad",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {}
+  },
+  {
+    "name": "ref_keypad_labels",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "columns_definition": "3x2 / 4@11",
+      "h": 40,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_keypad_simple_top2",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "cutout_type": "simple",
+      "top2_enable": true,
+      "top2_thickness": 1.2,
+      "led_enable": true,
+      "diode_enable": true,
+      "pcb_mount_enable": false
+    }
+  },
+  {
+    "name": "ref_keypad_top2_castle",
+    "generator": "keypad",
+    "pythonClass": "Keypad",
+    "params": {
+      "top2_enable": true,
+      "columns_definition": "2@5x2/3",
+      "burn": 0.05
+    }
   }
 ]

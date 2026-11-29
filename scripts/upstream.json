@@ -818,6 +818,13 @@
         "boxes/generators/console2.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "keypad": {
+      "files": [
+        "boxes/generators/keypad.py",
+        "boxes/generators/keyboard.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
