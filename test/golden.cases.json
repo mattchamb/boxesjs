@@ -6551,5 +6551,54 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_piratechest",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "n": 5,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_piratechest_even",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 140,
+      "y": 90,
+      "h": 70,
+      "outside": false,
+      "n": 4,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_piratechest_three_labelled",
+    "generator": "piratechest",
+    "pythonClass": "PirateChest",
+    "params": {
+      "x": 120,
+      "y": 100,
+      "h": 80,
+      "outside": true,
+      "n": 3,
+      "fj_finger": 1,
+      "fj_space": 1,
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]
