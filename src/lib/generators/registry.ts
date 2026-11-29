@@ -165,6 +165,7 @@ import { filamentSpool } from './filamentspool';
 import { sideDoorHousing } from './sidedoorhousing';
 import { keypad } from './keypad';
 import { atreus21 } from './atreus21';
+import { hobbyCase } from './hobbycase';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -330,6 +331,7 @@ const DEFS: GeneratorDef[] = [
   sideDoorHousing,
   keypad,
   atreus21,
+  hobbyCase,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

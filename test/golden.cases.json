@@ -7569,5 +7569,54 @@
       "diode_enable": true,
       "burn": 0.05
     }
+  },
+  {
+    "name": "ref_hobbycase",
+    "generator": "hobbycase",
+    "pythonClass": "HobbyCase",
+    "params": {}
+  },
+  {
+    "name": "ref_hobbycase_labels",
+    "generator": "hobbycase",
+    "pythonClass": "HobbyCase",
+    "params": {
+      "unit_w": "150:215",
+      "shelves_n": "1:2",
+      "rows": 4,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_hobbycase_plain",
+    "generator": "hobbycase",
+    "pythonClass": "HobbyCase",
+    "params": {
+      "unit_w": "120",
+      "shelves_n": "3",
+      "rows": 5,
+      "unit_d": 90,
+      "unit_h": 40,
+      "add_rails": false,
+      "add_cover": false,
+      "inset_shelves": false,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_hobbycase_settings",
+    "generator": "hobbycase",
+    "pythonClass": "HobbyCase",
+    "params": {
+      "unit_w": "100*2",
+      "shelves_n": "1:0",
+      "rows": 3,
+      "fj_finger": 3,
+      "fj_space": 3,
+      "st_height": 1.5,
+      "st_angle": 60
+    }
   }
 ]
