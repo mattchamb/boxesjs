@@ -6378,5 +6378,35 @@
       "columns_definition": "2@5x2/3",
       "burn": 0.05
     }
+  },
+  {
+    "name": "ref_atreus21",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {}
+  },
+  {
+    "name": "ref_atreus21_labels",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {
+      "columns_definition": "3x2 / 4@11",
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_atreus21_simple",
+    "generator": "atreus21",
+    "pythonClass": "Atreus21",
+    "params": {
+      "cutout_type": "simple",
+      "hotswap_enable": false,
+      "pcb_mount_enable": false,
+      "led_enable": true,
+      "diode_enable": true,
+      "burn": 0.05
+    }
   }
 ]

@@ -142,6 +142,7 @@ import { sevenSegmentPattern, sevenSegmentClock } from './sevensegment';
 import { filamentSpool } from './filamentspool';
 import { sideDoorHousing } from './sidedoorhousing';
 import { keypad } from './keypad';
+import { atreus21 } from './atreus21';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -284,6 +285,7 @@ const DEFS: GeneratorDef[] = [
   filamentSpool,
   sideDoorHousing,
   keypad,
+  atreus21,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

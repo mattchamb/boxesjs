@@ -825,6 +825,13 @@
         "boxes/generators/keyboard.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "atreus21": {
+      "files": [
+        "boxes/generators/atreus21.py",
+        "boxes/generators/keyboard.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
