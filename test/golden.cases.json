@@ -7674,5 +7674,69 @@
       "pole_clearance_factor": 0.7,
       "roof_support_fraction": 0.4
     }
+  },
+  {
+    "name": "ref_photoframe",
+    "generator": "photoframe",
+    "pythonClass": "PhotoFrame",
+    "params": {}
+  },
+  {
+    "name": "ref_photoframe_labels",
+    "generator": "photoframe",
+    "pythonClass": "PhotoFrame",
+    "params": {
+      "x": 127,
+      "y": 89,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_photoframe_unsplit_labels",
+    "generator": "photoframe",
+    "pythonClass": "PhotoFrame",
+    "params": {
+      "split_front": false,
+      "mount_num": 0,
+      "golden_mat": false,
+      "matting_w": 15,
+      "matting_h": 22.5,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_photoframe_glass",
+    "generator": "photoframe",
+    "pythonClass": "PhotoFrame",
+    "params": {
+      "golden_mat": false,
+      "glass_w": 140,
+      "glass_h": 190,
+      "matting_overlap": 5,
+      "frame_w": 25,
+      "frame_overlap": 6,
+      "guide_fudge": 3,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_photoframe_settings",
+    "generator": "photoframe",
+    "pythonClass": "PhotoFrame",
+    "params": {
+      "golden_mat": false,
+      "matting_w": 20,
+      "matting_h": 30,
+      "mount_num": 2,
+      "mount_style": "straight edge, extended",
+      "mount_d_head": 6.5,
+      "mount_d_shaft": 3,
+      "dt_size": 3,
+      "dt_depth": 1.5,
+      "dt_angle": 45,
+      "thickness": 5
+    }
   }
 ]

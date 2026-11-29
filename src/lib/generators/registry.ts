@@ -167,6 +167,7 @@ import { keypad } from './keypad';
 import { atreus21 } from './atreus21';
 import { hobbyCase } from './hobbycase';
 import { fatBallDispenser } from './fatballdispenser';
+import { photoFrame } from './photoframe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -334,6 +335,7 @@ const DEFS: GeneratorDef[] = [
   atreus21,
   hobbyCase,
   fatBallDispenser,
+  photoFrame,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

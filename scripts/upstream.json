@@ -982,6 +982,12 @@
         "boxes/generators/fatballdispenser.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "photoframe": {
+      "files": [
+        "boxes/generators/photoframe.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
