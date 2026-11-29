@@ -137,3 +137,22 @@ it to carry on from its branch's last commit. Merge each branch into
     draws. Underscored numbers and `inf`/`nan` are rejected. An unknown NEMA
     size warns where boxes.py skips it silently. All panels are one part.
 - Agents sharing the scratchpad should each use their own subfolder.
+
+- **`port/p4-topedge` (merged at `786da6b`):** `edges/slideonlid.ts`
+  (`lLmMnN`), `edges/click.ts` (`cC`), `L`/`c` tops (`TOP_EDGE_CHOICES` is
+  now `'efFhcSikvLtG'`) on UniversalBox, TypeTray, BasedBox and
+  StorageShelf, and `addTopEdgeSettings` in `topedge.ts` (lids.py's
+  per-family overrides as `paramDefaults`), plus UBox, RoyalGame and
+  SmallPartsTray2. Notes:
+  - `SlideOnLidSettings.edgeObjects` defaults `chars` to None upstream, so
+    each edge keeps its class char (n is the lid's right edge, m its left).
+    Assigning the documented `lLmMnN` swaps left and right.
+  - `drawLid` passes no bed bolts for `c`, since the click edges ignore them.
+    The minimum click hook length (1× thickness) is the port's choice.
+  - RoyalGame offers no slide-on settings (boxes.py registers none for it).
+    Its pieces stay unlabelled: a label is wider than a 20 mm piece and would
+    widen the sheet.
+  - SmallPartsTray2 fixes its edges at `e` (top) and `F` (bottom), with no
+    lid, as boxes.py does. Its local edge is `SlopeTopEdge`.
+  - UBox always sets `flush_inset` on the hinge settings, as boxes.py does;
+    its "hinged" branch is true only for a `k` top.
