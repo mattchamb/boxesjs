@@ -184,6 +184,7 @@ import { kamishibai } from './kamishibai';
 import { fillTest } from './filltest';
 import { holePattern } from './holepattern';
 import { canStorage } from './canstorage';
+import { beeQueenTransportBox } from './beequeentransportbox';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -368,6 +369,7 @@ const DEFS: GeneratorDef[] = [
   fillTest,
   holePattern,
   canStorage,
+  beeQueenTransportBox,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

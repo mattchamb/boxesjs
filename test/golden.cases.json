@@ -9368,5 +9368,176 @@
       "x": 120,
       "y": 90
     }
+  },
+  {
+    "name": "ref_beequeentransportbox",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {}
+  },
+  {
+    "name": "ref_beequeentransportbox_labels",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true,
+      "lid_cover": "queenicon_airholes"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_flat",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "flat",
+      "lid_cover": "queenicon_airholes"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_queen90",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_cover": "queenicon",
+      "lid_queenicon_angle": 90,
+      "lid_queenicon_scale": 60
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_ontop_air",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "ontop",
+      "lid_cover": "airholes",
+      "top_edge": "S"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_chest",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "chest",
+      "lid_cover": "queenicon_airholes",
+      "bottom_edge": "F"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_handle",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_handle": "long_rounded",
+      "lid_cover": "queenicon_airholes",
+      "bottom_edge": "h"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_knob",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "flat",
+      "lid_handle": "knob",
+      "lid_cover": "airholes",
+      "bottom_edge": "š"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_flatbrim",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "flatbrim",
+      "lid_cover": "queenicon",
+      "bottom_edge": "e",
+      "top_edge": "t"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_flatfang",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "lid_style": "flatfang",
+      "top_edge": "G"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_hatching",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "sx": "5:30*6:5",
+      "sy": "5:30*4:5",
+      "sh": "0:95",
+      "ah": "60:20",
+      "layer1": "NicotHatchingCage",
+      "layer0": "NicotIncubatorCage",
+      "lid_cover": "queenicon_airholes"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_plastmix",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "layer1": "PlastmixTransportCage",
+      "layer0": "None",
+      "lid_style": "none"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_china",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "layer1": "ChinaTransportCage",
+      "layer0": "AirHolesForChinaTransportCage",
+      "thickness": 4
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_jzsbzs",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "sx": "5:35*3:5",
+      "sy": "5:22*3:5",
+      "sh": "8:60",
+      "aw": 4.2,
+      "ah": "30:25",
+      "ax": "9.5:20:10.5:20:10.5:20:9.5",
+      "ay": "11:20:9:20:9:20",
+      "layer1": "JZsBZsCage",
+      "layer0": "None",
+      "lid_cover": "queenicon"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_threelayer",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "sx": "5:30*3:5",
+      "sy": "5:30*3:5",
+      "sh": "5:10:60",
+      "layer0": "AirHolesForNicotHatchingCage",
+      "layer1": "AirHolesForNicotIncubatorCage",
+      "layer2": "NicotHatchingCage"
+    }
+  },
+  {
+    "name": "ref_beequeentransportbox_toosmall",
+    "generator": "beequeentransportbox",
+    "pythonClass": "BeeQueenTransportBox",
+    "params": {
+      "sy": "5:15*3:5",
+      "layer1": "ChinaTransportCage",
+      "lid_style": "none"
+    }
   }
 ]

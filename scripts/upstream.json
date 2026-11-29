@@ -1086,6 +1086,13 @@
         "boxes/generators/can_storage.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "beequeentransportbox": {
+      "files": [
+        "boxes/generators/beequeentransportbox.py",
+        "boxes/lids.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }
