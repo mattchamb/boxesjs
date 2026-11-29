@@ -1667,15 +1667,18 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
   }
 
   // The hinge families have boolean settings, so they keep them, as Grooved does.
+  // Only the keys the hinge blocks declare are routed: SideHingeBox has
+  // `hinge_center`/`hinge_radius` of its own, which boxes.py names the same.
   const hingeFamilies: Record<string, Record<string, number | string | boolean>> = {};
-  for (const [prefix, family] of [
-    ['hinge_', 'Hinge'],
-    ['chesthinge_', 'ChestHinge'],
-    ['cabinethinge_', 'CabinetHinge'],
+  for (const [prefix, family, specs] of [
+    ['hinge_', 'Hinge', hingeParams()],
+    ['chesthinge_', 'ChestHinge', chestHingeParams()],
+    ['cabinethinge_', 'CabinetHinge', cabinetHingeParams()],
   ] as const) {
+    const keys = new Set(specs.map((s) => s.key));
     const settings: Record<string, number | string | boolean> = {};
     for (const [k, v] of Object.entries(values)) {
-      if (k.startsWith(prefix) && v !== undefined) settings[k.slice(prefix.length)] = v;
+      if (keys.has(k) && v !== undefined) settings[k.slice(prefix.length)] = v;
     }
     hingeFamilies[family] = settings;
   }

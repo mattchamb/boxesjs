@@ -112,7 +112,8 @@ def main() -> int:
                 key = "HandleEdge_" + key[3:]
             elif key.startswith("gr_"):
                 key = "Grooved_" + key[3:]
-            elif key.startswith("hinge_"):
+            # SideHingeBox's own hinge_center/hinge_radius are not Hinge settings.
+            elif key.startswith("hinge_") and key not in ("hinge_center", "hinge_radius"):
                 key = "Hinge_" + key[6:]
             elif key.startswith("chesthinge_"):
                 key = "ChestHinge_" + key[11:]
