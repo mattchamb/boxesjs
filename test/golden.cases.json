@@ -6600,5 +6600,36 @@
       "burn": 0.1,
       "labels": true
     }
+  },
+  {
+    "name": "ref_ottobody",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ottobody_fingers",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "chesthinge_finger_joints_on_box": true,
+      "chesthinge_finger_joints_on_lid": true,
+      "chesthinge_hinge_strength": 1.5,
+      "thickness": 4,
+      "burn": 0.05
+    }
+  },
+  {
+    "name": "ref_ottobody_labelled",
+    "generator": "ottobody",
+    "pythonClass": "OttoBody",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]
