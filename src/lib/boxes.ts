@@ -32,6 +32,7 @@ import { HexHolesSettings, type HexHoleSkip } from './hexholes';
 import { Parts } from './parts';
 import { Gears } from './gears';
 import { kerf, type Vec } from './geom/vectors';
+import { bounds as polygonBounds, containsConvex, erodeMitre, pointBuffer, ringDistance, seededRandom } from './geom/polygon';
 import type { SettingsOverrides } from './edges/settings';
 
 const DEG = Math.PI / 180;
@@ -1026,6 +1027,227 @@ export abstract class Boxes {
       }
     }
     this.ctx.stroke();
+  }
+
+  /**
+   * Fill the polygon `border` with holes in a `pattern` (`random`, `hex`,
+   * `square`, `hbar` or `vbar`; anything else draws nothing). boxes.py does
+   * the geometry with shapely; `geom/polygon.ts` stands in for the calls it
+   * makes, following GEOS where its rounding reaches the sheet.
+   *
+   * `random` takes `rng` in place of boxes.py's unseeded `random.randrange`,
+   * so a pattern is the same on every render; the default is seeded.
+   */
+  fillHoles(
+    pattern: string,
+    border: readonly Vec[],
+    maxRadius: number,
+    hspace = 3,
+    bspace = 0,
+    minRadius = 0.5,
+    style = 'round',
+    barLength = 50,
+    maxRandom = 1000,
+    rng: () => number = seededRandom(1),
+  ): void {
+    if (!['random', 'hex', 'square', 'hbar', 'vbar'].includes(pattern)) return;
+    const shapes: Record<string, [number, number]> = {
+      round: [0, 0],
+      triangle: [3, 60],
+      square: [4, 0],
+      hexagon: [6, 30],
+      octagon: [8, 22.5],
+    };
+    const shape = shapes[style];
+    if (!shape) throw new Error(`fillHoles - unknown hole style: ${style}`);
+    const [n, a] = shape;
+
+    this.withRestore(() =>
+      this.withHoleColor(undefined, () => {
+        if (this.debug) this.showBorderPoly(border);
+
+        let pts: Vec[] = [...border];
+        let [minX, minY, maxX, maxY] = polygonBounds(pts);
+
+        if (pattern === 'vbar') {
+          pts = pts.map(([x, y]) => [maxY - y + minY, x] as Vec);
+          [minX, minY, maxX, maxY] = polygonBounds(pts);
+          this.moveTo(0, maxX + minX, -90);
+          pattern = 'hbar';
+          if (this.debug) this.showBorderPoly(pts, Color.MAGENTA);
+        }
+        const borderDistance = (x: number, y: number) => ringDistance(pts, [x, y]);
+
+        // The next smaller radius that fits a whole number of holes across...
+        const nx = Math.ceil((maxX - minX - 2 * bspace + hspace) / (2 * maxRadius + hspace));
+        const maxRadiusX = (maxX - minX - 2 * bspace - (nx - 1) * hspace) / nx / 2;
+        // ...and down.
+        let ny: number;
+        let maxRadiusY: number;
+        if (pattern === 'hex') {
+          ny = Math.ceil((maxY - minY - 2 * bspace - 2 * maxRadius) / ((Math.sqrt(3) / 2) * (2 * maxRadius + hspace)));
+          maxRadiusY = (maxY - minY - 2 * bspace - (Math.sqrt(3) / 2) * ny * hspace) / (Math.sqrt(3) * ny + 2);
+        } else {
+          ny = Math.ceil((maxY - minY - 2 * bspace + hspace) / (2 * maxRadius + hspace));
+          maxRadiusY = (maxY - minY - 2 * bspace - (ny - 1) * hspace) / ny / 2;
+        }
+        // boxes.py divides by these and raises ZeroDivisionError; nothing fits.
+        if (nx === 0 || (pattern !== 'hex' && ny === 0)) return;
+
+        if (pattern === 'random') {
+          const cell = 2 * maxRadius + hspace;
+          const grid = new Map<string, [number, number, number][]>();
+          const lo = [Math.floor(minX + bspace), Math.floor(minY + bspace)] as const;
+          const hi = [Math.ceil(maxX - bspace), Math.ceil(maxY - bspace)] as const;
+          // random.randrange raises on an empty range.
+          if (hi[0] <= lo[0] || hi[1] <= lo[1]) return;
+          const randrange = (l: number, h: number) => l + Math.floor(rng() * (h - l));
+          let i = 0;
+          let misses = 0; // in a row
+          while (i < maxRandom && misses < 20) {
+            i += 1;
+            misses += 1;
+            const x = randrange(lo[0], hi[0]);
+            const y = randrange(lo[1], hi[1]);
+            if (!containsConvex(pts, pointBuffer(x, y, minRadius + bspace))) continue;
+            const gx0 = Math.floor(x / cell);
+            const gy0 = Math.floor(y / cell);
+            const bdist = borderDistance(x, y) - bspace;
+            let hdist = maxRadius;
+            search: for (const gx of [-1, 0, 1]) {
+              for (const gy of [-1, 0, 1]) {
+                for (const [x2, y2, r2] of grid.get(`${gx0 + gx},${gy0 + gy}`) ?? []) {
+                  hdist = Math.min(hdist, Math.hypot(x - x2, y - y2) - r2 - hspace);
+                  if (hdist < minRadius) {
+                    hdist = 0;
+                    break search;
+                  }
+                }
+              }
+            }
+            let r = Math.min(bdist, hdist);
+            if (r < minRadius) continue;
+            if (r > maxRadius) r = maxRadius;
+            const key = `${gx0},${gy0}`;
+            grid.set(key, [...(grid.get(key) ?? []), [x, y, r]]);
+            misses = 0;
+            this.regularPolygonHole(x, y, r, 0, n, a);
+          }
+        } else if (pattern === 'square' || pattern === 'hex') {
+          // The 'optimum' hole size.
+          maxRadius = Math.min(maxRadiusX, maxRadiusY);
+          // At least one row has to fit; rows run horizontally.
+          if (maxY - minY < 2 * maxRadius + 2 * bspace) return;
+
+          // The cut polygons are a hair wider than the test ones, so a line
+          // cut by one is inside the other.
+          const outerCut = erodeMitre(pts, bspace - 0.000001);
+          const outerTest = erodeMitre(pts, bspace - 0.01);
+          // Shrunk by a hole, for where full-size holes fit.
+          const innerCut = erodeMitre(pts, bspace + maxRadius - 0.0001);
+          const innerTest = erodeMitre(pts, bspace + maxRadius - 0.001);
+          const xCpl = outerCut.minX;
+          const stepX = 2 * maxRadiusX + hspace;
+
+          let row = 0;
+          let y = minY + bspace + maxRadiusY;
+          while (y < maxY - bspace - maxRadiusY) {
+            const xs = pattern === 'square' || row % 2 === 0 ? minX + bspace + maxRadiusX : minX + maxRadiusX * 2 + hspace / 2 + bspace;
+            const outerSplit = outerCut.splitLine(xCpl, maxX + 1, y);
+            const innerSplit = innerCut.splitLine(xCpl, maxX + 1, y);
+            const innerOk = (k: number) => innerTest.containsLine(innerSplit[k]![0], innerSplit[k]![1], y);
+            let k = 0;
+
+            for (const [xStart, xEnd] of outerSplit) {
+              if (!outerTest.containsLine(xStart, xEnd, y)) continue;
+              let xw = Math.ceil((xStart - xs) / stepX) * stepX + xs;
+
+              // The inner line that matches.
+              while (k < innerSplit.length && (innerSplit[k]![1] < xw || !innerOk(k))) k++;
+
+              while (!(xw > xEnd)) {
+                if (innerSplit.length > k && xw > innerSplit[k]![0]) {
+                  // Inside the inner polygon: full-size holes.
+                  while (xw < innerSplit[k]![1]) {
+                    this.regularPolygonHole(xw, y, maxRadius, 0, n, a);
+                    xw += stepX;
+                  }
+                  while (k < innerSplit.length && (innerSplit[k]![0] < xw || !innerOk(k))) k++;
+                  if (xw > xEnd) break;
+                }
+                // Near the border, sized to keep clear of it.
+                const r = Math.min(borderDistance(xw, y) - bspace, maxRadius);
+                if (r >= minRadius) this.regularPolygonHole(xw, y, r, 0, n, a);
+                xw += stepX;
+              }
+            }
+
+            row += 1;
+            y += pattern === 'square' ? 2 * maxRadiusY + hspace - 0.0001 : (Math.sqrt(3) / 2) * (2 * maxRadiusY + hspace) - 0.0001;
+          }
+        } else {
+          // hbar, and vbar turned on its side.
+          maxRadius = maxRadiusY;
+          if (maxY - minY < 2 * maxRadius + 2 * bspace) return;
+          const shrink = erodeMitre(pts, bspace + maxRadius - 0.01);
+          const cut = erodeMitre(pts, bspace + maxRadius - 0.000001);
+          if (this.debug && !shrink.isEmpty) this.showBorderPoly(shrink.curves[0]!.slice(0, -1));
+
+          const segmentLength = [barLength / 2, barLength];
+          let segmentMax = 1;
+          let segmentToggle = false;
+          let y = minY + bspace + maxRadius;
+          const bar = (x0: number, x1: number) => {
+            this.setSourceColor(INNER_CUT);
+            this.savedContext(() => {
+              this.moveTo(x0, y + maxRadius, 0);
+              this.edge(x1 - x0);
+              this.corner(-180, maxRadius);
+              this.edge(x1 - x0);
+              this.corner(-180, maxRadius);
+            });
+          };
+
+          const stepY = 2 * maxRadiusY + hspace - 0.0001;
+          while (y < maxY - bspace - maxRadius) {
+            // Lines alternate between starting long and starting short.
+            if (segmentToggle) segmentMax = 0;
+            segmentToggle = !segmentToggle;
+
+            for (const [xs0, xe0] of cut.splitLine(minX - 1, maxX + 1, y)) {
+              if (!shrink.containsLine(xs0, xe0, y)) continue;
+              if (xe0 - xs0 > segmentLength[segmentMax]!) {
+                // A long line is cut into bars. The working line runs from
+                // p0 to p1, and comes out reversed when the last bar
+                // overshoots, as boxes.py's LineString does.
+                let p0 = xs0;
+                let p1 = xe0;
+                let length = xe0 - xs0;
+                while (length > 0) {
+                  const xStart = Math.min(p0, p1);
+                  const xwEnd = Math.max(p0, p1);
+                  // LineString.interpolate clamps to the line's length.
+                  const len = Math.abs(p1 - p0);
+                  const d = Math.min(segmentLength[segmentMax]!, len);
+                  const xEnd = len === 0 ? p0 : p0 + (d * (p1 - p0)) / len;
+                  bar(xStart, xEnd);
+                  length -= xEnd - xStart + hspace + 2 * maxRadius;
+                  p0 = xEnd + hspace + 2 * maxRadius;
+                  p1 = xwEnd;
+                  segmentMax = 1;
+                }
+              } else {
+                bar(xs0, xe0);
+                segmentMax = 1;
+                // A line that starts short skips its short bar.
+                if (segmentToggle) segmentMax = 0;
+              }
+            }
+            y += stepY;
+          }
+        }
+      }),
+    );
   }
 
   /**
