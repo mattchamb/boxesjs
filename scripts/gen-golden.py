@@ -119,6 +119,10 @@ def main() -> int:
                 key = "ChestHinge_" + key[11:]
             elif key.startswith("cabinethinge_"):
                 key = "CabinetHinge_" + key[13:]
+            elif key.startswith("slideonlid_"):
+                key = "SlideOnLid_" + key[11:]
+            elif key.startswith("click_"):
+                key = "Click_" + key[6:]
             argv += [f"--{key}", str(value)]
         # Keep the reference geometry pure unless the case says otherwise.
         argv += ["--reference", "0"]

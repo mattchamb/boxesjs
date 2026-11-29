@@ -172,6 +172,14 @@ export const EDGE_INFO: Record<string, { name: string; description: string }> = 
   U: { name: 'Cabinet hinge (lid)', description: 'The lid’s slots for a `u` edge’s eyes' },
   v: { name: 'Cabinet-hinged lid', description: 'Cabinet hinge for a lid opening through 90°; as a top edge, a hinged lid' },
   V: { name: 'Cabinet hinge (90° lid)', description: 'The lid’s slots for a `v` edge’s eyes' },
+  l: { name: 'Slide-on lid back', description: 'The lid’s finger joint at the back' },
+  L: { name: 'Slide-on lid', description: 'Finger holes for the lid’s back; as a top edge, a lid sliding in from the front' },
+  m: { name: 'Slide-on lid left', description: 'The lid’s left edge, with pin and spring' },
+  M: { name: 'Slide-on lid rail (left)', description: 'The box’s left side, standing above the lid as a rail' },
+  n: { name: 'Slide-on lid right', description: 'The lid’s right edge, with pin and spring' },
+  N: { name: 'Slide-on lid rail (right)', description: 'The box’s right side, standing above the lid as a rail' },
+  c: { name: 'Click-on lid', description: 'Flexible hooks; as a top edge, a lid that clicks on' },
+  C: { name: 'Click-on lid (lid)', description: 'The lid’s slots for a `c` edge’s hooks' },
 };
 
 export function edgeName(char: string): string {
