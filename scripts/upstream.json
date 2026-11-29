@@ -874,6 +874,48 @@
         "boxes/generators/sphere.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "arcade": {
+      "files": [
+        "boxes/generators/arcade.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "birdhouse": {
+      "files": [
+        "boxes/generators/birdhouse.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "dicetower": {
+      "files": [
+        "boxes/generators/dicetower.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "engravingframe": {
+      "files": [
+        "boxes/generators/engravingframe.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "ottolegs": {
+      "files": [
+        "boxes/generators/ottolegs.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "ottosoles": {
+      "files": [
+        "boxes/generators/ottosoles.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "sidehingebox": {
+      "files": [
+        "boxes/generators/sidehingebox.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

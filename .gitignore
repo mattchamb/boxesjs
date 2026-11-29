@@ -11,3 +11,6 @@ __pycache__/
 
 # macOS directory metadata
 .DS_Store
+
+# Agent worktrees
+.claude/worktrees/
