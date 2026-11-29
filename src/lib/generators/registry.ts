@@ -181,6 +181,9 @@ import { uBox } from './ubox';
 import { royalGame } from './royalgame';
 import { smallPartsTray2 } from './smallpartstray2';
 import { kamishibai } from './kamishibai';
+import { fillTest } from './filltest';
+import { holePattern } from './holepattern';
+import { canStorage } from './canstorage';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -362,6 +365,9 @@ const DEFS: GeneratorDef[] = [
   royalGame,
   smallPartsTray2,
   kamishibai,
+  fillTest,
+  holePattern,
+  canStorage,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

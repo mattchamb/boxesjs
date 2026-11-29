@@ -9106,5 +9106,267 @@
       "thickness": 4,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_filltest",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {}
+  },
+  {
+    "name": "ref_filltest_square_labels",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "square",
+      "fillHoles_hole_style": "square",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_filltest_hex_triangle",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_hole_style": "triangle",
+      "fillHoles_hole_max_radius": 6,
+      "fillHoles_space_between_holes": 3,
+      "x": 250,
+      "y": 180,
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_filltest_hex_hexagon",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_hole_style": "hexagon",
+      "fillHoles_hole_max_radius": 8,
+      "fillHoles_hole_min_radius": 2
+    }
+  },
+  {
+    "name": "ref_filltest_square_octagon",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "square",
+      "fillHoles_hole_style": "octagon",
+      "fillHoles_hole_max_radius": 5,
+      "fillHoles_space_to_border": 2
+    }
+  },
+  {
+    "name": "ref_filltest_hbar",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "hbar"
+    }
+  },
+  {
+    "name": "ref_filltest_hbar_short",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "hbar",
+      "fillHoles_bar_length": 20,
+      "fillHoles_hole_max_radius": 4
+    }
+  },
+  {
+    "name": "ref_filltest_vbar",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "vbar",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_filltest_vbar_long",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "vbar",
+      "fillHoles_bar_length": 120,
+      "fillHoles_space_between_holes": 2
+    }
+  },
+  {
+    "name": "ref_holepattern",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {}
+  },
+  {
+    "name": "ref_holepattern_ellipse_square_labels",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "ellipse",
+      "fillHoles_fill_pattern": "square",
+      "x": 150,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_holepattern_oval_hbar",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "oval",
+      "fillHoles_fill_pattern": "hbar",
+      "x": 160,
+      "y": 80,
+      "fillHoles_bar_length": 30
+    }
+  },
+  {
+    "name": "ref_holepattern_oval_hex",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "oval",
+      "x": 140,
+      "y": 70,
+      "fillHoles_hole_style": "octagon"
+    }
+  },
+  {
+    "name": "ref_holepattern_hexagon_vbar",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "hexagon",
+      "fillHoles_fill_pattern": "vbar",
+      "x": 120
+    }
+  },
+  {
+    "name": "ref_holepattern_octagon_hex",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "octagon",
+      "fillHoles_hole_style": "triangle",
+      "fillHoles_hole_max_radius": 4
+    }
+  },
+  {
+    "name": "ref_holepattern_ellipse_hex",
+    "generator": "holepattern",
+    "pythonClass": "HolePattern",
+    "params": {
+      "shape": "ellipse",
+      "fillHoles_hole_style": "square",
+      "fillHoles_hole_max_radius": 5,
+      "fillHoles_space_to_border": 0
+    }
+  },
+  {
+    "name": "ref_canstorage",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {}
+  },
+  {
+    "name": "ref_canstorage_labels",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {
+      "labels": true,
+      "canNum": 6
+    }
+  },
+  {
+    "name": "ref_canstorage_hex",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {
+      "fillHoles_fill_pattern": "hex",
+      "top_edge": "e",
+      "bottom_edge": "E",
+      "canDiameter": 60,
+      "canNum": 8
+    }
+  },
+  {
+    "name": "ref_canstorage_hbar",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {
+      "fillHoles_fill_pattern": "hbar",
+      "top_edge": "f",
+      "bottom_edge": "e",
+      "thickness": 4,
+      "burn": 0.15
+    }
+  },
+  {
+    "name": "ref_canstorage_vbar_small",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {
+      "fillHoles_fill_pattern": "vbar",
+      "top_edge": "h",
+      "canDiameter": 20,
+      "canHeight": 50,
+      "canNum": 10,
+      "chuteAngle": 8
+    }
+  },
+  {
+    "name": "ref_canstorage_square",
+    "generator": "canstorage",
+    "pythonClass": "CanStorage",
+    "pythonModule": "can_storage",
+    "params": {
+      "fillHoles_fill_pattern": "square",
+      "fillHoles_hole_style": "hexagon",
+      "canNum": 4
+    }
+  },
+  {
+    "name": "ref_filltest_hex_eroded",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_hole_max_radius": 12,
+      "fillHoles_space_to_border": 6,
+      "fillHoles_hole_min_radius": 1
+    }
+  },
+  {
+    "name": "ref_filltest_hbar_eroded",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "hbar",
+      "fillHoles_hole_max_radius": 9,
+      "fillHoles_space_to_border": 6,
+      "x": 300,
+      "y": 250
+    }
+  },
+  {
+    "name": "ref_filltest_square_thin",
+    "generator": "filltest",
+    "pythonClass": "FillTest",
+    "params": {
+      "fillHoles_fill_pattern": "square",
+      "fillHoles_hole_max_radius": 2.5,
+      "fillHoles_space_between_holes": 1.5,
+      "fillHoles_space_to_border": 1,
+      "x": 120,
+      "y": 90
+    }
   }
 ]
