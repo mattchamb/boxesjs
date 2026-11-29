@@ -799,6 +799,13 @@
         "boxes/parts.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "coinbanksafe": {
+      "files": [
+        "boxes/generators/coinbanksafe.py",
+        "boxes/parts.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

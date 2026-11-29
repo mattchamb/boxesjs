@@ -6299,5 +6299,45 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_coinbanksafe",
+    "generator": "coinbanksafe",
+    "pythonClass": "CoinBankSafe",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_coinbanksafe_labels",
+    "generator": "coinbanksafe",
+    "pythonClass": "CoinBankSafe",
+    "params": {
+      "x": 80,
+      "y": 120,
+      "h": 90,
+      "slotlength": 40,
+      "slotwidth": 3,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_coinbanksafe_handle",
+    "generator": "coinbanksafe",
+    "pythonClass": "CoinBankSafe",
+    "params": {
+      "x": 150,
+      "y": 90,
+      "h": 120,
+      "handlelength": 12,
+      "handleclearance": 2.5,
+      "fj_finger": 3,
+      "fj_space": 2.5,
+      "thickness": 3,
+      "burn": 0.05
+    }
   }
 ]

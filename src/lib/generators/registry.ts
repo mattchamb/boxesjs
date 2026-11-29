@@ -140,6 +140,7 @@ import { slimLightTrapVent } from './slimlighttrap';
 import { wavyKnob } from './wavyknob';
 import { concaveKnob } from './concaveknob';
 import { poleHook } from './polehook';
+import { coinBankSafe } from './coinbanksafe';
 
 const DEFS: GeneratorDef[] = [
   aBox,
@@ -278,6 +279,7 @@ const DEFS: GeneratorDef[] = [
   wavyKnob,
   concaveKnob,
   poleHook,
+  coinBankSafe,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;
