@@ -96,7 +96,7 @@ settings arguments:
 | our key | boxes.py argument |
 | --- | --- |
 | `fj_*` | `--FingerJoint_*` |
-| `lid_*` | `--Lid_*` |
+| `lid_*` | `--Lid_*`, or `--<Class>Lid_*` where the generator registers its own lid settings (BeeQueenTransportBox) |
 | `rt_*` | `--RoundedTriangleEdge_*` |
 | `st_*` | `--Stackable_*` |
 | `he_*` | `--HandleEdge_*` |
@@ -104,12 +104,21 @@ settings arguments:
 | `flex_*` | `--Flex_*` |
 | `dt_*` | `--DoveTail_*` |
 | `mount_*` | `--Mounting_*` |
-| `slatwall_*`, `dinrail_*`, `frenchcleat_*`, `skadis_*` | `--SlatWall_*`, `--DinRail_*`, `--FrenchCleat_*`, `--Skadis_*` |
+| `plainwall_*`, `slatwall_*`, `dinrail_*`, `frenchcleat_*`, `skadis_*` | `--Wall_*`, `--SlatWall_*`, `--DinRail_*`, `--FrenchCleat_*`, `--Skadis_*`. Not `wall_*`: WallRack and RoundedTrapezoidBox have keys of that name |
+| `hinge_*`, `chesthinge_*`, `cabinethinge_*` | `--Hinge_*`, `--ChestHinge_*`, `--CabinetHinge_*`, except SideHingeBox's own `hinge_center`/`hinge_radius` |
+| `slideonlid_*`, `click_*` | `--SlideOnLid_*`, `--Click_*` |
+| `gear_*` | `--Gear_*` (the rack edge; `rack_*` is RackGear's own) |
+| `fhe_*` | `--FingerHoleEdge_*` (TypeTray's finger scoops) |
 | everything else | `--<key>` verbatim |
 
 A key the generator itself defines is passed verbatim even when it has one of
 these prefixes: CoffeeCapsuleHolder's `lid_size` is its own argument, not a
 lid setting.
+
+The golden run turns off argparse's abbreviations. Without that, a misspelt
+key such as `st_bottom_stabilizer` passes as an abbreviation of
+`--Stackable_bottom_stabilizers`: boxes.py applies it, the port ignores the
+unknown key, and the case fails for no visible reason.
 
 If you expose a new settings family in the UI, add its prefix to that map or the
 golden run will pass an argument boxes.py rejects. That is three parallel edits:
@@ -484,7 +493,7 @@ this reason).
 ## 9. State of the port
 
 **Every stable boxes.py generator is ported.** 185 generators are registered,
-the port's own included, and 178 of them have golden cases (776 in all),
+the port's own included, and 178 of them have golden cases (817 in all),
 regenerated against boxes.py master at `9ae1b7a` (2026-11-30). Every case
 matches coordinate for coordinate. The reference venv needs `affine>=3`, since
 `drawing.py` multiplies with `@` from that commit on.
@@ -519,6 +528,11 @@ Eight boxes.py generators are deliberately not ported:
 - **Hidden from boxes.py's own web interface** (`webinterface = False`):
   Lamp, which would also need `roundedPlate`'s `holesMargin`, and
   JigsawPuzzle.
+
+Two more boxes.py classes are not generators in any useful sense here, and
+are hidden from its web interface too: `Edges` (in `edges.py`) prints the edge
+list to stdout, and `TrayLayoutFile` (in `traylayout.py`) writes a layout as
+a text file; the TrayLayout editor covers that.
 
 If you port one anyway, §§1-8 still apply, and the table below says what the
 engine already has.
@@ -1116,6 +1130,22 @@ These are not refusals, but they differ from boxes.py all the same:
   so a name set after it lands on the wrong part.
 - **AllEdges leaves out `w`/`W`**, this port's own wedged tenons, so the
   sheet is boxes.py's edge for edge.
+- **GearBox's `teeth1` and Planetary's `sunteeth` default to 12**, where
+  boxes.py uses 8: an 8-tooth gear binds against the 20-tooth one it drives
+  (see `meshWarning`), and 12 is the fewest that clears. Recorded at each site.
+- **TypeTray's centred labels.** boxes.py lowers them by `fingerholedepth`, a
+  property that answers only for choices `fingerholes` no longer has, so with
+  any scoops it returns `None` and the subtraction raises. The port lowers
+  them by 0.9 × the divider height, the default scoop depth.
+- **Settings offered where boxes.py fixes them at defaults.** BasedBox offers
+  the hinge, slide-on and click tops but registers only the finger-joint and
+  lid settings, so upstream those edges always use their defaults; the port
+  offers their settings. At their defaults the geometry is boxes.py's.
+
+The reverse also happens: boxes.py's grip edge is built as
+`GripSettings(self.thickness)`, without the user's settings, so its `Grip_*`
+options are accepted and then ignored. The port offers none, and its `g` edge
+is boxes.py's at the defaults (`ref_rectwall_grip`).
 
 Two upstream quirks are reproduced rather than "fixed", because the geometry
 depends on them:
