@@ -8,7 +8,7 @@
  * square.
  */
 import { Boxes, type BoxesConfig } from '../boxes';
-import { LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS } from '../params/common';
+import { HANDLE_PARAMS, LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { topEdges } from '../topedge';
@@ -150,6 +150,7 @@ export const gridfinityDrillBox: GeneratorDef = {
     ...STACKABLE_PARAMS,
     ...MOUNTING_PARAMS,
     MOUNTING_SIDE_PARAM,
+    ...HANDLE_PARAMS,
     ...LID_PARAMS,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
