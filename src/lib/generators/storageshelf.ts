@@ -378,7 +378,7 @@ export const storageShelf: GeneratorDef = {
       // Stackable with finger holes closes the top with a panel and still takes
       // another shelf's feet. It is golden-tested for this generator only, so it
       // is added here rather than to the shared list.
-      choices: TOP_EDGE_CHOICES.replace('S', 'SŠ'),
+      choices: TOP_EDGE_CHOICES,
       default: 'e',
       group: 'top',
       help: 'Straight leaves the shelf open at the top. Finger joints close it with a panel; stackable with holes closes it and still takes the feet of a shelf stacked on it.',

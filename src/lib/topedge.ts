@@ -5,16 +5,16 @@
  * left, back, right, front — plus which extra lid parts to draw. This keeps
  * that mapping in one place.
  *
- * Only the edge families this build ports appear here, and the UI's choice
- * list is derived from `TOP_EDGE_CHOICES` so it can only offer what works.
+ * The UI's choice list is `TOP_EDGE_CHOICES`: boxes.py's own list, less the
+ * handle edges `y`/`Y`, which this port does not offer as a top edge.
  */
 import type { Boxes, EdgeSpec } from './boxes';
 import { MOUNTING_SIDE, type MountingSettings } from './edges/mounting';
 import type { HingeSettings } from './edges/hinge';
 import type { CabinetHingeEdge } from './edges/cabinethinge';
 
-/** Top edges this build supports, in menu order. */
-export const TOP_EDGE_CHOICES = 'efFhcSikvLtG';
+/** Top edges this build supports, in boxes.py's menu order. */
+export const TOP_EDGE_CHOICES = 'efFhcESŠikvLtG';
 
 /** Bottom edges this build supports, in menu order. */
 export const BOTTOM_EDGE_CHOICES = 'Fhse';

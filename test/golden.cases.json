@@ -10174,5 +10174,175 @@
       "thickness": 3,
       "flex_stretch": 1.12
     }
+  },
+  {
+    "name": "ref_universalbox_top_outset",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "E",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_top_stackable_holes",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "Š",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_top_outset",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "E",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_top_stackable_holes",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "Š",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_basedbox_top_outset",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "thickness": 3,
+      "top_edge": "E"
+    }
+  },
+  {
+    "name": "ref_basedbox_top_stackable_holes",
+    "generator": "basedbox",
+    "pythonClass": "BasedBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "thickness": 3,
+      "top_edge": "Š"
+    }
+  },
+  {
+    "name": "ref_ubox_top_outset",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "radius": 30,
+      "top_edge": "E",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_ubox_top_stackable_holes",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "radius": 30,
+      "top_edge": "Š",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_top_outset",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*3",
+      "sh": "50*3",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "E",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_storageshelf_top_stackable_holes",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*3",
+      "sh": "50*3",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "Š",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_openbox_labels",
+    "generator": "openbox",
+    "pythonClass": "OpenBox",
+    "params": {
+      "x": 120,
+      "y": 90,
+      "h": 70,
+      "outside": false,
+      "edgetype": "F",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
   }
 ]
