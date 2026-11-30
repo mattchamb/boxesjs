@@ -483,78 +483,45 @@ this reason).
 
 ## 9. State of the port
 
-**Every generator on the list is done.** A hundred and twenty generators are registered —
-ABox, ClosedBox, OpenBox, CardBox, Console2, UniversalBox, RegularBox,
-BayonetBox, NotesHolder, TypeTray, TrayLayout, TrayInsert, DividerTray,
-CompartmentBox, DrillBox, DrillStand, DisplayShelf, StorageRack, StorageShelf,
-PaintStorage, FrameLoom, and the whole wall-mounted family (WallHopper,
-WallEdges, WallConsole, WallPlaneHolder, WallPliersHolder, WallStairs,
-WallChiselHolder, WallSlottedHolder, WallWrenchHolder, WallPinRow,
-WallTypeTray, WallStackableBin, WallCaliper, WallHook, WallRollHolder,
-WallDrillBox), the first batch from the survey below (TwoPiece, BasedBox,
-AngledBox, Crate, SpicesRack, SlantedTray), and every `polygonWalls` user
-(Coffin, RoundedTrapezoidBox, RoundedRegularBox, Console, Tetris, HeartBox),
-and the flex boxes (FlexBox 1–5, RoundedBox, DoubleFlexDoorBox, BreadBox,
-ShutterBox, FlexBook, Folder), and the Shelf group (WineRack, BinTray,
-SBCMicroRack, DiscRack, StackableBin), HalfBox, and the Tray group
-(SmallPartsTray, PenHolderBox, GridfinityBase, GridfinityTrayLayout,
-GridfinityDrillBox), and the remaining
-wall-mounted ones (WallRack, RollHolder, KeyHolder, SkadisBoard,
-SkadisStand), and the rest of the Box group (RackBox, Rack19HalfWidth,
-EuroRackSkiff, RegularStarBox, ElectronicsBox, DisplayCase, BrickSorter),
-and the first Misc parts (LBeam, ZBeam, FlexTest, Display, AngledCutJig,
-JointPanel, MagazineFile, BookHolder, LaserClamp, LaserHoldfast, Linkage,
-FanHole, BottleTag, BurnTest, Desksign, Stachel, Spool, PizzaShovel,
-DrillGauge, CoinDisplay, CoffeeCapsuleHolder, BottleStack, Dispenser, Hook,
-AirPurifier, MakitaPowerSupply, TriangleLamp, Matrix, LaptopStand,
-PhoneHolder, PaperBox, CarbonFilter, TrafficLight, Clock, AgricolaInsert,
-CardHolder, SlidingDrawer, UnevenHeightBox) — plus the RectangularWall part.
-All of them match boxes.py coordinate-for-coordinate across 464 golden cases,
-regenerated against boxes.py master at `84e392b` (2026-10-22).
+**Every stable boxes.py generator is ported.** 185 generators are registered,
+the port's own included, and 178 of them have golden cases (776 in all),
+regenerated against boxes.py master at `9ae1b7a` (2026-11-30). Every case
+matches coordinate for coordinate. The reference venv needs `affine>=3`, since
+`drawing.py` multiplies with `@` from that commit on.
+
+The last 52 came in one job (November 2026): the Misc and Part generators the
+earlier survey missed (Arcade, BirdHouse, DiceTower, EngravingFrame, the Otto
+robot parts, SideHingeBox, BeeQueenCage, DinRailBox, HobbyCase, SlidingLidBox,
+Shoe, FatBallDispenser, PhotoFrame, Shadowbox, StevensonScreenBox, Sphere,
+BeeQueenTransportBox), the subclass pairs (Rack19Box and Rack10Box, the two
+seven-segment generators, FilamentSpool on BayonetBox, SideDoorHousing on
+Console2, Keypad and Atreus21 on `keyboard.ts`), the knobs (WavyKnob,
+ConcaveKnob, CoinBankSafe, PoleHook), the hinged boxes (Ramp, NightLightBox,
+DiceBox, IntegratedHingeBox, PirateChest, OttoBody, HingeBox), the slide-on
+and click lids (RoyalGame, Kamishibai, SmallPartsTray2, UBox), the hole
+patterns (NemaMount, NemaPattern, FrontPanel, FillTest, HolePattern,
+CanStorage), the mechanical parts (FlexTest2, Pulley, RobotArm), and the edge
+showcases (TriangularWall, AllEdges). The engine pieces they brought are in
+the table below.
 
 When the boxes.py checkout moves, run `./scripts/upstream-drift.py`, then
 regenerate and diff before porting anything new: a golden that changes for a
-generator you did not touch is upstream drift to port, not noise. The sync to `84e392b` brought the flat lid's
-`brim_spacing`, the `flatbrim` and `flatfang` lid styles, Console2's corrected
-panel angle and etched corner marks, and TrayLayout decoding a literal `\n` in
-a pasted layout. Everything else in that range was typing and f-strings.
+generator you did not touch is upstream drift to port, not noise.
 
-### What can be ported next
+### Skipped, and why
 
-Re-surveyed on 2026-10-28 against `84e392b`, by grepping each of the ~150
-unported generator files for `self.X(` calls, `edges.X` classes,
-`self.parts.X` and hard-coded edge characters, and checking each against what
-`src/lib` has. A grep has false negatives (raw `self.ctx.*` calls, custom base
-classes), so §4 steps 1–2 still come first. Note that `paintbox.py` is
-PaintStorage, already ported.
+Eight boxes.py generators are deliberately not ported:
 
-**Every generator that needed no new engine machinery is ported** (70 at
-the survey). What is left needs one of the pieces below, or is skipped.
+- **Unstable group:** Castle (a fixed-size table decoration with no
+  parameters of its own), OrganPipe, Planetary2 (its own description says the
+  middle stage cannot mesh), Platonic, Rotary and Silverware. boxes.py marks
+  them untested or needing manual adjustment.
+- **Hidden from boxes.py's own web interface** (`webinterface = False`):
+  Lamp, which would also need `roundedPlate`'s `holesMargin`, and
+  JigsawPuzzle.
 
-`silverwarebox` needs `Boxes.handle`; `lamp` needs `holesMargin` and is
-hidden from boxes.py's own web interface. `castle` and `organpipe` are skipped too:
-both are in boxes.py's "Unstable" group, and Castle is a fixed-size table
-decoration with no parameters of its own. `smallpartstray2` and `ubox` need `_TopEdge.addTopEdgeSettings`, which
-`topedge.ts` does not have.
-
-**The engine pieces still missing, by what each unlocks:**
-
-1. The hinge families (`Hinge`, `ChestHinge`, `CabinetHinge`): hingebox,
-   dicebox, integratedhingebox, piratechest and others, and hinged top-edge
-   choices on the boxes already ported.
-2. `SlideOnLid`: royalgame, kamishibai, and slide-on top edges likewise.
-3. NEMA, pulleys, servos, `fillHoles`, `hexHolesPlate`, and the two that
-   import shapely/numpy (sphere, stevensonscreenbox).
-
-The gears are ported (Gears, GearBox, Planetary). Planetary2 is left out: it is
-in boxes.py's "Unstable" group, and its own description says the middle stage
-cannot mesh properly.
-
-A generator referencing `edges.BaseEdge` is *not* blocked — that is the
-generator-local edge pattern of §7, which already works.
-
-If you are adding a *new* generator from boxes.py, §§1-8 are what you need; this
-section is a record of what the engine now has and where the sharp edges were.
+If you port one anyway, §§1-8 still apply, and the table below says what the
+engine already has.
 
 ### Engine machinery, and which generator brought it
 
@@ -589,6 +556,19 @@ section is a record of what the engine now has and where the sharp edges were.
 | `GroovedSettings`, `GroovedEdge` (`z`, `Z`) | `edges.py:544` | `src/lib/edges/grooved.ts` — CardHolder, SlidingDrawer, UnevenHeightBox. `gr_*` in the form, from `groovedParams()`, which takes the condition the block shows under: UnevenHeightBox picks its grooves in a string, not an `_edge` field. The only family whose booleans (`inverse`, `interleave`) reach its settings |
 | `HandleEdge`, `HandleHoleEdge` (`y`, `Y`) | `edges.py:2611` | `src/lib/edges/handle.ts` — DividerTray's bottom-panel handle; not offered as a top edge |
 | `Bolts`, `bedBoltHole`, `bedBolts` on `f`/`F`/`h`/`e` | `edges.py:122`, `__init__.py:994` | `BoltsPolicy` in `fingerjoint.ts`, `bedBoltHole` in `boxes.ts` — ClosedBox and UniversalBox with `assembly: 'bolts'`, as wired upstream (five bolted goldens); RectangularWall's `bolts`; the shelves, below. Choosing the bolt, and where it goes on a shelf, is `src/lib/edges/bolts.ts`. `polygonWall` takes `bedBolts` per leg, which boxes.py's does not |
+| `HingeSettings` (`iIjJkK`), `ChestHingeSettings` (`oOpPqQ`), `CabinetHingeSettings` (`uUvV`) | `edges.py:1311`, `:1592`, `:1783` | `src/lib/edges/hinge.ts`, `chesthinge.ts`, `cabinethinge.ts` — the hinged boxes; `i`/`k`/`v` tops on UniversalBox, TypeTray, BasedBox, StorageShelf. Form keys `hinge_*`/`chesthinge_*`/`cabinethinge_*` route only the keys `hingeParams()` and friends declare, since SideHingeBox has its own `hinge_center`/`hinge_radius` |
+| `SlideOnLidSettings` (`lLmMnN`), `ClickSettings` (`cC`) | `edges.py:1975`, `:2157` | `src/lib/edges/slideonlid.ts`, `click.ts` — RoyalGame, Kamishibai; `L`/`c` tops. `edgeObjects` keeps each class's own char, as upstream's `chars=None` does: `n` is the lid's right edge, `m` its left. Assigning the documented `lLmMnN` in order swaps them |
+| `_TopEdge.addTopEdgeSettings` | `lids.py:361` | `topedge.ts` — the per-family overrides as `paramDefaults`. `TOP_EDGE_CHOICES` is `'efFhcSikvLtG'` |
+| `GearSettings`, `RackEdge` (`R`) | `edges.py:2481` | `src/lib/edges/rack.ts` — TriangularWall, AllEdges, RectangularWall. Form keys are `gear_*`, since `rack_*` is RackGear's |
+| `parts.roundKnob`, `wavyKnob`, `concaveKnob`; `NutHole` | `parts.py`, `__init__.py:155` | `src/lib/parts.ts`; `nutHole` in `boxes.ts` — WavyKnob, ConcaveKnob, CoinBankSafe, PoleHook, Kamishibai |
+| `hexHolesCircle` | `__init__.py:2150` | `boxes.ts` — OttoBody |
+| `NEMA`, `showBorderPoly`, `flex2D` | `__init__.py:1690`, `:1744`, `:2223` | `boxes.ts` — NemaMount, NemaPattern, FrontPanel, FlexTest2, FillTest |
+| `fillHoles` and the shapely it calls | `__init__.py:1769` | `boxes.ts`, settings in `src/lib/fillholes.ts` (form keys `fillHoles_*`, boxes.py's own names), `src/lib/geom/polygon.ts` for shapely. Simple polygons only. The mitre buffer follows GEOS's offset curve (mitre limit 5, input simplification, the inverted-ring skip, line intersection relative to the envelope centre) and answers the horizontal-line queries `fillHoles` makes rather than building the polygon. A circle is GEOS's 64-gon. `split` breaks only at crossings, not touches; no golden reaches the difference |
+| `Pulley` | `pulley.py` | `src/lib/pulley.ts` — Pulley |
+| `Servo`, `Servo9g`, robot arm segments | `servos.py`, `robot.py` | `src/lib/servos.ts`, `src/lib/robot.ts` — RobotArm. Python's `__call__` is `draw()` |
+| `Keyboard` | `generators/keyboard.py` | `src/lib/keyboard.ts`, a mixin `keyboardParts(Base)` like `drillStandParts` — Keypad, Atreus21 |
+| `Lid` subclassing | `lids.py` | `Lid.boxes` and `handleCallback` are protected — BeeQueenTransportBox's decorated lid |
+| The yellow layer (C04) | `drawing.py:777` | `geom/colors.ts` — boxes.py's LightBurn writer gives yellow its own layer, and BeeQueenTransportBox draws its queen icon's outlines there. It defaults to the deep-engrave settings; saved presets without it get it filled in by `upgradeMaterial` |
 
 `_polygonWallExtend` was the awkward one and is worth knowing about if you touch
 it. It sizes the part before drawing it, so it walks the border list twice: once
@@ -1054,7 +1034,7 @@ state, not local values, and anything drawn afterwards sees the redefinition.
 
 ### Deliberate divergences
 
-Ten, each recorded at the site. Note what they have in common: every one is a
+Each is recorded at the site. Note what the first group has in common: every one is a
 configuration boxes.py itself refuses to render, so none of them can have a
 golden and the invariant tests are the only cover.
 
@@ -1099,6 +1079,43 @@ golden and the invariant tests are the only cover.
   `MountingEdge` raises `ValueError`. Both sizes are form fields since
   `MOUNTING_PARAMS`, so the port warns on `mount_d_head` and draws the edge
   plain.
+- **Errors in the 2026-11 ports.** Where these raise in boxes.py, the port
+  warns on the field and draws nothing (or the rest): IntegratedHingeBox,
+  DiceBox and PirateChest with a box or lid too low for the hinge, or a lid
+  with fewer than 3 sides; PhotoFrame's golden matting with explicit borders
+  or glass, or a size coming out negative; CanStorage's `canDiameter < 4t`
+  and `canNum < 4`; BeeQueenTransportBox with more than three `sh` values
+  (an AttributeError upstream). FrontPanel warns on `layout`, with the line
+  number, for a bad number, the wrong argument count, an unclosed quote, an
+  unknown alignment, or a command in capitals (boxes.py checks
+  `la[0].lower()` but dispatches `la[0]`), and draws the rest. It also warns
+  on an unknown NEMA size, which boxes.py skips silently.
+- **Crashes avoided.** NightLightBox skips blank `BackExtraHoles` lines,
+  where boxes.py crashes. FatBallDispenser with `roof_hole_diameter = 0`
+  runs the sanding line to the tip, where boxes.py divides by zero.
+  `fillHoles` returns early on an empty `randrange` and where nothing fits.
+
+These are not refusals, but they differ from boxes.py all the same:
+
+- **`fillHoles`'s `random` pattern** is unseeded upstream, so it can have no
+  golden. The port uses a seeded Mulberry32 (`seededRandom(1)`), so a layout
+  is the same on every render. `test/fillholes.test.ts` checks it by
+  invariant: every hole inside the border, within the radius limits, and
+  clear of its neighbours.
+- **RobotArm's default.** boxes.py sets every segment to `none` and draws an
+  empty page; the port's first segment defaults to `RobotArmMM`.
+- **Servo9gt is not offered.** servos.py defines it, but `ServoArg.choices()`
+  lists only Servo9g, so boxes.py's own argparse rejects it.
+- **Parts boxes.py leaves unlabelled are named** through
+  `ctx.nameCurrentPart`, so the preview and exports can tell them apart, with
+  no text drawn: HobbyCase's rails, FatBallDispenser, PhotoFrame,
+  RobotArm's walls, Kamishibai's small parts, HingeBox, OttoBody's clamps,
+  NightLightBox's pins, AllEdges' strips, TriangularWall. Atreus21's eight
+  plates, one part upstream, are a part each. Name a part *before* the
+  closing `move()`: the port's `move` opens the next part as it closes one,
+  so a name set after it lands on the wrong part.
+- **AllEdges leaves out `w`/`W`**, this port's own wedged tenons, so the
+  sheet is boxes.py's edge for edge.
 
 Two upstream quirks are reproduced rather than "fixed", because the geometry
 depends on them:
@@ -1121,6 +1138,20 @@ depends on them:
   self.top_edge, self.bottom_edge)` — top before bottom, the opposite of the
   usual order. Both are the §8 name-shadowing trap.
 
+Kamishibai's three-part front cover is never drawn upstream: every test for
+it compares against `"three-part lid, higes not provided"`, which is not how
+the choice is spelt. The port offers it as "None (three-part lid)" and says
+so in its help; the `HingeHoles*` settings and the dead branches
+(`coverPanel3Side`, `coverPanel3Top`, `boxFrontSideCallback`) are not ported.
+Kamishibai also reads `HingeSettings`' and `SlideOnLidSettings`' *class*
+defaults, not its own overrides, for its door depth and screw offsets, and
+`lockExtra` opens and closes its `move` with different sizes. All of it is
+kept. The `k` front edge sets the shared hinge style to `flush_inset`, so the
+door hinges drawn after it are flush_inset too, as in UBox and NightLightBox.
+
+PirateChest registers `HingeSettings` but uses chest hinges, so its chest
+hinge always takes the defaults and the port offers no options for it.
+
 DisplayShelf also carries a quirk worth not "fixing": `displayshelf.py:200`
 computes `thickness + self.edges["h"].startWidth()` and passes it to
 `adjustSize`, which reads only truthiness — and *both* branches of its
@@ -1128,16 +1159,12 @@ conditional are truthy. The float is discarded. The port passes a literal `true`
 
 ### Not ported, and nothing above needs it
 
-`CabinetHinge`, `ChestHinge`, `Click`, `SlideOnLid`,
-`Grooved`, pulleys, servos, QR codes, `fillHoles`, DXF and PostScript output.
-
-`roundedPlate`'s `holesMargin`/`holesSettings` are not ported; they fill the
-plate through `hexHolesPlate`.
-`hexHolesRectangle` is ported; `hexHolesPlate`,
-`hexHolesCircle` and `hexHolesHex` are not, and neither is `rectangularWall`'s
-`holesMargin` argument, which is the only caller of `hexHolesRectangle` inside
-the engine. Of `parts.py` only `disc` is ported — `wavyKnob` and `roundKnob`
-would go in `src/lib/parts.ts` beside it.
+QR codes, DXF and PostScript output, and the debug-only annotations
+(BeeQueenTransportBox's `debugview`, CanStorage's). `roundedPlate`'s
+`holesMargin`/`holesSettings`, which fill the plate through `hexHolesPlate`;
+`hexHolesPlate` and `hexHolesHex` themselves; `rectangularWall`'s
+`holesMargin` argument. Lamp, the only stable-looking user of `holesMargin`,
+is one of the skips above.
 
 ---
 

@@ -8,8 +8,9 @@ Everything runs client-side. There is no backend.
 
 ## Porting
 
-Every generator on the original list is ported. Adding another from boxes.py, or
-changing an existing one, follows the same loop.
+Every stable boxes.py generator is ported; PORTING.md §9 lists the eight that
+are skipped, and why. Adding one of those, or changing an existing port,
+follows the same loop.
 
 **Read `PORTING.md` before touching `src/lib/`.** It covers the verification
 loop, the Python→TypeScript translation reference, the mistakes that have
