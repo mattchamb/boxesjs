@@ -13,7 +13,7 @@
 import { Boxes, type BoxesConfig } from '../boxes';
 import type { HingeSettings } from '../edges/hinge';
 import { ANNOTATIONS } from '../geom/colors';
-import { hingeParams } from '../params/common';
+import { STACKABLE_PARAMS, hingeParams } from '../params/common';
 import type { ParamValues } from '../params/schema';
 import { drawLid } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
@@ -352,6 +352,7 @@ export const nightLightBox: GeneratorDef = {
       help: 'Holes in the back for connectors or buttons, one per line: "R x y width height" for a rectangle or "C x y diameter" for a circle, centred at x, y, in mm.',
     },
     ...hingeParams(() => true),
+    ...STACKABLE_PARAMS,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new NightLightBox(

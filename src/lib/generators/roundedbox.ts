@@ -7,7 +7,7 @@
  * hinge, split into up to four pieces that meet with dovetails.
  */
 import { Boxes, type BoxesConfig } from '../boxes';
-import { DOVETAIL_PARAMS, FLEX_PARAMS } from '../params/common';
+import { DOVETAIL_PARAMS, FLEX_PARAMS, FLEX_STRETCH_PARAM } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { b, n, s, type GeneratorDef } from './types';
@@ -198,6 +198,7 @@ export const roundedBox: GeneratorDef = {
     },
     ...DOVETAIL_PARAMS.map((spec) => ({ ...spec, showIf: undefined })),
     ...FLEX_PARAMS,
+    FLEX_STRETCH_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new RoundedBox(

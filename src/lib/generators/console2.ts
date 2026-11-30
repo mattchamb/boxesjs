@@ -5,6 +5,7 @@
  * back wall and the front panel can both be held by sprung latches rather than
  * glue, so the case can be re-opened with a screwdriver but not by hand.
  */
+import { STACKABLE_PARAMS } from '../params/common';
 import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { ETCHING } from '../geom/colors';
 import type { ParamValues } from '../params/schema';
@@ -423,6 +424,7 @@ export const console2: GeneratorDef = {
       group: 'top',
       help: 'Glue the panel to its frame rather than cutting finger joints into it.',
     },
+    ...STACKABLE_PARAMS,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new Console2(

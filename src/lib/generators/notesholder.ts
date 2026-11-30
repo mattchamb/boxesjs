@@ -5,6 +5,7 @@
  * is cut away in the middle so you can push the stack up with a thumb, which is
  * what the two generator-local edge families below exist to draw.
  */
+import { STACKABLE_PARAMS } from '../params/common';
 import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { BaseEdge, CompoundEdge, Edge, OutSetEdge } from '../edges/base';
 import type { FingerJointSettings } from '../edges/fingerjoint';
@@ -312,6 +313,7 @@ export const notesHolder: GeneratorDef = {
       group: 'joints',
       help: 'How the bottom attaches. "Stackable feet" lets holders sit on each other.',
     },
+    ...STACKABLE_PARAMS,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new NotesHolder(

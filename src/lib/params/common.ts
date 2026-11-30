@@ -120,6 +120,19 @@ export const COMMON_PARAMS: ParamSpec[] = [
     help: 'Material left between finger slots and the edge of the panel.',
   },
   {
+    key: 'fj_extra_length',
+    kind: 'number',
+    label: 'Extra finger length',
+    unit: '× thickness',
+    default: 0.0,
+    min: 0,
+    max: 1,
+    step: 0.05,
+    group: 'joints',
+    section: 'Finger joints',
+    help: 'Fingers stand proud by this much, to sand away burn marks after assembly.',
+  },
+  {
     key: 'fj_style',
     kind: 'enum',
     label: 'Finger style',
@@ -685,6 +698,10 @@ const WALL_SYSTEMS: Record<string, string> = {
 };
 function forWallSystems(specs: ParamSpec[]): ParamSpec[] {
   return specs.map((spec) => {
+    // Not `wall_`: WallRack and RoundedTrapezoidBox have keys of that name.
+    if (spec.key.startsWith('plainwall_')) {
+      return { ...spec, section: 'Wall system', showIf: (v: ParamValues) => String(v['walltype'] ?? 'plain').startsWith('plain') };
+    }
     const prefix = Object.keys(WALL_SYSTEMS).find((p) => spec.key.startsWith(p));
     if (!prefix) return spec;
     const system = WALL_SYSTEMS[prefix]!;
@@ -824,6 +841,125 @@ export const WALL_PARAMS: ParamSpec[] = forWallSystems([
     max: 10,
     step: 0.1,
     group: 'joints',
+  },
+  {
+    key: 'plainwall_edge_width',
+    kind: 'number',
+    label: 'Plain wall: slot inset',
+    unit: '× thickness',
+    default: 1.0,
+    min: 0,
+    max: 5,
+    step: 0.1,
+    group: 'joints',
+    help: 'Material left below the slots for the back panel.',
+  },
+  {
+    key: 'slatwall_edge_width',
+    kind: 'number',
+    label: 'Slatwall: slot inset',
+    unit: '× thickness',
+    default: 1.0,
+    min: 0,
+    max: 5,
+    step: 0.1,
+    group: 'joints',
+    help: 'Material left below the slots for the back panel.',
+  },
+  {
+    key: 'slatwall_hook_depth',
+    kind: 'length',
+    label: 'Slatwall: hook depth',
+    unit: 'mm',
+    default: 4.0,
+    min: 1,
+    max: 20,
+    step: 0.1,
+    group: 'joints',
+    help: 'Horizontal width of the hook.',
+  },
+  {
+    key: 'slatwall_hook_distance',
+    kind: 'length',
+    label: 'Slatwall: hook gap',
+    unit: 'mm',
+    default: 5.5,
+    min: 1,
+    max: 20,
+    step: 0.1,
+    group: 'joints',
+    help: 'Horizontal space to the hook.',
+  },
+  {
+    key: 'slatwall_hook_height',
+    kind: 'length',
+    label: 'Slatwall: hook height',
+    unit: 'mm',
+    default: 6.0,
+    min: 1,
+    max: 30,
+    step: 0.1,
+    group: 'joints',
+    help: 'Height of the horizontal bar.',
+  },
+  {
+    key: 'slatwall_hook_overall_height',
+    kind: 'length',
+    label: 'Slatwall: hook overall height',
+    unit: 'mm',
+    default: 12.0,
+    min: 2,
+    max: 60,
+    step: 0.1,
+    group: 'joints',
+  },
+  {
+    key: 'slatwall_hook_extra_height',
+    kind: 'number',
+    label: 'Slatwall: hook extra height',
+    unit: '× thickness',
+    default: 2.0,
+    min: 0,
+    max: 10,
+    step: 0.1,
+    group: 'joints',
+    help: 'Extra height for a stronger hook.',
+  },
+  {
+    key: 'dinrail_edge_width',
+    kind: 'number',
+    label: 'DIN rail: slot inset',
+    unit: '× thickness',
+    default: 1.0,
+    min: 0,
+    max: 5,
+    step: 0.1,
+    group: 'joints',
+    help: 'Material left below the slots for the back panel.',
+  },
+  {
+    key: 'frenchcleat_edge_width',
+    kind: 'number',
+    label: 'French cleat: slot inset',
+    unit: '× thickness',
+    default: 1.0,
+    min: 0,
+    max: 5,
+    step: 0.1,
+    group: 'joints',
+    help: 'Material left below the slots for the back panel.',
+  },
+  {
+    key: 'skadis_edge_width',
+    kind: 'number',
+    label: 'Skådis: slot inset',
+    unit: '× thickness',
+    default: 1.0,
+    min: 0,
+    max: 5,
+    step: 0.1,
+    group: 'joints',
+    help: 'Material left below the slots for the back panel.',
   },
 ]);
 
@@ -1190,6 +1326,18 @@ export const LID_PARAMS: ParamSpec[] = [
     group: 'top',
   },
   {
+    key: 'lid_handle_height',
+    kind: 'number',
+    label: 'Lid handle height',
+    unit: '× thickness',
+    default: 8.0,
+    min: 2,
+    max: 30,
+    step: 0.5,
+    group: 'top',
+    showIf: (v) => v['lid_handle'] !== undefined && v['lid_handle'] !== 'none',
+  },
+  {
     key: 'lid_height',
     kind: 'number',
     label: 'Lid brim height',
@@ -1299,6 +1447,24 @@ export const FLEX_PARAMS: ParamSpec[] = inSection(
     return { ...spec, group: 'joints', help: help.charAt(0).toUpperCase() + help.slice(1) } as ParamSpec;
   }),
 );
+
+/**
+ * How much a living hinge lengthens when bent. Only generators whose wall
+ * length boxes.py divides by it offer it: Shoe and RoundedBox.
+ */
+export const FLEX_STRETCH_PARAM: ParamSpec = {
+  key: 'flex_stretch',
+  kind: 'number',
+  label: 'Hinge stretch',
+  unit: '×',
+  default: 1.05,
+  min: 1,
+  max: 1.2,
+  step: 0.01,
+  group: 'joints',
+  section: 'Living hinge',
+  help: 'How much longer the hinge gets when bent. The bent run is cut that much shorter.',
+};
 
 /**
  * Pin hinge options (`hinge_*`, boxes.py's `Hinge_*`), for generators with
@@ -1627,6 +1793,52 @@ export function slideOnLidParams(uses: (v: ParamValues) => boolean = (v) => anyE
       step: 0.5,
       group: 'top',
     },
+    {
+      key: 'slideonlid_style',
+      kind: 'enum',
+      label: 'Lid finger style',
+      default: 'rectangular',
+      choices: [
+        { value: 'rectangular', label: 'Rectangular' },
+        { value: 'springs', label: 'Springs' },
+        { value: 'barbs', label: 'Barbs' },
+        { value: 'snap', label: 'Snap' },
+      ],
+      group: 'top',
+    },
+    {
+      key: 'slideonlid_width',
+      kind: 'number',
+      label: 'Lid slot width',
+      unit: '× thickness',
+      default: 1.0,
+      min: 0.5,
+      max: 3,
+      step: 0.05,
+      group: 'top',
+    },
+    {
+      key: 'slideonlid_extra_length',
+      kind: 'number',
+      label: 'Lid extra finger length',
+      unit: '× thickness',
+      default: 0.0,
+      min: 0,
+      max: 1,
+      step: 0.05,
+      group: 'top',
+    },
+    {
+      key: 'slideonlid_bottom_lip',
+      kind: 'number',
+      label: 'Lid bottom lip',
+      unit: '× thickness',
+      default: 0.0,
+      min: 0,
+      max: 5,
+      step: 0.1,
+      group: 'top',
+    },
   ]);
 }
 
@@ -1753,6 +1965,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
     fj_edge_width: 'edge_width',
     fj_style: 'style',
     fj_bottom_lip: 'bottom_lip',
+    fj_extra_length: 'extra_length',
   };
   for (const [formKey, settingKey] of Object.entries(map)) {
     const v = values[formKey];
@@ -1763,6 +1976,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
   const lidMap: Record<string, string> = {
     lid_style: 'style',
     lid_handle: 'handle',
+    lid_handle_height: 'handle_height',
     lid_height: 'height',
     lid_play: 'play',
     lid_brim_spacing: 'brim_spacing',
@@ -1838,6 +2052,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
     ['dinrail_', 'DinRail'],
     ['frenchcleat_', 'FrenchCleat'],
     ['skadis_', 'Skadis'],
+    ['plainwall_', 'Wall'],
   ] as const) {
     const settings: Record<string, number | string> = {};
     for (const [k, v] of Object.entries(values)) {

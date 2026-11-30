@@ -8,15 +8,7 @@
 import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import type { FlexEdge } from '../edges/flex';
 import type { HingeSettings } from '../edges/hinge';
-import {
-  FLEX_PARAMS,
-  HANDLE_PARAMS,
-  LID_PARAMS,
-  cabinetHingeParams,
-  clickParams,
-  hingeParams,
-  slideOnLidParams,
-} from '../params/common';
+import { FLEX_PARAMS, HANDLE_PARAMS, LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { ParamValues } from '../params/schema';
 import { TOP_EDGE_CHOICES, addTopEdgeSettings, drawLid, topEdges } from '../topedge';
 import { n, s, type GeneratorDef } from './types';
@@ -170,6 +162,9 @@ export const uBox: GeneratorDef = {
     ...cabinetHingeParams(),
     ...slideOnLidParams(),
     ...clickParams(),
+    ...STACKABLE_PARAMS,
+    ...MOUNTING_PARAMS,
+    MOUNTING_SIDE_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new UBox(

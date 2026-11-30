@@ -98,6 +98,8 @@ def main() -> int:
                 key = "RoundedTriangleEdge_" + key[3:]
             elif key.startswith("st_"):
                 key = "Stackable_" + key[3:]
+            elif key.startswith("plainwall_"):
+                key = "Wall_" + key[10:]
             elif key.startswith("slatwall_"):
                 key = "SlatWall_" + key[9:]
             elif key.startswith("dinrail_"):
@@ -137,6 +139,9 @@ def main() -> int:
         if "labels" not in case["params"]:
             argv += ["--labels", "0"]
 
+        # A misspelt key must fail, not pass as an abbreviation of a real
+        # option that the port then ignores.
+        box.argparser.allow_abbrev = False
         box.parseArgs(argv)
         # Drops the creation date from the comment and the dc:date tag. Nothing
         # in golden.ts reads either, but without this every regeneration

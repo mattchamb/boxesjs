@@ -7,7 +7,7 @@
  */
 import { Boxes, type BoxesConfig } from '../boxes';
 import { ETCHING } from '../geom/colors';
-import { HANDLE_PARAMS, LID_PARAMS } from '../params/common';
+import { HANDLE_PARAMS, LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, topEdges } from '../topedge';
@@ -211,6 +211,9 @@ export const drillBox: GeneratorDef = {
     },
     ...HANDLE_PARAMS,
     ...LID_PARAMS,
+    ...STACKABLE_PARAMS,
+    ...MOUNTING_PARAMS,
+    MOUNTING_SIDE_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new DrillBox(

@@ -16,7 +16,7 @@ import { checkBolts, shelfBolts, wallsBetween } from '../edges/bolts';
 import type { FingerJointSettings } from '../edges/fingerjoint';
 import { SlottedEdge } from '../edges/slots';
 import { tenonFootprints, wedgeClearance, type FaceRect } from '../edges/wedgedtenon';
-import { HANDLE_PARAMS, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, BOLT_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS, WEDGED_TENON_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, addTopEdgeSettings, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
@@ -399,6 +399,8 @@ export const storageShelf: GeneratorDef = {
     }),
     ...WEDGED_TENON_PARAMS,
     ...BOLT_PARAMS,
+    ...MOUNTING_PARAMS,
+    MOUNTING_SIDE_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new StorageShelf(

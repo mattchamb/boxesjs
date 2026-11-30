@@ -9785,5 +9785,394 @@
       "rt_radius": 20,
       "rt_r_hole": 4
     }
+  },
+  {
+    "name": "ref_universalbox_fj_extra_length",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "e",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "fj_extra_length": 0.3
+    }
+  },
+  {
+    "name": "ref_universalbox_lid_handle_height",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "e",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "lid_style": "flat",
+      "lid_handle": "long_rounded",
+      "lid_handle_height": 5
+    }
+  },
+  {
+    "name": "ref_universalbox_knob_handle_height",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "e",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "lid_style": "flat",
+      "lid_handle": "knob",
+      "lid_handle_height": 12
+    }
+  },
+  {
+    "name": "ref_rectwall_grip",
+    "generator": "rectangularwall",
+    "pythonClass": "RectangularWall",
+    "pythonModule": "rectangularWall",
+    "params": {
+      "x": 150,
+      "h": 100,
+      "bottom_edge": "f",
+      "right_edge": "F",
+      "top_edge": "g",
+      "left_edge": "h",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_walledges_plain_edge_width",
+    "generator": "walledges",
+    "pythonClass": "WallEdges",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "walltype": "plain",
+      "plainwall_edge_width": 2
+    }
+  },
+  {
+    "name": "ref_walledges_slatwall_hooks",
+    "generator": "walledges",
+    "pythonClass": "WallEdges",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "walltype": "slatwall",
+      "slatwall_hook_depth": 5,
+      "slatwall_hook_distance": 4,
+      "slatwall_hook_height": 8,
+      "slatwall_hook_overall_height": 15,
+      "slatwall_hook_extra_height": 1,
+      "slatwall_edge_width": 1.5
+    }
+  },
+  {
+    "name": "ref_walledges_dinrail_edge_width",
+    "generator": "walledges",
+    "pythonClass": "WallEdges",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "walltype": "dinrail",
+      "dinrail_edge_width": 2
+    }
+  },
+  {
+    "name": "ref_walledges_cleat_edge_width",
+    "generator": "walledges",
+    "pythonClass": "WallEdges",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "walltype": "french cleat",
+      "frenchcleat_edge_width": 0.5
+    }
+  },
+  {
+    "name": "ref_walledges_skadis_edge_width",
+    "generator": "walledges",
+    "pythonClass": "WallEdges",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1,
+      "walltype": "skadis",
+      "skadis_edge_width": 2
+    }
+  },
+  {
+    "name": "ref_console2_stackable_settings",
+    "generator": "console2",
+    "pythonClass": "Console2",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": false,
+      "bottom_edge": "s",
+      "front_height": 30,
+      "angle": 50,
+      "removable_backwall": true,
+      "removable_panel": true,
+      "glued_panel": true,
+      "thickness": 3,
+      "burn": 0.1,
+      "st_height": 3,
+      "st_angle": 45,
+      "st_holedistance": 2,
+      "st_bottom_stabilizers": 1
+    }
+  },
+  {
+    "name": "ref_notesholder_stackable_settings",
+    "generator": "notesholder",
+    "pythonClass": "NotesHolder",
+    "params": {
+      "sx": "78*1",
+      "y": 78,
+      "h": 35,
+      "bottom_edge": "s",
+      "opening": 40,
+      "back_openings": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "st_height": 3,
+      "st_angle": 45,
+      "st_holedistance": 2,
+      "st_bottom_stabilizers": 1
+    }
+  },
+  {
+    "name": "ref_nightlightbox_stackable_labelled",
+    "generator": "nightlightbox",
+    "pythonClass": "NightLightBox",
+    "params": {
+      "BoxStyle": "large face",
+      "fj_surroundingspaces": 1,
+      "hinge_outset": true,
+      "hinge_pinwidth": 0.4,
+      "hinge_axle": 2.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "st_height": 3,
+      "st_angle": 45,
+      "st_holedistance": 2,
+      "labels": true,
+      "st_bottom_stabilizers": 1
+    }
+  },
+  {
+    "name": "ref_drillbox_stackable_top",
+    "generator": "drillbox",
+    "pythonClass": "DrillBox",
+    "params": {
+      "sx": "25*3",
+      "sy": "60*4",
+      "sh": "5:25:10",
+      "bottom_edge": "h",
+      "top_edge": "S",
+      "holes": 3,
+      "firsthole": 1.0,
+      "holeincrement": 0.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "st_height": 3,
+      "st_angle": 45,
+      "st_holedistance": 2,
+      "st_bottom_stabilizers": 1
+    }
+  },
+  {
+    "name": "ref_drillbox_mounting",
+    "generator": "drillbox",
+    "pythonClass": "DrillBox",
+    "params": {
+      "sx": "25*3",
+      "sy": "60*4",
+      "sh": "5:25:10",
+      "bottom_edge": "h",
+      "top_edge": "G",
+      "holes": 3,
+      "firsthole": 1.0,
+      "holeincrement": 0.5,
+      "thickness": 3,
+      "burn": 0.1,
+      "mount_style": "mounting tab",
+      "mount_num": 3,
+      "mount_margin": 0.25,
+      "mount_d_head": 9,
+      "mount_d_shaft": 4,
+      "mount_side": "left"
+    }
+  },
+  {
+    "name": "ref_universalbox_stackable_top",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "S",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "st_height": 3,
+      "st_angle": 45,
+      "st_holedistance": 2,
+      "st_bottom_stabilizers": 1
+    }
+  },
+  {
+    "name": "ref_universalbox_mounting",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "G",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "mount_style": "mounting tab",
+      "mount_num": 3,
+      "mount_margin": 0.25,
+      "mount_d_head": 9,
+      "mount_d_shaft": 4,
+      "mount_side": "front"
+    }
+  },
+  {
+    "name": "ref_typetray_mounting",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "hi": 0,
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "G",
+      "fingerholes": "none",
+      "gripwidth": 0,
+      "gripheight": 30,
+      "thickness": 3,
+      "burn": 0.1,
+      "mount_style": "mounting tab",
+      "mount_num": 3,
+      "mount_margin": 0.25,
+      "mount_d_head": 9,
+      "mount_d_shaft": 4,
+      "mount_side": "right"
+    }
+  },
+  {
+    "name": "ref_ubox_mounting",
+    "generator": "ubox",
+    "pythonClass": "UBox",
+    "params": {
+      "x": 100,
+      "y": 100,
+      "h": 100,
+      "radius": 30,
+      "top_edge": "G",
+      "thickness": 3,
+      "burn": 0.1,
+      "mount_style": "mounting tab",
+      "mount_num": 3,
+      "mount_margin": 0.25,
+      "mount_d_head": 9,
+      "mount_d_shaft": 4
+    }
+  },
+  {
+    "name": "ref_storageshelf_mounting_labelled",
+    "generator": "storageshelf",
+    "pythonClass": "StorageShelf",
+    "params": {
+      "x": 100,
+      "sy": "50*3",
+      "sh": "50*3",
+      "outside": false,
+      "bottom_edge": "h",
+      "top_edge": "G",
+      "retainer": 0,
+      "thickness": 3,
+      "burn": 0.1,
+      "mount_style": "mounting tab",
+      "mount_num": 3,
+      "mount_margin": 0.25,
+      "mount_d_head": 9,
+      "mount_d_shaft": 4,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_universalbox_L_lid_fingers",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "slideonlid_style": "springs",
+      "slideonlid_width": 1.3,
+      "slideonlid_extra_length": 0.2
+    }
+  },
+  {
+    "name": "ref_universalbox_L_bottom_lip",
+    "generator": "universalbox",
+    "pythonClass": "UniversalBox",
+    "params": {
+      "x": 100,
+      "y": 80,
+      "h": 70,
+      "outside": true,
+      "bottom_edge": "h",
+      "top_edge": "L",
+      "vertical_edges": "finger joints",
+      "thickness": 3,
+      "burn": 0.1,
+      "slideonlid_bottom_lip": 1.5
+    }
+  },
+  {
+    "name": "ref_roundedbox_flex_stretch",
+    "generator": "roundedbox",
+    "pythonClass": "RoundedBox",
+    "params": {
+      "thickness": 3,
+      "flex_stretch": 1.12
+    }
   }
 ]

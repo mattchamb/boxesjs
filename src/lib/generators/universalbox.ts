@@ -14,7 +14,7 @@ import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { checkBolts } from '../edges/bolts';
 import { BoltsPolicy, type FingerJointSettings } from '../edges/fingerjoint';
 import { Color } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, TOP_EDGE_CHOICES, addTopEdgeSettings, drawLid, topEdges } from '../topedge';
@@ -221,6 +221,9 @@ export const universalBox: GeneratorDef = {
     ...clickParams(),
     assemblyParam(['bolts'], 'Only the bottom is bolted, so it comes off; the walls stay glued.'),
     ...BOLT_PARAMS,
+    ...STACKABLE_PARAMS,
+    ...MOUNTING_PARAMS,
+    MOUNTING_SIDE_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new UniversalBox(

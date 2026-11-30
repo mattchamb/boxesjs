@@ -18,7 +18,7 @@ import type { FingerJointSettings } from '../edges/fingerjoint';
 import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { SlottedEdge } from '../edges/slots';
 import { ETCHING } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_EDGE_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_EDGE_PARAMS, HANDLE_PARAMS, LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import { parseSections } from '../params/sections';
 import type { ParamSpec, ParamValues } from '../params/schema';
@@ -671,6 +671,9 @@ export const typeTray: GeneratorDef = {
         'and the walls to the bottom where its edge is finger joints or finger holes. The dividers across fit dry.',
     }),
     ...BOLT_PARAMS,
+    ...STACKABLE_PARAMS,
+    ...MOUNTING_PARAMS,
+    MOUNTING_SIDE_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new TypeTray(

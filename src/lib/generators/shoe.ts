@@ -7,7 +7,7 @@
  */
 import { Boxes, type BoxesConfig } from '../boxes';
 import type { FlexEdge, FlexSettings } from '../edges/flex';
-import { FLEX_PARAMS } from '../params/common';
+import { FLEX_PARAMS, FLEX_STRETCH_PARAM } from '../params/common';
 import type { ParamValues } from '../params/schema';
 import { n, type GeneratorDef } from './types';
 
@@ -157,19 +157,7 @@ export const shoe: GeneratorDef = {
     { key: 'tophole', kind: 'length', label: 'Opening', unit: 'mm', default: 75, min: 10, max: 400, step: 1, group: 'dimensions', help: 'Length of the opening at the top.' },
     { key: 'radius', kind: 'length', label: 'Bend radius', unit: 'mm', default: 30, min: 5, max: 150, step: 1, group: 'dimensions' },
     ...FLEX_PARAMS,
-    {
-      key: 'flex_stretch',
-      kind: 'number',
-      label: 'Hinge stretch',
-      unit: '×',
-      default: 1.05,
-      min: 1,
-      max: 1.2,
-      step: 0.01,
-      group: 'joints',
-      section: 'Living hinge',
-      help: 'How much longer the hinge gets when bent. The bent run is cut that much shorter.',
-    },
+    FLEX_STRETCH_PARAM,
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new Shoe(
