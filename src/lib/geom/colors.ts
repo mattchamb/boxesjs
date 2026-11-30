@@ -22,13 +22,19 @@ export const INNER_CUT = Color.BLUE;
 export const ANNOTATIONS = Color.RED;
 export const ETCHING = Color.GREEN;
 export const ETCHING_DEEP = Color.CYAN;
+/**
+ * boxes.py has no role for yellow, but its LightBurn writer gives it a layer
+ * of its own (C04), run after the etching. BeeQueenTransportBox draws its queen
+ * icon's outlines in it, so the user decides whether they are cut or marked.
+ */
+export const YELLOW_LAYER = Color.YELLOW;
 
 /**
  * Layers, in the order they should be run on the machine: engraving first while
  * the sheet is still held together, inner cuts next, and the outer perimeter
  * last so parts do not shift mid-job.
  */
-export const LAYERS = ['engrave', 'score', 'inner', 'cut', 'annotate'] as const;
+export const LAYERS = ['engrave', 'score', 'yellow', 'inner', 'cut', 'annotate'] as const;
 export type Layer = (typeof LAYERS)[number];
 
 export interface LayerInfo {
@@ -68,11 +74,21 @@ export const LAYER_INFO: Record<Layer, LayerInfo> = {
     isTool: false,
     description: 'Deeper marking, e.g. fold or alignment lines',
   },
+  yellow: {
+    id: 'yellow',
+    name: 'Yellow (C04)',
+    lightburnIndex: 4,
+    priority: 2,
+    css: 'rgb(200,170,0)',
+    rgb: YELLOW_LAYER,
+    isTool: false,
+    description: 'Extra detail lines, e.g. the bee queen icon’s outlines; marked by default',
+  },
   inner: {
     id: 'inner',
     name: 'Inner Cut',
     lightburnIndex: 1,
-    priority: 2,
+    priority: 3,
     css: 'rgb(20,90,255)',
     rgb: INNER_CUT,
     isTool: false,
@@ -82,7 +98,7 @@ export const LAYER_INFO: Record<Layer, LayerInfo> = {
     id: 'cut',
     name: 'Outer Cut',
     lightburnIndex: 0,
-    priority: 3,
+    priority: 4,
     css: 'rgb(20,20,25)',
     rgb: OUTER_CUT,
     isTool: false,
@@ -92,7 +108,7 @@ export const LAYER_INFO: Record<Layer, LayerInfo> = {
     id: 'annotate',
     name: 'Labels (T1)',
     lightburnIndex: 30,
-    priority: 4,
+    priority: 5,
     css: 'rgb(230,70,70)',
     rgb: ANNOTATIONS,
     isTool: true,
@@ -110,7 +126,7 @@ export const LAYER_INFO: Record<Layer, LayerInfo> = {
 export const SHEET_OUTLINE = {
   name: 'Sheet (T2)',
   lightburnIndex: 31,
-  priority: 5,
+  priority: 6,
   css: 'rgb(150,150,165)',
   rgb: ANNOTATIONS,
 } as const;

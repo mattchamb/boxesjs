@@ -71,6 +71,9 @@ function makeLayers(
   return {
     engrave: engraveSetting,
     score: scoreSetting,
+    // Marked, not cut: cutting the bee icon's outlines would drop its etched
+    // pieces out of the lid.
+    yellow: { ...scoreSetting },
     inner: { ...cutSetting },
     cut: cutSetting,
     annotate: toolLayer,
@@ -166,7 +169,7 @@ export function loadMaterials(): Material[] {
     if (!raw) return [...BUILTIN_MATERIALS];
     const custom = JSON.parse(raw) as Material[];
     if (!Array.isArray(custom)) return [...BUILTIN_MATERIALS];
-    return [...BUILTIN_MATERIALS, ...custom.filter(isMaterial).map((m) => ({ ...m, builtin: false }))];
+    return [...BUILTIN_MATERIALS, ...custom.map(upgradeMaterial).filter(isMaterial).map((m) => ({ ...m, builtin: false }))];
   } catch {
     return [...BUILTIN_MATERIALS];
   }
@@ -229,11 +232,23 @@ export function exportMaterials(materials: Material[]): string {
 export function importMaterials(json: string): Material[] {
   const parsed = JSON.parse(json) as { materials?: unknown };
   const list = Array.isArray(parsed.materials) ? parsed.materials : [];
-  const valid = list.filter(isMaterial).map((m) => ({ ...m, builtin: false }));
+  const valid = list.map(upgradeMaterial).filter(isMaterial).map((m) => ({ ...m, builtin: false }));
   if (valid.length === 0) throw new Error('No valid materials found in that file');
   const all = [...loadMaterials().filter((m) => !m.builtin), ...valid];
   saveCustomMaterials(all);
   return loadMaterials();
+}
+
+/**
+ * Presets saved before the yellow layer existed lack it; give them their
+ * deep-engrave settings rather than dropping the whole preset as invalid.
+ */
+export function upgradeMaterial(v: unknown): unknown {
+  if (typeof v !== 'object' || v === null) return v;
+  const layers = (v as { layers?: Record<string, unknown> }).layers;
+  if (typeof layers !== 'object' || layers === null || 'yellow' in layers) return v;
+  if (typeof layers['score'] !== 'object') return v;
+  return { ...v, layers: { ...layers, yellow: { ...(layers['score'] as object) } } };
 }
 
 function isMaterial(v: unknown): v is Material {
