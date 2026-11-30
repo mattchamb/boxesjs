@@ -9676,5 +9676,114 @@
       "thickness": 3,
       "burn": 0.1
     }
+  },
+  {
+    "name": "ref_typetray_defaults",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_typetray_handle",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "outside": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "handle": true
+    }
+  },
+  {
+    "name": "ref_typetray_handle_scoops_labelled",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "outside": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "handle": true,
+      "fingerholes": "front-and-back",
+      "he_height": 15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_back_height",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "outside": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "back_height": 40,
+      "radius": 15
+    }
+  },
+  {
+    "name": "ref_typetray_back_height_labelled",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "outside": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "back_height": 25,
+      "fingerholes": "back",
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_typetray_scoop_settings",
+    "generator": "typetray",
+    "pythonClass": "TypeTray",
+    "params": {
+      "sx": "50*3",
+      "sy": "50*2",
+      "h": 60,
+      "outside": false,
+      "thickness": 3,
+      "burn": 0.1,
+      "fingerholes": "front",
+      "fhe_radius": 5,
+      "fhe_relative_depth": 0.5,
+      "fhe_absolute_depth": 4,
+      "fhe_relative_width": 0.5,
+      "fhe_absolute_width": 3
+    }
+  },
+  {
+    "name": "ref_gridfinitydrillbox_t",
+    "generator": "gridfinitydrillbox",
+    "pythonClass": "GridfinityDrillBox",
+    "params": {
+      "top_edge": "t"
+    }
+  },
+  {
+    "name": "ref_gridfinitydrillbox_t_handle",
+    "generator": "gridfinitydrillbox",
+    "pythonClass": "GridfinityDrillBox",
+    "params": {
+      "top_edge": "t",
+      "rt_height": 40,
+      "rt_radius": 20,
+      "rt_r_hole": 4
+    }
   }
 ]

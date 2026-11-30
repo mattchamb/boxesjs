@@ -18,10 +18,10 @@ import type { FingerJointSettings } from '../edges/fingerjoint';
 import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { SlottedEdge } from '../edges/slots';
 import { ETCHING } from '../geom/colors';
-import { BOLT_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
+import { BOLT_PARAMS, HANDLE_EDGE_PARAMS, HANDLE_PARAMS, LID_PARAMS, assemblyParam, cabinetHingeParams, clickParams, hingeParams, slideOnLidParams } from '../params/common';
 import type { HingeSettings } from '../edges/hinge';
 import { parseSections } from '../params/sections';
-import type { ParamValues } from '../params/schema';
+import type { ParamSpec, ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, addTopEdgeSettings, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
 
@@ -45,6 +45,14 @@ interface TypeTrayOptions {
   textDistanceX: number;
   textDistanceY: number;
   textAtFront: boolean;
+  /** Bottom panel with a handle in its front edge, boxes.py's `handle`. */
+  handle: boolean;
+  /** Extra height of the back wall; only with a plain top edge. */
+  backHeight: number;
+  /** Corner radius of the side walls' slope up to a raised back. */
+  radius: number;
+  /** The finger scoops' `FingerHoleEdge_*` settings. */
+  fingerHoleEdge: Record<string, number>;
   bolted: boolean;
 }
 
@@ -80,6 +88,17 @@ class BoltedEdge extends BaseEdge {
     return this.inner.margin();
   }
 }
+
+/** boxes.py's `FingerHoleEdgeSettings`, for the finger scoops (`fhe_*`). */
+const FINGER_SCOOP_KEYS = ['radius', 'absolute_depth', 'relative_depth', 'absolute_width', 'relative_width'] as const;
+const scoopShown = (v: ParamValues) => v['fingerholes'] !== 'none';
+const FINGER_SCOOP_PARAMS: ParamSpec[] = [
+  { key: 'fhe_radius', kind: 'length', label: 'Scoop corner radius', unit: 'mm', default: 10, min: 0, max: 50, step: 0.5, group: 'joints', section: 'Finger scoops', showIf: scoopShown },
+  { key: 'fhe_absolute_depth', kind: 'length', label: 'Scoop depth', unit: 'mm', default: 0, min: 0, max: 200, step: 1, group: 'joints', section: 'Finger scoops', showIf: scoopShown, help: 'Added to the depth from the wall height below.' },
+  { key: 'fhe_relative_depth', kind: 'number', label: 'Scoop depth', unit: '× wall height', default: 0.9, min: 0, max: 1, step: 0.05, group: 'joints', section: 'Finger scoops', showIf: scoopShown },
+  { key: 'fhe_absolute_width', kind: 'length', label: 'Scoop width', unit: 'mm', default: 0, min: 0, max: 200, step: 1, group: 'joints', section: 'Finger scoops', showIf: scoopShown, help: 'Added to the width from the compartment width below.' },
+  { key: 'fhe_relative_width', kind: 'number', label: 'Scoop width', unit: '× compartment', default: 0.3, min: 0, max: 1, step: 0.05, group: 'joints', section: 'Finger scoops', showIf: scoopShown },
+];
 
 class TypeTray extends Boxes {
   private sx: number[];
@@ -224,7 +243,7 @@ class TypeTray extends Boxes {
     const hi = (this.hi = this.hi || h);
 
     // The finger-access scoop needs to know how tall the wall is.
-    const fhSettings = new FingerHoleEdgeSettings(t, true);
+    const fhSettings = new FingerHoleEdgeSettings(t, true, this.o.fingerHoleEdge);
     fhSettings.wallheight = this.o.fingerholes === 'none' ? 0 : hi;
     this.addPart(new FingerHoleEdge(this, fhSettings));
 
@@ -240,6 +259,9 @@ class TypeTray extends Boxes {
       ignoreWidths = [1, 3, 4, 6];
     }
 
+    const handle = this.o.handle;
+    const bh = this.o.topEdge === 'e' ? this.o.backHeight : 0.0;
+
     const be = bottom !== 'e' ? 'f' : 'e';
     // When the dividers are taller than the walls, the extra height has no
     // joint to sit in, so the side edges become part joint and part plain.
@@ -251,7 +273,13 @@ class TypeTray extends Boxes {
     // Bolted, each joint's bolts keep off the slots that run in from its
     // edge: the bottom's from the dividers' finger holes. The corners and the
     // dividers' ends have nothing running in across them.
-    const bolted = this.o.bolted;
+    // A raised back slopes the side walls, which take no bolts, and the
+    // handle's edge has none either; both are this port's restriction.
+    let bolted = this.o.bolted;
+    if (bolted && (bh || handle)) {
+      this.warn('Bolts are not drawn with a raised back or a handle; the tray is glued.', 'assembly');
+      bolted = false;
+    }
     const botBolted = bolted && BOLTABLE_BOTTOMS.includes(bottom);
     // ignoreWidths lengthens the corner joints by the bottom edge's width, so
     // that is the length both halves are drawn at.
@@ -277,7 +305,7 @@ class TypeTray extends Boxes {
     this.savedContext(() => {
       // Floor
       if (bottom !== 'e') {
-        this.rectangularWall(x, y, 'ffff', {
+        this.rectangularWall(x, y, handle ? 'ffYf' : 'ffff', {
           callback: [this.xSlots, this.ySlots],
           bedBolts: [botX, botY, botX, botY],
           move: 'up',
@@ -301,13 +329,18 @@ class TypeTray extends Boxes {
         tf = new SlottedEdge(this, [...this.sx].reverse(), 'A');
       }
 
-      this.rectangularWall(x, h, [bottom, 'F', tf, 'F'], {
-        callback: frontCBs,
-        ignoreWidths,
-        bedBolts: [botX, cornerB, null, cornerB],
-        move: 'up',
-        label: 'Front',
-      });
+      const frontBottom = handle ? 'f' : bottom;
+      if (bh) {
+        this.rectangularWall(x, h, [frontBottom, 'f', tf, 'f'], { callback: frontCBs, move: 'up', label: 'Front' });
+      } else {
+        this.rectangularWall(x, h, [frontBottom, 'F', tf, 'F'], {
+          callback: frontCBs,
+          ignoreWidths: handle ? [] : ignoreWidths,
+          bedBolts: [botX, cornerB, null, cornerB],
+          move: 'up',
+          label: 'Front',
+        });
+      }
 
       // Dividers running left-to-right. These slot downward from the top.
       for (let i = 0; i < this.sy.length - 1; i++) {
@@ -327,13 +360,22 @@ class TypeTray extends Boxes {
       if (!closedtop && (this.o.fingerholes === 'back' || this.o.fingerholes === 'front-and-back')) {
         tb = new SlottedEdge(this, [...this.sx].reverse(), 'A');
       }
-      this.rectangularWall(x, h, [bottom, 'F', tb, 'F'], {
-        callback: [this.xHoles],
-        ignoreWidths,
-        bedBolts: [botX, cornerB, null, cornerB],
-        move: 'mirror up',
-        label: 'Back',
-      });
+      if (bh) {
+        this.rectangularWall(x, h + bh, [bottom, 'f', tb, 'f'], {
+          callback: [this.xHoles],
+          ignoreWidths: [],
+          move: 'mirror up',
+          label: 'Back',
+        });
+      } else {
+        this.rectangularWall(x, h, [bottom, 'F', tb, 'F'], {
+          callback: [this.xHoles],
+          ignoreWidths,
+          bedBolts: [botX, cornerB, null, cornerB],
+          move: 'mirror up',
+          label: 'Back',
+        });
+      }
 
       // Top panel or lid
       if (closedtop && sameh) {
@@ -352,20 +394,37 @@ class TypeTray extends Boxes {
     this.rectangularWall(x, hi, 'ffff', { move: 'right only' });
 
     // Outer side walls. The right one mirrors the left so their slots line up.
-    this.rectangularWall(y, h, [bottom, 'f', tl, 'f'], {
-      callback: [this.yHoles],
-      ignoreWidths,
-      bedBolts: [botY, cornerB, null, cornerB],
-      move: 'up',
-      label: 'Left side',
-    });
-    this.rectangularWall(y, h, [bottom, 'f', tr, 'f'], {
-      callback: [this.mirrorX(this.yHoles, y)],
-      ignoreWidths,
-      bedBolts: [botY, cornerB, null, cornerB],
-      move: 'up',
-      label: 'Right side',
-    });
+    if (bh) {
+      this.trapezoidSideWall(y, h, h + bh, [bottom, 'h', 'e', 'h'], {
+        radius: this.o.radius,
+        callback: [this.yHoles],
+        move: 'up',
+        label: 'Left side',
+      });
+      this.trapezoidSideWall(y, h + bh, h, [bottom, 'h', 'e', 'h'], {
+        radius: this.o.radius,
+        callback: [this.mirrorX(this.yHoles, y)],
+        move: 'up',
+        label: 'Right side',
+      });
+    } else {
+      // boxes.py widens the side walls' corner joints by the bottom edge
+      // only, whatever the top edge, so these ignore the hinge's widths.
+      this.rectangularWall(y, h, [bottom, 'f', tl, 'f'], {
+        callback: [this.yHoles],
+        ignoreWidths: handle ? [6] : [1, 6],
+        bedBolts: [botY, cornerB, null, cornerB],
+        move: 'up',
+        label: 'Left side',
+      });
+      this.rectangularWall(y, h, [bottom, 'f', tr, 'f'], {
+        callback: [this.mirrorX(this.yHoles, y)],
+        ignoreWidths: handle ? [1] : [1, 6],
+        bedBolts: [botY, cornerB, null, cornerB],
+        move: 'up',
+        label: 'Right side',
+      });
+    }
 
     // Dividers running front-to-back. These slot upward from the bottom, so
     // that together with the cross dividers they form an egg-crate.
@@ -479,7 +538,7 @@ export const typeTray: GeneratorDef = {
       key: 'fingerholes',
       kind: 'enum',
       label: 'Finger scoops',
-      default: 'inside-only',
+      default: 'none',
       choices: [
         { value: 'none', label: 'None' },
         { value: 'inside-only', label: 'Dividers only' },
@@ -490,6 +549,7 @@ export const typeTray: GeneratorDef = {
       group: 'dimensions',
       help: 'Scooped cut-outs that let you get a finger into a compartment.',
     },
+    ...FINGER_SCOOP_PARAMS,
     {
       key: 'gripwidth',
       kind: 'length',
@@ -513,6 +573,42 @@ export const typeTray: GeneratorDef = {
       step: 1,
       group: 'advanced',
     },
+    {
+      key: 'back_height',
+      kind: 'length',
+      label: 'Raised back',
+      unit: 'mm',
+      default: 0,
+      min: 0,
+      max: 300,
+      step: 1,
+      group: 'dimensions',
+      help: 'Extra height of the back wall, with the sides sloping up to it. Straight top edge only.',
+      showIf: (v) => v['top_edge'] === 'e',
+    },
+    {
+      key: 'radius',
+      kind: 'length',
+      label: 'Slope corner radius',
+      unit: 'mm',
+      default: 0,
+      min: 0,
+      max: 100,
+      step: 1,
+      group: 'dimensions',
+      help: 'Rounds the corner where the side walls rise to the raised back.',
+      showIf: (v) => v['top_edge'] === 'e' && Number(v['back_height']) > 0,
+    },
+    {
+      key: 'handle',
+      kind: 'bool',
+      label: 'Handle in the bottom',
+      default: false,
+      group: 'dimensions',
+      help: 'A handle sticking out of the bottom panel under the front wall.',
+      showIf: (v) => v['bottom_edge'] !== 'e',
+    },
+    ...HANDLE_EDGE_PARAMS.map((spec) => ({ ...spec, showIf: (v: ParamValues) => v['handle'] === true })),
     {
       key: 'label_text',
       kind: 'text',
@@ -545,6 +641,30 @@ export const typeTray: GeneratorDef = {
       ],
       group: 'advanced',
     },
+    {
+      key: 'text_distance_x',
+      kind: 'length',
+      label: 'Label inset from the side',
+      unit: 'mm',
+      default: 2.0,
+      min: 0,
+      max: 50,
+      step: 0.5,
+      group: 'advanced',
+      showIf: (v) => v['text_alignment'] !== 'center',
+    },
+    {
+      key: 'text_distance_y',
+      kind: 'length',
+      label: 'Label inset from the top',
+      unit: 'mm',
+      default: 2.0,
+      min: 0,
+      max: 50,
+      step: 0.5,
+      group: 'advanced',
+    },
+    { key: 'text_at_front', kind: 'bool', label: 'Start labels on the front wall', default: false, group: 'advanced' },
     assemblyParam(['bolts'], {
       bolts:
         'For a tray pulled out as a drawer. The front and back are bolted to the side walls and to every divider along, ' +
@@ -564,13 +684,19 @@ export const typeTray: GeneratorDef = {
         topEdge: s(v, 'top_edge', 'e'),
         gripHeight: n(v, 'gripheight', 30),
         gripWidth: n(v, 'gripwidth', 0),
-        fingerholes: s(v, 'fingerholes', 'inside-only') as FingerHolesMode,
+        fingerholes: s(v, 'fingerholes', 'none') as FingerHolesMode,
         labelText: s(v, 'label_text', ''),
         textSize: n(v, 'text_size', 12),
         textAlignment: s(v, 'text_alignment', 'left') as TextAlign,
-        textDistanceX: 2.0,
-        textDistanceY: 2.0,
-        textAtFront: false,
+        textDistanceX: n(v, 'text_distance_x', 2.0),
+        textDistanceY: n(v, 'text_distance_y', 2.0),
+        textAtFront: b(v, 'text_at_front', false),
+        handle: b(v, 'handle', false),
+        backHeight: n(v, 'back_height', 0),
+        radius: n(v, 'radius', 0),
+        fingerHoleEdge: Object.fromEntries(
+          FINGER_SCOOP_KEYS.flatMap((k) => (typeof v[`fhe_${k}`] === 'number' ? [[k, v[`fhe_${k}`] as number]] : [])),
+        ),
         bolted: s(v, 'assembly', 'glue') === 'bolts',
       },
       config,

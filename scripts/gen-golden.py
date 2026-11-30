@@ -112,6 +112,8 @@ def main() -> int:
                 key = "Flex_" + key[5:]
             elif key.startswith("mount_"):
                 key = "Mounting_" + key[6:]
+            elif key.startswith("fhe_"):
+                key = "FingerHoleEdge_" + key[4:]
             elif key.startswith("he_"):
                 key = "HandleEdge_" + key[3:]
             elif key.startswith("gr_"):
