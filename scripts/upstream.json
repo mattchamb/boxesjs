@@ -1093,6 +1093,18 @@
         "boxes/lids.py"
       ],
       "sha": "9ae1b7aea641"
+    },
+    "triangularwall": {
+      "files": [
+        "boxes/generators/triangularwall.py"
+      ],
+      "sha": "9ae1b7aea641"
+    },
+    "alledges": {
+      "files": [
+        "boxes/generators/alledges.py"
+      ],
+      "sha": "9ae1b7aea641"
     }
   }
 }

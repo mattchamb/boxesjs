@@ -29,6 +29,7 @@ import { ChestHingeSettings } from './edges/chesthinge';
 import { CabinetHingeSettings } from './edges/cabinethinge';
 import { SlideOnLidSettings } from './edges/slideonlid';
 import { ClickSettings } from './edges/click';
+import { GearSettings } from './edges/rack';
 import { Lid, LidSettings } from './lids';
 import { HexHolesSettings, type HexHoleSkip } from './hexholes';
 import { Parts } from './parts';
@@ -245,6 +246,8 @@ export abstract class Boxes {
     // Slide-on and click-on lids
     new SlideOnLidSettings(t, true, this.settingsFor('SlideOnLid')).edgeObjects(this);
     new ClickSettings(t, true, this.settingsFor('Click')).edgeObjects(this);
+    // boxes.py registers the rack edge under the settings name "Gear".
+    new GearSettings(t, true, this.settingsFor('Gear')).edgeObjects(this);
 
     this.lidSettings = new LidSettings(t, true, this.settingsFor('Lid'));
     this.lidObj = new Lid(this, this.lidSettings);

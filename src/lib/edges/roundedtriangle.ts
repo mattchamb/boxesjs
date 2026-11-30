@@ -85,4 +85,10 @@ export class RoundedTriangleFingerHolesEdge extends RoundedTriangleEdge {
   override startWidth(): number {
     return this.settings.thickness;
   }
+
+  /** The finger holes for the wall below, then the handle itself. */
+  override call(length: number): void {
+    this.boxes.fingerHolesAt(0, 0.5 * this.settings.thickness, length, 0);
+    super.call(length);
+  }
 }

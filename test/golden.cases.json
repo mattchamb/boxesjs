@@ -9539,5 +9539,142 @@
       "layer1": "ChinaTransportCage",
       "lid_style": "none"
     }
+  },
+  {
+    "name": "ref_alledges",
+    "generator": "alledges",
+    "pythonClass": "AllEdges",
+    "pythonModule": "alledges",
+    "params": {
+      "x": 100,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_alledges_labels",
+    "generator": "alledges",
+    "pythonClass": "AllEdges",
+    "pythonModule": "alledges",
+    "params": {
+      "x": 80,
+      "thickness": 4,
+      "burn": 0.15,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_triangularwall",
+    "generator": "triangularwall",
+    "pythonClass": "TriangularWall",
+    "pythonModule": "triangularwall",
+    "params": {
+      "x": 100,
+      "h": 100,
+      "radius": 20,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_triangularwall_fingers_labels",
+    "generator": "triangularwall",
+    "pythonClass": "TriangularWall",
+    "pythonModule": "triangularwall",
+    "params": {
+      "x": 120,
+      "h": 80,
+      "radius": 10,
+      "bottom_edge": "f",
+      "right_edge": "F",
+      "left_edge": "h",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_triangularwall_rack_hinge",
+    "generator": "triangularwall",
+    "pythonClass": "TriangularWall",
+    "pythonModule": "triangularwall",
+    "params": {
+      "x": 150,
+      "h": 90,
+      "radius": 0,
+      "bottom_edge": "R",
+      "right_edge": "i",
+      "left_edge": "c",
+      "gear_dimension": 2.5,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_triangularwall_lids",
+    "generator": "triangularwall",
+    "pythonClass": "TriangularWall",
+    "pythonModule": "triangularwall",
+    "params": {
+      "x": 100,
+      "h": 120,
+      "radius": 30,
+      "bottom_edge": "L",
+      "right_edge": "o",
+      "left_edge": "u",
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_rectwall_rack_hinges",
+    "generator": "rectangularwall",
+    "pythonClass": "RectangularWall",
+    "pythonModule": "rectangularWall",
+    "params": {
+      "x": 150,
+      "h": 100,
+      "bottom_edge": "R",
+      "right_edge": "k",
+      "top_edge": "q",
+      "left_edge": "v",
+      "gear_dimension": 2,
+      "gear_angle": 25,
+      "thickness": 3,
+      "burn": 0.1
+    }
+  },
+  {
+    "name": "ref_rectwall_lid_click_labels",
+    "generator": "rectangularwall",
+    "pythonClass": "RectangularWall",
+    "pythonModule": "rectangularWall",
+    "params": {
+      "x": 120,
+      "h": 90,
+      "bottom_edge": "l",
+      "right_edge": "m",
+      "top_edge": "C",
+      "left_edge": "n",
+      "thickness": 3,
+      "burn": 0.1,
+      "labels": true
+    }
+  },
+  {
+    "name": "ref_rectwall_chest",
+    "generator": "rectangularwall",
+    "pythonClass": "RectangularWall",
+    "pythonModule": "rectangularWall",
+    "params": {
+      "x": 100,
+      "h": 80,
+      "bottom_edge": "o",
+      "right_edge": "P",
+      "top_edge": "Q",
+      "left_edge": "U",
+      "thickness": 3,
+      "burn": 0.1
+    }
   }
 ]

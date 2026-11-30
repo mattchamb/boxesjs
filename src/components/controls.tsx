@@ -397,6 +397,7 @@ const EDGE_GLYPHS: Record<string, string> = {
   N: 'M2 10 H38 V6 H46 V22',
   c: 'M2 14 H10 V4 l3 -2 v12 H35 V2 l3 2 V14 H46',
   C: 'M2 14 H8 V18 H16 V14 H32 V18 H40 V14 H46',
+  R: 'M2 14 H6 L9 6 H13 L16 14 H20 L23 6 H27 L30 14 H34 L37 6 H41 L44 14 H46',
 };
 
 function EdgePicker({

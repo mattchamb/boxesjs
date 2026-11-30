@@ -1670,6 +1670,60 @@ export function clickParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn
   ]);
 }
 
+/**
+ * Rack edge options (`gear_*`, boxes.py's `Gear_*`), for the `R` edge. Not
+ * `rack_*`: that prefix is the Rack and Pinion generator's own.
+ */
+export function rackEdgeParams(uses: (v: ParamValues) => boolean = (v) => anyEdgeIn(v, 'R')): ParamSpec[] {
+  return inSection('Rack edge', uses, [
+    {
+      key: 'gear_dimension',
+      kind: 'length',
+      label: 'Module',
+      unit: 'mm',
+      default: 3.0,
+      min: 0.5,
+      max: 10,
+      step: 0.1,
+      group: 'joints',
+      help: 'Tooth size; a pinion must have the same module to mesh.',
+    },
+    {
+      key: 'gear_angle',
+      kind: 'number',
+      label: 'Pressure angle',
+      unit: '°',
+      default: 20.0,
+      min: 10,
+      max: 30,
+      step: 0.5,
+      group: 'joints',
+    },
+    {
+      key: 'gear_profile_shift',
+      kind: 'number',
+      label: 'Profile shift',
+      unit: '% of module',
+      default: 20.0,
+      min: -50,
+      max: 100,
+      step: 1,
+      group: 'joints',
+    },
+    {
+      key: 'gear_clearance',
+      kind: 'length',
+      label: 'Clearance',
+      unit: 'mm',
+      default: 0.0,
+      min: 0,
+      max: 2,
+      step: 0.05,
+      group: 'joints',
+    },
+  ]);
+}
+
 /** Split the flat form values into the engine configuration. */
 export function toBoxesConfig(values: ParamValues): BoxesConfig {
   const num = (k: string, d: number) => (typeof values[k] === 'number' ? (values[k] as number) : d);
@@ -1831,6 +1885,7 @@ export function toBoxesConfig(values: ParamValues): BoxesConfig {
   for (const [prefix, family, specs] of [
     ['slideonlid_', 'SlideOnLid', slideOnLidParams()],
     ['click_', 'Click', clickParams()],
+    ['gear_', 'Gear', rackEdgeParams()],
   ] as const) {
     const keys = new Set(specs.map((s) => s.key));
     const settings: Record<string, number | string | boolean> = {};

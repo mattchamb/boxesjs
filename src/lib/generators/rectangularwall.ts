@@ -6,12 +6,26 @@
 import { Boxes, type BoxesConfig } from '../boxes';
 import { checkBolts } from '../edges/bolts';
 import { BoltsPolicy, type FingerJointSettings } from '../edges/fingerjoint';
-import { BOLT_PARAMS, DOVETAIL_PARAMS, WEDGED_TENON_PARAMS } from '../params/common';
+import {
+  BOLT_PARAMS,
+  DOVETAIL_PARAMS,
+  STACKABLE_PARAMS,
+  WEDGED_TENON_PARAMS,
+  cabinetHingeParams,
+  chestHingeParams,
+  clickParams,
+  hingeParams,
+  rackEdgeParams,
+  slideOnLidParams,
+} from '../params/common';
 import type { ParamValues } from '../params/schema';
 import { n, s, type GeneratorDef } from './types';
 
-/** Edge characters this build supports on an arbitrary panel. */
-const PANEL_EDGES = 'eEfFdDwWhgsSšŠtTG';
+/**
+ * boxes.py's own choice list for every side, then this port's additions:
+ * wedged tenons, the triangle handle and mounting holes.
+ */
+const PANEL_EDGES = 'cCdDeEfFghiIjJkKlLmMnNoOpPqQRsSšŠuUvV' + 'wWtTG';
 
 /**
  * Edges that take boxes.py's bolts: fingers get T-slots, their counterparts
@@ -126,6 +140,13 @@ export const rectangularWall: GeneratorDef = {
     ...BOLT_PARAMS,
     ...DOVETAIL_PARAMS,
     ...WEDGED_TENON_PARAMS,
+    ...STACKABLE_PARAMS,
+    ...hingeParams(),
+    ...chestHingeParams(),
+    ...cabinetHingeParams(),
+    ...slideOnLidParams(),
+    ...clickParams(),
+    ...rackEdgeParams(),
   ],
   create: (v: ParamValues, config: BoxesConfig) =>
     new RectangularWall(

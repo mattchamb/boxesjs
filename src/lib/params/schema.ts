@@ -180,6 +180,7 @@ export const EDGE_INFO: Record<string, { name: string; description: string }> = 
   N: { name: 'Slide-on lid rail (right)', description: 'The box’s right side, standing above the lid as a rail' },
   c: { name: 'Click-on lid', description: 'Flexible hooks; as a top edge, a lid that clicks on' },
   C: { name: 'Click-on lid (lid)', description: 'The lid’s slots for a `c` edge’s hooks' },
+  R: { name: 'Rack', description: 'Gear teeth along the edge, for a pinion of the same module' },
 };
 
 export function edgeName(char: string): string {

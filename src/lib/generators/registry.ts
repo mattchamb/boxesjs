@@ -186,6 +186,8 @@ import { holePattern } from './holepattern';
 import { canStorage } from './canstorage';
 import { beeQueenTransportBox } from './beequeentransportbox';
 
+import { triangularWall } from './triangularwall';
+import { allEdges } from './alledges';
 const DEFS: GeneratorDef[] = [
   aBox,
   closedBox,
@@ -370,6 +372,8 @@ const DEFS: GeneratorDef[] = [
   holePattern,
   canStorage,
   beeQueenTransportBox,
+  triangularWall,
+  allEdges,
 ];
 
 export const GENERATORS: GeneratorDef[] = DEFS;

@@ -25,6 +25,8 @@ export interface BoltPolicy {
 export interface EdgeCallOptions {
   bedBolts?: BoltPolicy | null;
   bedBoltSettings?: readonly number[] | null;
+  /** Height of the part, which only the flex edge reads (boxes.py's `h=`). */
+  h?: number;
 }
 
 export abstract class BaseEdge {

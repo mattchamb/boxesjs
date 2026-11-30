@@ -127,6 +127,8 @@ def main() -> int:
                 key = "SlideOnLid_" + key[11:]
             elif key.startswith("click_"):
                 key = "Click_" + key[6:]
+            elif key.startswith("gear_"):
+                key = "Gear_" + key[5:]
             argv += [f"--{key}", str(value)]
         # Keep the reference geometry pure unless the case says otherwise.
         argv += ["--reference", "0"]
