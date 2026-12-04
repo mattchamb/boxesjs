@@ -34,6 +34,7 @@ import { deskSign } from './desksign';
 import { burnTest } from './burntest';
 import { bottleTag } from './bottletag';
 import { fanHole } from './fanhole';
+import { ventSpreader } from './ventspreader';
 import { linkage } from './linkage';
 import { automaton } from './automaton';
 import { cam } from './cam';
@@ -286,6 +287,7 @@ const DEFS: GeneratorDef[] = [
   laserHoldfast,
   lightTrapVent,
   slimLightTrapVent,
+  ventSpreader,
   linkage,
   cam,
   pantograph,

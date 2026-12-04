@@ -492,7 +492,7 @@ this reason).
 
 ## 9. State of the port
 
-**Every stable boxes.py generator is ported.** 185 generators are registered,
+**Every stable boxes.py generator is ported.** 186 generators are registered,
 the port's own included, and 178 of them have golden cases (817 in all),
 regenerated against boxes.py master at `9ae1b7a` (2026-11-30). Every case
 matches coordinate for coordinate. The reference venv needs `affine>=3`, since
@@ -901,6 +901,24 @@ assembly's parameters, the opening helpers and `PanelBox` (row layout,
 `wall`, `cutOpening`) with `bafflebox.ts`. `test/slimlighttrap.test.ts` traces
 rays through its parts against the sight check and holds its auto sizes to
 the least that works.
+
+**Vent Spreader** (`generators/ventspreader.ts`) is a flat nozzle for the end
+of an exhaust hose, to pass its air under a closed door or through a window
+open a crack. The hose pushes into the back of a tall end, and the top slopes
+down to a slot as thin as the gap. Every size is outside, since the slot has
+to fit the gap. The joints are ClosedBox's lying on its side: the sides are
+the all-`F` walls and own the corners, drawn as a `polygonWall` on the outer
+profile with `correctCorners` off, whose `F` legs are exactly the panels'
+edges and whose plain legs fill the rest. The two creases on top are not
+square, so they are butt joints with square-cut ends: the slope's upper end
+has its inner corner on the back's outer face, the back stops under the
+slope's underside, and the slope's lower end leans back from the slot top's
+end, leaving small wedges inside to caulk. Ribs finger into the slot's top
+and bottom to hold it open, and rings glued round the hose hole make a
+socket. It warns when the slot's inside section, less the ribs, passes less
+air than the hose, and gives the width that would. `ventSpreaderLayout` is
+pure, and `test/ventspreader.test.ts` holds it to a closed profile, panels
+clear of each other, and the hose's margin.
 
 **Pantograph** (`generators/pantograph.ts`) is a drawing pantograph: four
 arms bolted into a parallelogram A–C–E–D, the pivot on the first long arm
