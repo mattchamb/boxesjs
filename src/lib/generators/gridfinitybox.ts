@@ -143,6 +143,13 @@ export const gridfinityBox: GeneratorDef = {
       'cells, to stand on 3D-printed Gridfinity feet in a baseplate such as ' +
       'the Gridfinity Strip Grid. Two holes under each cell take pins on its ' +
       'foot, so the feet glue on in the right place and square.',
+    files: [
+      {
+        label: 'Printable foot with pins (FreeCAD)',
+        path: 'models/gridfinity-pin-foot.FCStd',
+        note: 'one per cell. Its Params spreadsheet matches the defaults here; change pinOffset, pinHoleDia and floorT there to match your settings.',
+      },
+    ],
   },
   params: [
     cells('nx', 'Cells across', 2),
@@ -170,12 +177,12 @@ export const gridfinityBox: GeneratorDef = {
       kind: 'length',
       label: 'Pin hole diameter',
       unit: 'mm',
-      default: 3,
+      default: 5,
       min: 0.5,
       max: 12,
       step: 0.1,
       group: 'dimensions',
-      help: 'Cut to size after kerf. Make the pins a little smaller.',
+      help: 'Cut to size after kerf. Make the pins a little smaller. Thicker pins print better and are much harder to snap.',
       showIf: pinsOn,
     },
     {
@@ -238,7 +245,7 @@ export const gridfinityBox: GeneratorDef = {
         footHeight: n(v, 'foot_height', 4.75),
         topEdge: s(v, 'top_edge', 'e'),
         pinHoles: b(v, 'pin_holes', true),
-        pinDiameter: n(v, 'pin_diameter', 3),
+        pinDiameter: n(v, 'pin_diameter', 5),
         pinOffset: n(v, 'pin_offset', 12),
       },
       config,

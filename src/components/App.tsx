@@ -38,6 +38,8 @@ import { Chart } from './Chart';
 import { Control } from './controls';
 import { Preview } from './Preview';
 import { SheetBar, type Optimiser } from './SheetBar';
+import { withBase } from '../lib/base';
+import type { GeneratorFile } from '../lib/generators/types';
 
 interface Props {
   generator: string;
@@ -45,11 +47,13 @@ interface Props {
   summary: string;
   /** What the design is for and how it goes together, under the summary. */
   description?: string;
+  /** Files to download alongside the cut parts, under the description. */
+  files?: GeneratorFile[];
   /** Server-rendered preview, inlined so the page is useful before hydration. */
   initial?: PreviewData;
 }
 
-export default function App({ generator, name, summary, description, initial }: Props) {
+export default function App({ generator, name, summary, description, files, initial }: Props) {
   const specs = useMemo(() => paramsFor(generator), [generator]);
 
   // The server renders the defaults, and hydration keeps the server's
@@ -400,6 +404,18 @@ export default function App({ generator, name, summary, description, initial }: 
           <h2>{name}</h2>
           <p>{summary}</p>
           {description && <Prose class="panel-desc" text={description} />}
+          {files && files.length > 0 && (
+            <ul class="panel-files">
+              {files.map((f) => (
+                <li key={f.path}>
+                  <a href={withBase(f.path)} download>
+                    {f.label}
+                  </a>
+                  {f.note && <span> — {f.note}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div class="panel-search">

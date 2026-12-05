@@ -1002,6 +1002,13 @@ holes run together or an outer cell's come within a thickness of the floor's
 edge. `test/gridfinitybox.test.ts` checks the outside, the height and every
 pair's centre and spacing.
 
+The page links to a printable foot, `public/models/gridfinity-pin-foot.FCStd`:
+a PartDesign model whose `Params` spreadsheet holds the pin distance, hole
+diameter, clearance and floor thickness, with defaults matching the
+generator's (5 mm holes, 4.7 mm pins). Change one and the other must follow.
+Files like this are listed in a generator's `meta.files` and served from
+`public/`; `test/generator-files.test.ts` fails if a listed file is missing.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the

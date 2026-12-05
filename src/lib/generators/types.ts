@@ -1,6 +1,16 @@
 import type { Boxes, BoxesConfig } from '../boxes';
 import type { ParamSpec, ParamValue, ParamValues } from '../params/schema';
 
+/** A file linked from a generator's page. */
+export interface GeneratorFile {
+  /** Link text. */
+  label: string;
+  /** Path under public/, without the site's base path. */
+  path: string;
+  /** What to do with it, after the link. */
+  note?: string;
+}
+
 export interface GeneratorMeta {
   id: string;
   name: string;
@@ -10,6 +20,11 @@ export interface GeneratorMeta {
   summary: string;
   /** Longer explanation shown on the generator page. */
   description?: string;
+  /**
+   * Files that go with the design but are not cut, such as a CAD model of a
+   * part to print. Each lives under public/ and is linked from the page.
+   */
+  files?: GeneratorFile[];
   /**
    * Settings for the gallery thumbnail, where the defaults would look like
    * another generator's. Only the picture uses them.

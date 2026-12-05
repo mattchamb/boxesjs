@@ -176,6 +176,9 @@ button, input, select, textarea {
 .panel-desc ul { padding-left: 16px; }
 .panel-desc li { margin-bottom: 2px; }
 .panel-desc code { font-family: var(--mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap; }
+.panel-files { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--fg-faint); }
+.panel-files li { margin-bottom: 2px; }
+.panel-files a { color: var(--fg-muted); }
 
 .panel-search {
   position: sticky;
