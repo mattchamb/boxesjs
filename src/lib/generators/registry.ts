@@ -67,6 +67,7 @@ import { rollHolder } from './rollholder';
 import { wallRack } from './wallrack';
 import { gridfinityBase } from './gridfinitybase';
 import { gridfinityTrayLayout } from './gridfinitytraylayout';
+import { gridfinityBox } from './gridfinitybox';
 import { gridfinityDrillBox } from './gridfinitydrillbox';
 import { gridfinityStripGrid } from './gridfinitystripgrid';
 import { penHolderBox } from './penholderbox';
@@ -261,6 +262,7 @@ const DEFS: GeneratorDef[] = [
   penHolderBox,
   gridfinityBase,
   gridfinityTrayLayout,
+  gridfinityBox,
   gridfinityDrillBox,
   gridfinityStripGrid,
   wallRack,

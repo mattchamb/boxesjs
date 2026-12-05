@@ -989,6 +989,19 @@ are never shared, so they never interfere with the matching.
 `dropSharedRuns` is the building block for merging coincident lines between
 any parts on a packed sheet, which is not done.
 
+**Gridfinity Box** (`generators/gridfinitybox.ts`) is a plain finger-jointed
+box, the Gridfinity Drill Box without shelves, pads or etching, to stand on
+3D-printed Gridfinity feet in a baseplate such as the Strip Grid. The outside
+is 42·n − margin; the height is the outside, floor included, in mm or in
+units (`gridfinityHeight`, shared with Tray Layout), where a unit height
+takes off the printed foot rather than a base plate. The floor has two pin
+holes per cell, on one diagonal `pin_offset` either side of the cell's centre
+(`gridfinityPinCentres`), for pins printed on each foot: they place and
+square the foot as it is glued on. It warns on `pin_offset` when a cell's two
+holes run together or an outer cell's come within a thickness of the floor's
+edge. `test/gridfinitybox.test.ts` checks the outside, the height and every
+pair's centre and spacing.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the

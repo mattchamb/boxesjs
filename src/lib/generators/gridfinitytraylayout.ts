@@ -93,6 +93,29 @@ export function gridfinityLayout(nx: number, ny: number, countx: number, county:
   return layout;
 }
 
+/**
+ * A height typed as whole millimetres, or as Gridfinity units ending in "u";
+ * null where boxes.py's GridfinityTrayLayout raises ValueError.
+ */
+export function gridfinityHeight(raw: string, base: number, stacking: boolean): number | null {
+  // Python's str.isdigit(): digits only, so "50.5" is rejected too.
+  if (/^\d+$/.test(raw)) return parseFloat(raw);
+  if (raw.toUpperCase().endsWith('U')) {
+    // int() of what precedes the "u", which tolerates surrounding spaces.
+    const units = raw.slice(0, -1);
+    if (!/^\s*[+-]?\d+\s*$/.test(units)) return null;
+    // A unit is 7 mm including the foot the tray stands on, which here is
+    // the base plate (or the given base). Stacking adds the lip boxes.py
+    // takes from the Gridfinity spec for a rounded R0.5 top, so a stack of
+    // laser-cut trays ends up as tall as a stack of printed ones.
+    let h = parseInt(units, 10) * 7;
+    h -= base;
+    if (stacking) h += 3.69;
+    return h;
+  }
+  return null;
+}
+
 interface GridfinityTrayLayoutOptions {
   /** Height as typed: millimetres, or a count of 7 mm units ending in "u". */
   h: string;
@@ -120,23 +143,8 @@ class GridfinityTrayLayout extends TrayLayout {
 
   /** The height in mm, or null where boxes.py raises ValueError. */
   private parseHeight(): number | null {
-    const raw = this.g.h;
-    // Python's str.isdigit(): digits only, so "50.5" is rejected too.
-    if (/^\d+$/.test(raw)) return parseFloat(raw);
-    if (raw.toUpperCase().endsWith('U')) {
-      // int() of what precedes the "u", which tolerates surrounding spaces.
-      const units = raw.slice(0, -1);
-      if (!/^\s*[+-]?\d+\s*$/.test(units)) return null;
-      // A unit is 7 mm including the foot the tray stands on, which here is
-      // the base plate (or the given base). Stacking adds the lip boxes.py
-      // takes from the Gridfinity spec for a rounded R0.5 top, so a stack of
-      // laser-cut trays ends up as tall as a stack of printed ones.
-      let h = parseInt(units, 10) * 7;
-      h -= this.g.baseThickness === 0 ? this.thickness : this.g.baseThickness;
-      if (this.g.stacking) h += 3.69;
-      return h;
-    }
-    return null;
+    const base = this.g.baseThickness === 0 ? this.thickness : this.g.baseThickness;
+    return gridfinityHeight(this.g.h, base, this.g.stacking);
   }
 
   /** A pad to glue under the floor, with its magnet holes. */
