@@ -149,6 +149,11 @@ export const gridfinityBox: GeneratorDef = {
         path: 'models/gridfinity-pin-foot.FCStd',
         note: 'one per cell. Its Params spreadsheet matches the defaults here; change pinOffset, pinHoleDia and floorT there to match your settings.',
       },
+      {
+        label: 'Light printable foot (FreeCAD)',
+        path: 'models/gridfinity-pin-foot-light.FCStd',
+        note: 'a band of the same foot along the pin diagonal, seating on two opposite corners. Less plastic and quicker to print; widen bandWidth if a box rocks.',
+      },
     ],
   },
   params: [

@@ -1006,6 +1006,9 @@ The page links to a printable foot, `public/models/gridfinity-pin-foot.FCStd`:
 a PartDesign model whose `Params` spreadsheet holds the pin distance, hole
 diameter, clearance and floor thickness, with defaults matching the
 generator's (5 mm holes, 4.7 mm pins). Change one and the other must follow.
+`gridfinity-pin-foot-light.FCStd` is the same foot cut down to a band along
+the pin diagonal (`bandWidth`), whose ends are two opposite standard corners:
+it locates the same way with less plastic. The two share their pin cells.
 Files like this are listed in a generator's `meta.files` and served from
 `public/`; `test/generator-files.test.ts` fails if a listed file is missing.
 

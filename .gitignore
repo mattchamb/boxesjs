@@ -17,3 +17,6 @@ __pycache__/
 
 # Local CAD build scripts; their output is committed under public/models/
 /models/
+
+# FreeCAD backup files
+*.FCBak
