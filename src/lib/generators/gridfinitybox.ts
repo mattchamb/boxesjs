@@ -4,7 +4,7 @@
  * A plain finger-jointed box whose outside fits a whole number of Gridfinity
  * cells, meant to stand on 3D-printed Gridfinity feet, one per cell, in a
  * baseplate such as the Gridfinity Strip Grid. Lining printed feet up under a
- * laser-cut floor by eye is fiddly, so the floor has two holes per cell for
+ * laser-cut floor by eye is fiddly, so the floor has four holes per cell for
  * pins printed on each foot: they place the foot on its cell and square it.
  */
 import { Boxes, type BoxesConfig } from '../boxes';
@@ -32,9 +32,11 @@ export interface GridfinityBoxOptions {
 /**
  * Pin hole centres in the floor's callback coordinates, whose origin is the
  * inner corner of the floor: the grid starts a wall and half the margin
- * further out, as in `gridfinityBaseplateEtching`. The two pins of a cell sit
- * on one diagonal, which is as far apart as a cell allows; a square foot then
- * fits only one way up to its own half-turn symmetry.
+ * further out, as in `gridfinityBaseplateEtching`. A foot's two pins sit on
+ * one diagonal, which is as far apart as a cell allows. Each cell has holes on
+ * both diagonals, so a foot that covers only one diagonal (the light foot)
+ * goes on either way round: a full foot uses two of the four and fits the
+ * same. Each cell lists one diagonal's pair, then the other's.
  */
 export function gridfinityPinCentres(
   nx: number,
@@ -53,6 +55,8 @@ export function gridfinityPinCentres(
       cells.push([
         [cx - d, cy - d],
         [cx + d, cy + d],
+        [cx + d, cy - d],
+        [cx - d, cy + d],
       ]);
     }
   }
@@ -79,8 +83,9 @@ class GridfinityBox extends Boxes {
     const { nx, ny, margin, pinDiameter: dia, pinOffset } = this.o;
     const t = this.thickness;
     const r = dia / 2;
-    if (pinOffset < dia + t / 2) {
-      this.warn('The two pin holes of a cell run together. Move them further from the centre.', 'pin_offset');
+    // Neighbouring holes, one from each diagonal, are offset·√2 apart.
+    if (pinOffset * Math.SQRT2 - dia < t) {
+      this.warn('The pin holes of a cell run together. Move them further from the centre.', 'pin_offset');
     }
     // A web of one material thickness keeps the floor's edge whole, where
     // the walls' finger slots sit on the other side of it.
@@ -141,8 +146,9 @@ export const gridfinityBox: GeneratorDef = {
     description:
       'A finger-jointed box whose outside fits a whole number of Gridfinity ' +
       'cells, to stand on 3D-printed Gridfinity feet in a baseplate such as ' +
-      'the Gridfinity Strip Grid. Two holes under each cell take pins on its ' +
-      'foot, so the feet glue on in the right place and square.',
+      'the Gridfinity Strip Grid. Four holes under each cell, on both diagonals, ' +
+      'take the pins on its foot, so the feet glue on in the right place and ' +
+      'square, either way round.',
     files: [
       {
         label: 'Printable foot with pins (FreeCAD)',
@@ -152,7 +158,7 @@ export const gridfinityBox: GeneratorDef = {
       {
         label: 'Light printable foot (FreeCAD)',
         path: 'models/gridfinity-pin-foot-light.FCStd',
-        note: 'a band of the same foot along the pin diagonal, seating on two opposite corners. Less plastic and quicker to print; widen bandWidth if a box rocks.',
+        note: 'a band of the same foot along the pin diagonal, seating on two opposite corners. Less plastic and quicker to print, and fits along either diagonal; widen bandWidth if a box rocks.',
       },
     ],
   },
@@ -175,7 +181,7 @@ export const gridfinityBox: GeneratorDef = {
       label: 'Locating pin holes',
       default: true,
       group: 'dimensions',
-      help: 'Two holes under each cell for pins on its printed foot.',
+      help: 'Four holes under each cell, on both diagonals, for the two pins on its printed foot.',
     },
     {
       key: 'pin_diameter',
@@ -200,7 +206,7 @@ export const gridfinityBox: GeneratorDef = {
       max: 25,
       step: 0.5,
       group: 'dimensions',
-      help: 'Each pin sits this far from its cell’s centre, the two on opposite ends of one diagonal.',
+      help: 'Each hole sits this far from its cell’s centre, one at each end of both diagonals.',
       showIf: pinsOn,
     },
     {

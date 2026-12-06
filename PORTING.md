@@ -994,13 +994,15 @@ box, the Gridfinity Drill Box without shelves, pads or etching, to stand on
 3D-printed Gridfinity feet in a baseplate such as the Strip Grid. The outside
 is 42·n − margin; the height is the outside, floor included, in mm or in
 units (`gridfinityHeight`, shared with Tray Layout), where a unit height
-takes off the printed foot rather than a base plate. The floor has two pin
-holes per cell, on one diagonal `pin_offset` either side of the cell's centre
-(`gridfinityPinCentres`), for pins printed on each foot: they place and
-square the foot as it is glued on. It warns on `pin_offset` when a cell's two
-holes run together or an outer cell's come within a thickness of the floor's
-edge. `test/gridfinitybox.test.ts` checks the outside, the height and every
-pair's centre and spacing.
+takes off the printed foot rather than a base plate. The floor has four pin
+holes per cell, `pin_offset` from the cell's centre on both diagonals
+(`gridfinityPinCentres`), for the two pins printed on each foot: they place
+and square the foot as it is glued on. A foot needs only one diagonal; the
+other is there so the light foot fits either way round. It warns on
+`pin_offset` when neighbouring holes (offset·√2 apart) leave less than a
+thickness between them, or an outer cell's come within a thickness of the
+floor's edge. `test/gridfinitybox.test.ts` checks the outside, the height and
+every diagonal pair's centre and spacing.
 
 The page links to a printable foot, `public/models/gridfinity-pin-foot.FCStd`:
 a PartDesign model whose `Params` spreadsheet holds the pin distance, hole
@@ -1008,7 +1010,8 @@ diameter, clearance and floor thickness, with defaults matching the
 generator's (5 mm holes, 4.7 mm pins). Change one and the other must follow.
 `gridfinity-pin-foot-light.FCStd` is the same foot cut down to a band along
 the pin diagonal (`bandWidth`), whose ends are two opposite standard corners:
-it locates the same way with less plastic. The two share their pin cells.
+it locates the same way with less plastic, on either diagonal. The two share
+their pin cells.
 Files like this are listed in a generator's `meta.files` and served from
 `public/`; `test/generator-files.test.ts` fails if a listed file is missing.
 

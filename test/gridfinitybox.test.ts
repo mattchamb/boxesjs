@@ -1,7 +1,8 @@
 /**
  * The Gridfinity Box is this port's own, so there is no boxes.py golden. These
- * tests pin what it is for: the outside fits the grid, and every cell has its
- * two pin holes, centred on the cell and the set distance apart.
+ * tests pin what it is for: the outside fits the grid, and every cell has a
+ * pair of pin holes on each diagonal, centred on the cell and the set distance
+ * apart.
  */
 import { describe, expect, it } from 'vitest';
 import { gridfinityPinCentres } from '~/lib/generators/gridfinitybox';
@@ -17,7 +18,7 @@ const part = (v: ParamValues, name: string) => {
 };
 
 describe('gridfinityPinCentres', () => {
-  it('puts a pair on every cell, centred on the grid, the offset from centre', () => {
+  it('puts a pair on each diagonal of every cell, centred on the grid, the offset from centre', () => {
     for (const [nx, ny, margin, t, off] of [
       [1, 1, 0.75, 3, 12],
       [3, 2, 0.5, 6, 10],
@@ -25,15 +26,25 @@ describe('gridfinityPinCentres', () => {
     ] as const) {
       const cells = gridfinityPinCentres(nx, ny, margin, t, off);
       expect(cells).toHaveLength(nx * ny);
-      cells.forEach(([p, q], k) => {
+      cells.forEach((cell, k) => {
+        expect(cell).toHaveLength(4);
         const i = k % nx;
         const j = Math.floor(k / nx);
-        // Grid coordinates: the floor's inner corner is a wall and half the margin in.
-        const cx = (p![0] + q![0]) / 2 + t + margin / 2;
-        const cy = (p![1] + q![1]) / 2 + t + margin / 2;
-        expect(cx).toBeCloseTo(21 + 42 * i, 9);
-        expect(cy).toBeCloseTo(21 + 42 * j, 9);
-        expect(Math.hypot(q![0] - p![0], q![1] - p![1])).toBeCloseTo(2 * off, 9);
+        const [p, q, r, s] = cell;
+        for (const [a, b] of [
+          [p!, q!],
+          [r!, s!],
+        ]) {
+          // Grid coordinates: the floor's inner corner is a wall and half the margin in.
+          const cx = (a![0] + b![0]) / 2 + t + margin / 2;
+          const cy = (a![1] + b![1]) / 2 + t + margin / 2;
+          expect(cx).toBeCloseTo(21 + 42 * i, 9);
+          expect(cy).toBeCloseTo(21 + 42 * j, 9);
+          expect(Math.hypot(b![0] - a![0], b![1] - a![1])).toBeCloseTo(2 * off, 9);
+        }
+        // The two diagonals cross at right angles.
+        const dot = (q![0] - p![0]) * (s![0] - r![0]) + (q![1] - p![1]) * (s![1] - r![1]);
+        expect(dot).toBeCloseTo(0, 9);
       });
     }
   });
@@ -68,10 +79,10 @@ describe('Gridfinity Box', () => {
     expect(part({ h: '6u', thickness: t, burn: 0 }, 'Front').bbox.height).toBeCloseTo(6 * 7 - 4.75, 6);
   });
 
-  it('cuts two pin holes per cell, or none', () => {
+  it('cuts four pin holes per cell, or none', () => {
     const holes = (v: ParamValues) => part(v, 'Bottom').paths.filter((p) => p.closed).length - 1;
-    expect(holes({ nx: 3, ny: 2 })).toBe(12);
-    expect(holes({ nx: 1, ny: 1 })).toBe(2);
+    expect(holes({ nx: 3, ny: 2 })).toBe(24);
+    expect(holes({ nx: 1, ny: 1 })).toBe(4);
     expect(holes({ nx: 3, ny: 2, pin_holes: false })).toBe(0);
   });
 
