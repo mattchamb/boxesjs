@@ -5,7 +5,7 @@
  * apart.
  */
 import { describe, expect, it } from 'vitest';
-import { gridfinityPinCentres, hasFoot } from '~/lib/generators/gridfinitybox';
+import { compartments, dividerCentres, gridfinityPinCentres, hasFoot } from '~/lib/generators/gridfinitybox';
 import { gridfinityHeight } from '~/lib/generators/gridfinitytraylayout';
 import { buildDrawing } from '~/lib/preview';
 import type { ParamValues } from '~/lib/params/schema';
@@ -68,6 +68,19 @@ describe('hasFoot', () => {
   });
 });
 
+describe('compartments', () => {
+  it('splits the inside evenly, a thickness between each, dividers centred between', () => {
+    const w = compartments(100, 3, 3);
+    expect(w).toHaveLength(3);
+    expect(w.reduce((a, v) => a + v, 0) + 2 * 3).toBeCloseTo(100, 9);
+    const c = dividerCentres(w, 3);
+    expect(c).toHaveLength(2);
+    expect(c[0]).toBeCloseTo(w[0]! + 1.5, 9);
+    expect(c[0]! + c[1]!).toBeCloseTo(100, 9);
+    expect(dividerCentres(compartments(100, 1, 3), 3)).toEqual([]);
+  });
+});
+
 describe('gridfinityHeight', () => {
   it('reads mm, and units less the foot', () => {
     expect(gridfinityHeight('50', 4.75, false)).toBe(50);
@@ -118,6 +131,30 @@ describe('Gridfinity Box', () => {
     expect(part(v, 'Front').bbox.height).toBeCloseTo(part(none, 'Front').bbox.height, 6);
     // Any other top edge is left whole.
     expect(same({ ...v, top_edge: 'S' }, { ...none, top_edge: 'S' }, 'Front')).toBe(true);
+  });
+
+  it('divides into compartments, with holes for every divider joint', () => {
+    const v = { nx: 3, ny: 2, div_x: 3, div_y: 2, pin_holes: false };
+    const names = draw(v).parts.map((p) => p.name);
+    expect(names.filter((n) => n.startsWith('Divider along'))).toHaveLength(2);
+    expect(names.filter((n) => n.startsWith('Divider across'))).toHaveLength(1);
+    expect(draw(v).warnings).toEqual([]);
+    const holes = (name: string, w: ParamValues) => part(w, name).paths.filter((p) => p.closed).length - 1;
+    // The walls gain finger holes where the dividers meet them; the floor
+    // gains them under every divider, broken where the dividers cross.
+    for (const name of ['Front', 'Back', 'Left', 'Right', 'Bottom']) {
+      expect(holes(name, v)).toBeGreaterThan(holes(name, { ...v, div_x: 1, div_y: 1 }));
+    }
+    expect(draw({ nx: 3, ny: 2, div_x: 1, div_y: 1 }).parts.some((p) => p.name.startsWith('Divider'))).toBe(false);
+  });
+
+  it('warns when dividers cross pin holes or fill the box', () => {
+    // Three compartments over two cells put the dividers over the inner pins.
+    expect(draw({ nx: 2, div_x: 3 }).warnings.some((w) => w.param === 'div_x')).toBe(true);
+    expect(draw({ ny: 2, div_y: 3 }).warnings.some((w) => w.param === 'div_y')).toBe(true);
+    // Dividers on the cell boundaries keep clear of them.
+    expect(draw({ nx: 2, ny: 2, div_x: 2, div_y: 2 }).warnings).toEqual([]);
+    expect(draw({ nx: 1, div_x: 12, thickness: 6 }).warnings.some((w) => w.param === 'div_x')).toBe(true);
   });
 
   it('warns on bad heights and pins that crowd the edge or each other', () => {

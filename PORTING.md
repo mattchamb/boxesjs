@@ -1007,8 +1007,16 @@ big box needs far fewer printed feet. `scoops` cuts TypeTray's
 `FingerHoleEdge` into the top of the front, or front and back, with a fixed
 width in mm rather than a fraction of the wall; it is offered only with a
 plain top edge, since the others stack, carry a lid or mount the box.
+`div_x` and `div_y` split it into evenly spaced compartments with TypeTray's
+egg-crate: dividers along are slotted up from the bottom, dividers across
+down from the top, and both are finger-jointed into the floor and walls.
+Even spacing makes every hole pattern symmetric, so mirrored walls share one
+callback. With dividers along, the scoops become one per compartment. It
+warns on `div_x`/`div_y` when a divider's floor holes would break into a
+pin hole: dividers on cell boundaries clear the pins, others may not.
 `test/gridfinitybox.test.ts` checks the outside, the height, every diagonal
-pair's centre and spacing, which cells get feet and which walls get scoops.
+pair's centre and spacing, which cells get feet, which walls get scoops, and
+the dividers' parts, holes and warnings.
 
 The page links to a printable foot, `public/models/gridfinity-pin-foot.FCStd`:
 a PartDesign model whose `Params` spreadsheet holds the pin distance, hole

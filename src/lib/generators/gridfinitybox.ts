@@ -8,11 +8,17 @@
  * pins printed on each foot: they place the foot on its cell and square it.
  * The plywood floor is stiff enough to span a cell, so a big box can stand on
  * feet under only its corner or outer cells, which saves printing the rest.
+ *
+ * Dividers split it into evenly spaced compartments, built as TypeTray builds
+ * them: an egg-crate, slotted halfway where they cross, finger-jointed into
+ * the floor and walls. Even spacing keeps every set of holes symmetric, so
+ * the mirrored walls (front and back, left and right) share one callback.
  */
-import { Boxes, type BoxesConfig } from '../boxes';
+import { Boxes, type BoxesConfig, type EdgeSpec } from '../boxes';
 import { LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS } from '../params/common';
 import type { ParamValues } from '../params/schema';
 import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
+import { SlottedEdge } from '../edges/slots';
 import { topEdges } from '../topedge';
 import { GRIDFINITY_PITCH, gridfinityHeight } from './gridfinitytraylayout';
 import { b, n, s, type GeneratorDef } from './types';
@@ -41,6 +47,27 @@ export interface GridfinityBoxOptions {
   /** Fraction of the wall's height. */
   scoopDepth: number;
   scoopRadius: number;
+  /** Compartments across (split by dividers running front to back). */
+  divX: number;
+  /** Compartments deep (split by dividers running side to side). */
+  divY: number;
+}
+
+/** `n` equal compartments across `inner`, less a divider's thickness between each. */
+export function compartments(inner: number, n: number, thickness: number): number[] {
+  const w = (inner - (n - 1) * thickness) / n;
+  return Array.from({ length: n }, () => w);
+}
+
+/** Centre lines of the dividers between `sections`, from the start of the inner face. */
+export function dividerCentres(sections: number[], thickness: number): number[] {
+  const out: number[] = [];
+  let pos = -thickness / 2;
+  for (const w of sections.slice(0, -1)) {
+    pos += w + thickness;
+    out.push(pos);
+  }
+  return out;
 }
 
 /** Whether cell (i, j) of an nx × ny box stands on a foot. */
@@ -94,6 +121,34 @@ class GridfinityBox extends Boxes {
     super(config);
   }
 
+  private sx: number[] = [];
+  private sy: number[] = [];
+  private h = 0;
+
+  /** Finger holes in the floor for both sets of dividers, broken where they cross. */
+  private floorSlots(): void {
+    const t = this.thickness;
+    for (const px of dividerCentres(this.sx, t)) {
+      let py = 0;
+      for (const w of this.sy) {
+        this.fingerHolesAt(px, py, w);
+        py += w + t;
+      }
+    }
+    for (const py of dividerCentres(this.sy, t)) {
+      let px = 0;
+      for (const w of this.sx) {
+        this.fingerHolesAt(px, py, w, 0);
+        px += w + t;
+      }
+    }
+  }
+
+  /** Finger holes up a wall for the dividers that meet it, `sections` along it. */
+  private wallSlots(sections: number[]): void {
+    for (const p of dividerCentres(sections, this.thickness)) this.fingerHolesAt(p, 0, this.h, 90);
+  }
+
   /** Pin hole centres of the cells that stand on a foot. */
   private pinCentres(): [number, number][] {
     const { nx, ny, margin, pinOffset, feetUnder } = this.o;
@@ -120,6 +175,16 @@ class GridfinityBox extends Boxes {
     if (this.pinCentres().some(([px, py]) => px - r < t || py - r < t || px + r > x - t || py + r > y - t)) {
       this.warn('Pin holes in the outer cells come too close to the edge of the floor. Move them nearer the centre.', 'pin_offset');
     }
+    // A divider's finger holes in the floor must not break into a pin hole.
+    const clear = r + t / 2;
+    const hits = (lines: number[], axis: 0 | 1) =>
+      this.pinCentres().some((c) => lines.some((l) => Math.abs(c[axis] - l) < clear));
+    if (hits(dividerCentres(this.sx, t), 0)) {
+      this.warn('A divider running front to back crosses pin holes. Change the number of compartments or the pin distance.', 'div_x');
+    }
+    if (hits(dividerCentres(this.sy, t), 1)) {
+      this.warn('A divider running side to side crosses pin holes. Change the number of compartments or the pin distance.', 'div_y');
+    }
   }
 
   render(): void {
@@ -141,10 +206,18 @@ class GridfinityBox extends Boxes {
       return;
     }
 
+    this.h = h;
+    this.sx = compartments(x, this.o.divX, t);
+    this.sy = compartments(y, this.o.divY, t);
+    if (this.sx[0]! <= 0 || this.sy[0]! <= 0) {
+      this.warn('Too many compartments for the box: the dividers fill it.', this.sx[0]! <= 0 ? 'div_x' : 'div_y');
+      return;
+    }
+
     if (this.o.pinHoles) this.checkPins(x, y);
 
     const b = 'F';
-    let [t1, t2, t3, t4] = topEdges(this, this.o.topEdge);
+    let [t1, t2, t3, t4]: EdgeSpec[] = topEdges(this, this.o.topEdge);
 
     // Scoops only cut a plain top: the other top edges stack, carry a lid or
     // mount the box, and a scoop would cut through what they are there for.
@@ -156,21 +229,46 @@ class GridfinityBox extends Boxes {
         relative_depth: this.o.scoopDepth,
       });
       fh.wallheight = h;
-      const scoop = new FingerHoleEdge(this, fh);
+      // One scoop per compartment, each centred between its dividers.
+      const scoop = new SlottedEdge(this, this.sx, new FingerHoleEdge(this, fh));
       t1 = scoop;
       if (this.o.scoops === 'front-and-back') t4 = scoop;
     }
 
-    this.rectangularWall(x, h, [b, 'f', t1, 'f'], { ignoreWidths: [1, 6], move: 'right', label: 'Front' });
-    this.rectangularWall(y, h, [b, 'F', t2, 'F'], { ignoreWidths: [1, 6], move: 'up', label: 'Left' });
-    this.rectangularWall(y, h, [b, 'F', t3, 'F'], { ignoreWidths: [1, 6], label: 'Right' });
-    this.rectangularWall(x, h, [b, 'f', t4, 'f'], { ignoreWidths: [1, 6], move: 'left up', label: 'Back' });
+    const xHoles = [() => this.wallSlots(this.sx)];
+    const yHoles = [() => this.wallSlots(this.sy)];
+    const wall = { ignoreWidths: [1, 6] };
+    this.rectangularWall(x, h, [b, 'f', t1, 'f'], { ...wall, callback: xHoles, move: 'right', label: 'Front' });
+    this.rectangularWall(y, h, [b, 'F', t2, 'F'], { ...wall, callback: yHoles, move: 'up', label: 'Left' });
+    this.rectangularWall(y, h, [b, 'F', t3, 'F'], { ...wall, callback: yHoles, label: 'Right' });
+    this.rectangularWall(x, h, [b, 'f', t4, 'f'], { ...wall, callback: xHoles, move: 'left up', label: 'Back' });
     this.rectangularWall(x, y, 'ffff', {
-      callback: this.o.pinHoles ? [() => this.pinHoles()] : null,
+      callback: [
+        () => {
+          if (this.o.pinHoles) this.pinHoles();
+          this.floorSlots();
+        },
+      ],
       move: 'right',
       label: 'Bottom',
     });
     this.lid(x, y, this.o.topEdge);
+
+    // Named as in TypeTray: dividers along run front to back and are slotted
+    // up from the bottom, dividers across run side to side and are slotted
+    // down from the top, each half the height, so the two sets cross.
+    for (let i = 0; i < this.sx.length - 1; i++) {
+      this.rectangularWall(y, h, [new SlottedEdge(this, this.sy, 'f', h / 2), 'f', 'e', 'f'], {
+        move: 'right',
+        label: `Divider along ${i + 1}`,
+      });
+    }
+    for (let i = 0; i < this.sy.length - 1; i++) {
+      this.rectangularWall(x, h, [new SlottedEdge(this, this.sx, 'f'), 'f', new SlottedEdge(this, this.sx, 'e', h / 2), 'f'], {
+        move: 'right',
+        label: `Divider across ${i + 1}`,
+      });
+    }
   }
 }
 
@@ -178,6 +276,8 @@ const cells = (key: string, label: string, def: number) =>
   ({ key, kind: 'number', label, default: def, min: 1, max: 20, step: 1, integer: true, group: 'dimensions' }) as const;
 
 const pinsOn = (v: ParamValues) => v['pin_holes'] === true;
+const compartmentsParam = (key: string, label: string, help: string) =>
+  ({ key, kind: 'number', label, default: 1, min: 1, max: 12, step: 1, integer: true, group: 'dimensions', help }) as const;
 const scoopsOn = (v: ParamValues) => v['scoops'] !== undefined && v['scoops'] !== 'none' && v['top_edge'] === 'e';
 
 export const gridfinityBox: GeneratorDef = {
@@ -192,7 +292,8 @@ export const gridfinityBox: GeneratorDef = {
       'the Gridfinity Strip Grid. Four holes under each cell, on both diagonals, ' +
       'take the pins on its foot, so the feet glue on in the right place and ' +
       'square, either way round. A big box can stand on feet under only its ' +
-      'outer or corner cells, and the front can have a finger scoop.',
+      'outer or corner cells. Dividers split it into even compartments, and ' +
+      'the front can have a finger scoop for each.',
     files: [
       {
         label: 'Printable foot with pins (FreeCAD)',
@@ -209,6 +310,8 @@ export const gridfinityBox: GeneratorDef = {
   params: [
     cells('nx', 'Cells across', 2),
     cells('ny', 'Cells deep', 2),
+    compartmentsParam('div_x', 'Compartments across', 'Split evenly by dividers running front to back. One for none.'),
+    compartmentsParam('div_y', 'Compartments deep', 'Split evenly by dividers running side to side. One for none.'),
     {
       key: 'h',
       kind: 'text',
@@ -373,6 +476,8 @@ export const gridfinityBox: GeneratorDef = {
         scoopWidth: n(v, 'scoop_width', 30),
         scoopDepth: n(v, 'scoop_depth', 0.5),
         scoopRadius: n(v, 'scoop_radius', 10),
+        divX: n(v, 'div_x', 1),
+        divY: n(v, 'div_y', 1),
       },
       config,
     ),
