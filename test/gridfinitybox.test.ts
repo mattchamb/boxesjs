@@ -5,7 +5,7 @@
  * apart.
  */
 import { describe, expect, it } from 'vitest';
-import { gridfinityPinCentres } from '~/lib/generators/gridfinitybox';
+import { gridfinityPinCentres, hasFoot } from '~/lib/generators/gridfinitybox';
 import { gridfinityHeight } from '~/lib/generators/gridfinitytraylayout';
 import { buildDrawing } from '~/lib/preview';
 import type { ParamValues } from '~/lib/params/schema';
@@ -50,6 +50,24 @@ describe('gridfinityPinCentres', () => {
   });
 });
 
+describe('hasFoot', () => {
+  const count = (nx: number, ny: number, feet: 'every' | 'outer' | 'corners') => {
+    let c = 0;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (hasFoot(i, j, nx, ny, feet)) c++;
+    return c;
+  };
+
+  it('stands on every cell, the outer ring, or the corners', () => {
+    expect(count(4, 3, 'every')).toBe(12);
+    expect(count(4, 3, 'outer')).toBe(10);
+    expect(count(4, 3, 'corners')).toBe(4);
+    // A row of cells has only its two ends as corners, and every cell is outer.
+    expect(count(3, 1, 'corners')).toBe(2);
+    expect(count(3, 1, 'outer')).toBe(3);
+    expect(count(1, 1, 'corners')).toBe(1);
+  });
+});
+
 describe('gridfinityHeight', () => {
   it('reads mm, and units less the foot', () => {
     expect(gridfinityHeight('50', 4.75, false)).toBe(50);
@@ -84,6 +102,22 @@ describe('Gridfinity Box', () => {
     expect(holes({ nx: 3, ny: 2 })).toBe(24);
     expect(holes({ nx: 1, ny: 1 })).toBe(4);
     expect(holes({ nx: 3, ny: 2, pin_holes: false })).toBe(0);
+    expect(holes({ nx: 4, ny: 3, feet_under: 'corners' })).toBe(16);
+    expect(holes({ nx: 4, ny: 3, feet_under: 'outer' })).toBe(40);
+  });
+
+  it('cuts finger scoops into the front, or front and back, of a plain top', () => {
+    const v = { h: '40', thickness: 3, burn: 0, scoops: 'front' };
+    const none = { ...v, scoops: 'none' };
+    const same = (a: ParamValues, b: ParamValues, name: string) =>
+      JSON.stringify(part(a, name).paths) === JSON.stringify(part(b, name).paths);
+    expect(same(v, none, 'Front')).toBe(false);
+    expect(same(v, none, 'Back')).toBe(true);
+    expect(same({ ...v, scoops: 'front-and-back' }, none, 'Back')).toBe(false);
+    // The scoop is cut into the wall, not added to it.
+    expect(part(v, 'Front').bbox.height).toBeCloseTo(part(none, 'Front').bbox.height, 6);
+    // Any other top edge is left whole.
+    expect(same({ ...v, top_edge: 'S' }, { ...none, top_edge: 'S' }, 'Front')).toBe(true);
   });
 
   it('warns on bad heights and pins that crowd the edge or each other', () => {

@@ -1001,8 +1001,14 @@ and square the foot as it is glued on. A foot needs only one diagonal; the
 other is there so the light foot fits either way round. It warns on
 `pin_offset` when neighbouring holes (offset·√2 apart) leave less than a
 thickness between them, or an outer cell's come within a thickness of the
-floor's edge. `test/gridfinitybox.test.ts` checks the outside, the height and
-every diagonal pair's centre and spacing.
+floor's edge. `feet_under` puts holes under every cell, the outer ring or
+the four corners only (`hasFoot`): the floor spans the cells between, and a
+big box needs far fewer printed feet. `scoops` cuts TypeTray's
+`FingerHoleEdge` into the top of the front, or front and back, with a fixed
+width in mm rather than a fraction of the wall; it is offered only with a
+plain top edge, since the others stack, carry a lid or mount the box.
+`test/gridfinitybox.test.ts` checks the outside, the height, every diagonal
+pair's centre and spacing, which cells get feet and which walls get scoops.
 
 The page links to a printable foot, `public/models/gridfinity-pin-foot.FCStd`:
 a PartDesign model whose `Params` spreadsheet holds the pin distance, hole

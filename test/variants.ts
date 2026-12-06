@@ -66,6 +66,8 @@ export const VARIANTS: { id: string; name: string; values: ParamValues }[] = [
   { id: 'gridfinitybox', name: 'one cell, 3u', values: { nx: 1, ny: 1, h: '3u' } },
   { id: 'gridfinitybox', name: 'no pin holes', values: { pin_holes: false } },
   { id: 'gridfinitybox', name: '4 by 2, 6 mm, 40 mm tall', values: { nx: 4, ny: 2, thickness: 6, h: '40' } },
+  { id: 'gridfinitybox', name: '4 by 3, feet under the corners, scoops front and back', values: { nx: 4, ny: 3, feet_under: 'corners', scoops: 'front-and-back', labels: true } },
+  { id: 'gridfinitybox', name: '3 by 3, feet under the outer cells, deep round scoop', values: { nx: 3, ny: 3, feet_under: 'outer', scoops: 'front', scoop_width: 20, scoop_depth: 0.8, scoop_radius: 50 } },
   { id: 'lighttrap', name: 'opening in the bottom', values: { port_side: 'bottom', baffles: 1 } },
   { id: 'lighttrap', name: 'fan in the bottom, wedged', values: { port_side: 'bottom', port_shape: 'fan', baffles: 1, assembly: 'wedges', y: 260 } },
   { id: 'bafflebox', name: 'duct off centre with its gate', values: { port_dx: -20, port_dz: 40 } },

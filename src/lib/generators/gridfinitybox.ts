@@ -6,13 +6,21 @@
  * baseplate such as the Gridfinity Strip Grid. Lining printed feet up under a
  * laser-cut floor by eye is fiddly, so the floor has four holes per cell for
  * pins printed on each foot: they place the foot on its cell and square it.
+ * The plywood floor is stiff enough to span a cell, so a big box can stand on
+ * feet under only its corner or outer cells, which saves printing the rest.
  */
 import { Boxes, type BoxesConfig } from '../boxes';
 import { LID_PARAMS, MOUNTING_PARAMS, MOUNTING_SIDE_PARAM, STACKABLE_PARAMS } from '../params/common';
 import type { ParamValues } from '../params/schema';
+import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { topEdges } from '../topedge';
 import { GRIDFINITY_PITCH, gridfinityHeight } from './gridfinitytraylayout';
 import { b, n, s, type GeneratorDef } from './types';
+
+/** Which cells stand on a foot, and so have pin holes above them. */
+export type FeetUnder = 'every' | 'outer' | 'corners';
+
+export type Scoops = 'none' | 'front' | 'front-and-back';
 
 export interface GridfinityBoxOptions {
   nx: number;
@@ -27,6 +35,21 @@ export interface GridfinityBoxOptions {
   pinDiameter: number;
   /** From the cell's centre to each pin's. */
   pinOffset: number;
+  feetUnder: FeetUnder;
+  scoops: Scoops;
+  scoopWidth: number;
+  /** Fraction of the wall's height. */
+  scoopDepth: number;
+  scoopRadius: number;
+}
+
+/** Whether cell (i, j) of an nx × ny box stands on a foot. */
+export function hasFoot(i: number, j: number, nx: number, ny: number, feet: FeetUnder): boolean {
+  const atX = i === 0 || i === nx - 1;
+  const atY = j === 0 || j === ny - 1;
+  if (feet === 'corners') return atX && atY;
+  if (feet === 'outer') return atX || atY;
+  return true;
 }
 
 /**
@@ -71,16 +94,21 @@ class GridfinityBox extends Boxes {
     super(config);
   }
 
+  /** Pin hole centres of the cells that stand on a foot. */
+  private pinCentres(): [number, number][] {
+    const { nx, ny, margin, pinOffset, feetUnder } = this.o;
+    return gridfinityPinCentres(nx, ny, margin, this.thickness, pinOffset)
+      .filter((_, k) => hasFoot(k % nx, Math.floor(k / nx), nx, ny, feetUnder))
+      .flat();
+  }
+
   private pinHoles(): void {
-    const { nx, ny, margin, pinDiameter, pinOffset } = this.o;
-    for (const cell of gridfinityPinCentres(nx, ny, margin, this.thickness, pinOffset)) {
-      for (const [x, y] of cell) this.hole(x, y, 0, pinDiameter);
-    }
+    for (const [x, y] of this.pinCentres()) this.hole(x, y, 0, this.o.pinDiameter);
   }
 
   /** Warns where the pins would run into the floor's edge or each other. */
   private checkPins(x: number, y: number): void {
-    const { nx, ny, margin, pinDiameter: dia, pinOffset } = this.o;
+    const { pinDiameter: dia, pinOffset } = this.o;
     const t = this.thickness;
     const r = dia / 2;
     // Neighbouring holes, one from each diagonal, are offset·√2 apart.
@@ -89,8 +117,7 @@ class GridfinityBox extends Boxes {
     }
     // A web of one material thickness keeps the floor's edge whole, where
     // the walls' finger slots sit on the other side of it.
-    const centres = gridfinityPinCentres(nx, ny, margin, t, pinOffset).flat();
-    if (centres.some(([px, py]) => px - r < t || py - r < t || px + r > x - t || py + r > y - t)) {
+    if (this.pinCentres().some(([px, py]) => px - r < t || py - r < t || px + r > x - t || py + r > y - t)) {
       this.warn('Pin holes in the outer cells come too close to the edge of the floor. Move them nearer the centre.', 'pin_offset');
     }
   }
@@ -117,7 +144,22 @@ class GridfinityBox extends Boxes {
     if (this.o.pinHoles) this.checkPins(x, y);
 
     const b = 'F';
-    const [t1, t2, t3, t4] = topEdges(this, this.o.topEdge);
+    let [t1, t2, t3, t4] = topEdges(this, this.o.topEdge);
+
+    // Scoops only cut a plain top: the other top edges stack, carry a lid or
+    // mount the box, and a scoop would cut through what they are there for.
+    if (this.o.scoops !== 'none' && this.o.topEdge === 'e') {
+      const fh = new FingerHoleEdgeSettings(t, true, {
+        radius: this.o.scoopRadius,
+        absolute_width: this.o.scoopWidth,
+        relative_width: 0,
+        relative_depth: this.o.scoopDepth,
+      });
+      fh.wallheight = h;
+      const scoop = new FingerHoleEdge(this, fh);
+      t1 = scoop;
+      if (this.o.scoops === 'front-and-back') t4 = scoop;
+    }
 
     this.rectangularWall(x, h, [b, 'f', t1, 'f'], { ignoreWidths: [1, 6], move: 'right', label: 'Front' });
     this.rectangularWall(y, h, [b, 'F', t2, 'F'], { ignoreWidths: [1, 6], move: 'up', label: 'Left' });
@@ -136,6 +178,7 @@ const cells = (key: string, label: string, def: number) =>
   ({ key, kind: 'number', label, default: def, min: 1, max: 20, step: 1, integer: true, group: 'dimensions' }) as const;
 
 const pinsOn = (v: ParamValues) => v['pin_holes'] === true;
+const scoopsOn = (v: ParamValues) => v['scoops'] !== undefined && v['scoops'] !== 'none' && v['top_edge'] === 'e';
 
 export const gridfinityBox: GeneratorDef = {
   meta: {
@@ -148,7 +191,8 @@ export const gridfinityBox: GeneratorDef = {
       'cells, to stand on 3D-printed Gridfinity feet in a baseplate such as ' +
       'the Gridfinity Strip Grid. Four holes under each cell, on both diagonals, ' +
       'take the pins on its foot, so the feet glue on in the right place and ' +
-      'square, either way round.',
+      'square, either way round. A big box can stand on feet under only its ' +
+      'outer or corner cells, and the front can have a finger scoop.',
     files: [
       {
         label: 'Printable foot with pins (FreeCAD)',
@@ -210,6 +254,72 @@ export const gridfinityBox: GeneratorDef = {
       showIf: pinsOn,
     },
     {
+      key: 'feet_under',
+      kind: 'enum',
+      label: 'Feet under',
+      default: 'every',
+      choices: [
+        { value: 'every', label: 'Every cell' },
+        { value: 'outer', label: 'Outer cells', help: 'Leaves out the feet under the middle of the box.' },
+        { value: 'corners', label: 'Corner cells', help: 'Four feet at most. The floor spans the cells between.' },
+      ],
+      group: 'dimensions',
+      help: 'Pin holes go only under the cells that stand on a foot.',
+      showIf: pinsOn,
+    },
+    {
+      key: 'scoops',
+      kind: 'enum',
+      label: 'Finger scoops',
+      default: 'none',
+      choices: [
+        { value: 'none', label: 'None' },
+        { value: 'front', label: 'Front' },
+        { value: 'front-and-back', label: 'Front and back' },
+      ],
+      group: 'top',
+      help: 'A rounded notch in the top of the wall, to get a finger to what is inside. Only with a plain top edge.',
+      showIf: (v) => v['top_edge'] === 'e',
+    },
+    {
+      key: 'scoop_width',
+      kind: 'length',
+      label: 'Scoop width',
+      unit: 'mm',
+      default: 30,
+      min: 5,
+      max: 400,
+      step: 1,
+      group: 'top',
+      help: 'At the top of the wall. No wider than the wall.',
+      showIf: scoopsOn,
+    },
+    {
+      key: 'scoop_depth',
+      kind: 'number',
+      label: 'Scoop depth',
+      unit: '× wall height',
+      default: 0.5,
+      min: 0.1,
+      max: 0.9,
+      step: 0.05,
+      group: 'top',
+      showIf: scoopsOn,
+    },
+    {
+      key: 'scoop_radius',
+      kind: 'length',
+      label: 'Scoop corner radius',
+      unit: 'mm',
+      default: 10,
+      min: 0,
+      max: 50,
+      step: 0.5,
+      group: 'top',
+      help: 'Capped at half the width and the full depth, so a large radius makes a round-bottomed scoop.',
+      showIf: scoopsOn,
+    },
+    {
       key: 'top_edge',
       kind: 'edge',
       label: 'Top edge',
@@ -258,6 +368,11 @@ export const gridfinityBox: GeneratorDef = {
         pinHoles: b(v, 'pin_holes', true),
         pinDiameter: n(v, 'pin_diameter', 5),
         pinOffset: n(v, 'pin_offset', 12),
+        feetUnder: s(v, 'feet_under', 'every') as FeetUnder,
+        scoops: s(v, 'scoops', 'none') as Scoops,
+        scoopWidth: n(v, 'scoop_width', 30),
+        scoopDepth: n(v, 'scoop_depth', 0.5),
+        scoopRadius: n(v, 'scoop_radius', 10),
       },
       config,
     ),
