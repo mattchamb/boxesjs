@@ -1029,6 +1029,34 @@ their pin cells.
 Files like this are listed in a generator's `meta.files` and served from
 `public/`; `test/generator-files.test.ts` fails if a listed file is missing.
 
+**Kallax Insert** (`generators/kallaxinsert.ts`) is a shelf carcass that
+slides into one cube of an IKEA KALLAX or any other cubby. It is a Storage
+Shelf, subclassed rather than redrawn: `kallaxLayout` takes the clearance off
+each side of the opening and scales the relative `sh` and `sy` to fill what
+is left, and Storage Shelf's outside measurements take the walls out of them
+in proportion, so the carcass is exactly the opening less the clearance.
+Defaults are IKEA's quoted 33 × 33 cm cube, 39 cm deep, with the insert 380
+deep; units vary, so the help says to measure. The bottom is always a
+finger-hole floor (`h`), so nothing hangs below the sides to catch. IKEA's
+own inserts screw through their sides into the cube, but reviewers report
+the cube's holes often don't line up and the screws mark it, so the default
+is a snug fit and both fixings are optional. `screw_holes` cuts two holes per
+side wall, `screw_inset` from the carcass's outside ends (measured past each
+end's joint with the edge's `spacing()`) and `screw_height` above the outside
+bottom; it warns on `screw_height` when a hole crosses a shelf's slots or
+leaves the clear wall, and on `screw_inset` when it reaches a joint. `flange`
+adds a `front frame` that overlaps the opening's edges: the sides, bottom and
+top get a finger-jointed front edge through Storage Shelf's `frontEdge`, the
+frame's finger holes sit on their centre lines, and the shelves and dividers
+butt against the frame's back. The frame's thickness comes out of `depth`,
+so `depth` is the overall depth either way. The frame's bottom rail is the
+lowest level's lip, and a retainer would need the fingers the frame takes,
+so `retainer` is hidden and ignored with a frame. Storage Shelf's two hooks,
+`frontEdge` and `sideWallExtras`, are off by default and leave its goldens
+unchanged. Drawers are the planned next mode, each riding on a full shelf.
+`test/kallaxinsert.test.ts` checks the layout, the outside size, the frame's
+size and depth, the screw holes' positions on both walls, and the warnings.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the

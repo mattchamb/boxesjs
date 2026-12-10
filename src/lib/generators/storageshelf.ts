@@ -22,7 +22,7 @@ import type { ParamValues } from '../params/schema';
 import { BOTTOM_EDGE_CHOICES, addTopEdgeSettings, drawLid, isClosedTop, topEdges, TOP_EDGE_CHOICES } from '../topedge';
 import { b, n, s, type GeneratorDef } from './types';
 
-interface StorageShelfOptions {
+export interface StorageShelfOptions {
   x: number;
   sy: number[];
   sh: number[];
@@ -35,16 +35,29 @@ interface StorageShelfOptions {
   wedged: boolean;
   /** This port's own option: the finger joints bolted, with captive nuts. */
   bolted: boolean;
+  /**
+   * This port's own option, for the Kallax Insert: the edge on the front of
+   * the sides, bottom and closed top, so a front frame can join them. Plain,
+   * as boxes.py has it, when left out.
+   */
+  frontEdge?: string;
 }
 
-class StorageShelf extends Boxes {
+export class StorageShelf extends Boxes {
   /** Mutated by the `outside` adjustment in render(), as boxes.py does. */
-  private x: number;
-  private sy: number[];
-  private sh: number[];
+  protected x: number;
+  protected sy: number[];
+  protected sh: number[];
+
+  /**
+   * This port's own hook: extra cuts in a side wall, run in the wall's bottom
+   * edge frame (origin at the inner bottom corner, x along the depth). The
+   * left wall's front is at x = 0, the right wall's at x = depth.
+   */
+  protected sideWallExtras: ((isLeft: boolean) => void) | null = null;
 
   constructor(
-    private o: StorageShelfOptions,
+    protected o: StorageShelfOptions,
     config: Partial<BoxesConfig>,
   ) {
     super(config);
@@ -145,6 +158,11 @@ class StorageShelf extends Boxes {
     return this.o.bolted ? shelfBolts(this, length, across) : null;
   }
 
+  /** The front edge of the sides, bottom and closed top. */
+  protected get front(): string {
+    return this.o.frontEdge ?? 'e';
+  }
+
   render(): void {
     const be0 = this.o.bottomEdge;
 
@@ -155,7 +173,8 @@ class StorageShelf extends Boxes {
       this.sh = this.adjustSize(this.sh, this.o.topEdge, be0);
       // Only the back of the shelf has material to lose; the front is open.
       // A wedged back is recessed into the sides, which costs more depth.
-      this.x = this.adjustSize(this.x, this.o.wedged ? 'W' : true, false);
+      // A front frame's joint costs depth too.
+      this.x = this.adjustSize(this.x, this.o.wedged ? 'W' : true, this.front === 'e' ? false : this.front);
     }
 
     const t = this.thickness;
@@ -170,7 +189,9 @@ class StorageShelf extends Boxes {
     if (this.o.topEdge === 't') [t1, t2, t3, t4] = [t2, t1, t4, t3];
     const closedtop = isClosedTop(this.o.topEdge);
 
-    const hHoles = [null, this.hHoles];
+    const extras = this.sideWallExtras;
+    const sideHoles = (isLeft: boolean) => [extras ? () => extras(isLeft) : null, this.hHoles];
+    const front = this.front;
 
     // Bolted, the bottom and a closed top are bolted where their edge passes
     // bolts on: a finger joint or finger holes, not a stackable edge.
@@ -189,14 +210,14 @@ class StorageShelf extends Boxes {
       // With wedged tenons the back passes through the sides near their back
       // edges instead of meeting them at a finger-jointed corner.
       const backJoint = this.o.wedged ? 'W' : 'F';
-      this.rectangularWall(x, h, [bottom, backJoint, t1, 'e'] as EdgeSpec[], {
-        callback: hHoles,
+      this.rectangularWall(x, h, [bottom, backJoint, t1, front] as EdgeSpec[], {
+        callback: sideHoles(true),
         bedBolts: [botB(x), backB, topB(x), null],
         move: 'up',
         label: 'left',
       });
-      this.rectangularWall(x, h, [bottom, 'e', t3, backJoint] as EdgeSpec[], {
-        callback: hHoles,
+      this.rectangularWall(x, h, [bottom, front, t3, backJoint] as EdgeSpec[], {
+        callback: sideHoles(false),
         bedBolts: [botB(x), null, topB(x), backB],
         move: 'up',
         label: 'right',
@@ -205,7 +226,7 @@ class StorageShelf extends Boxes {
       if (bottom !== 'e') {
         // A retainer across the front of the lowest level needs a joint to sit
         // in, so the floor's front edge stops being plain.
-        const e = this.o.retainer ? 'ffff' : 'fffe';
+        const e = this.o.retainer ? 'ffff' : 'fff' + front;
         this.rectangularWall(x, y, e, {
           callback: [null, this.yHoles],
           bedBolts: [botB(x), botY, botB(x), null],
@@ -228,7 +249,7 @@ class StorageShelf extends Boxes {
       }
 
       if (closedtop) {
-        this.rectangularWall(x, y, this.o.topEdge === 'f' ? 'FFFe' : 'fffe', {
+        this.rectangularWall(x, y, (this.o.topEdge === 'f' ? 'FFF' : 'fff') + front, {
           callback: [null, this.yHoles],
           bedBolts: [topB(x), topY, topB(x), null],
           move: 'up',

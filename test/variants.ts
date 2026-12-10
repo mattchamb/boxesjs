@@ -9,6 +9,10 @@ import type { ParamValues } from '~/lib/params/schema';
  * test/snapshots.test.ts (geometry pinned against the port's own output).
  */
 export const VARIANTS: { id: string; name: string; values: ParamValues }[] = [
+  { id: 'kallaxinsert', name: '2 × 2, open top', values: { sh: '1*2', sy: '1*2', top_closed: false } },
+  { id: 'kallaxinsert', name: 'uneven shelves, retainer', values: { sh: '2:1', retainer: 30 } },
+  { id: 'kallaxinsert', name: 'other cubby', values: { opening_w: 250, opening_h: 300, depth: 200, sy: '1*2' } },
+  { id: 'kallaxinsert', name: 'front frame, screw holes', values: { flange: 10, screw_holes: true, screw_height: 50 } },
   { id: 'storageshelf', name: 'wedged tenons', values: { assembly: 'wedges', x: 200, sh: '120*3', sy: '150*2' } },
   { id: 'rectangularwall', name: 'wedged tenons', values: { bottom_edge: 'w', right_edge: 'W', top_edge: 'w', left_edge: 'W' } },
   { id: 'displayshelf', name: 'wedged tenons', values: { assembly: 'wedges', include_back: true, include_front: true, include_bottom: true } },

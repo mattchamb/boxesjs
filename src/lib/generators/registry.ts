@@ -116,6 +116,7 @@ import { slantedTray } from './slantedtray';
 import { spicesRack } from './spicesrack';
 import { storageRack } from './storagerack';
 import { storageShelf } from './storageshelf';
+import { kallaxInsert } from './kallaxinsert';
 import { tetris } from './tetris';
 import { trayInsert } from './trayinsert';
 import { twoPiece } from './twopiece';
@@ -210,6 +211,7 @@ const DEFS: GeneratorDef[] = [
   displayShelf,
   storageRack,
   storageShelf,
+  kallaxInsert,
   paintStorage,
   frameLoom,
   wallHopper,
