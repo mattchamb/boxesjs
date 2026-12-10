@@ -76,6 +76,8 @@ export interface SectionsParam extends ParamBase {
   default: string;
   /** Label for one entry, e.g. "compartment". */
   itemLabel?: string;
+  /** The entries are proportions of a size set elsewhere, not millimetres. */
+  relative?: boolean;
 }
 
 export interface EdgeParam extends ParamBase {

@@ -1053,9 +1053,21 @@ so `depth` is the overall depth either way. The frame's bottom rail is the
 lowest level's lip, and a retainer would need the fingers the frame takes,
 so `retainer` is hidden and ignored with a frame. Storage Shelf's two hooks,
 `frontEdge` and `sideWallExtras`, are off by default and leave its goldens
-unchanged. Drawers are the planned next mode, each riding on a full shelf.
+unchanged. `drawer_levels` turns levels (counted from 1 at the bottom) into
+drawers, one per bay, with no runners: each rides on the shelf or floor
+below it, so its size (`drawerSize`) loses `drawer_play` each side and above,
+and `drawer_back_gap` at the back. Its front is flush with the insert's front
+face, coming through the frame when there is one, since the frame's opening
+is the whole inside. A drawer is an Open Box with an open top: front and back
+run the full width, the sides and finger-jointed floor fit between them. The
+pull is a rounded hand hole near the top of the front, TypeTray's scoop cut
+down from the top, or nothing. Retainers are hidden and ignored with drawers,
+which would have to lift over them. It warns on `drawer_levels` when it
+cannot read them, when one is past the top level, or when a drawer would be
+too small to make, and leaves that drawer out.
 `test/kallaxinsert.test.ts` checks the layout, the outside size, the frame's
-size and depth, the screw holes' positions on both walls, and the warnings.
+size and depth, the screw holes' positions on both walls, the drawers' sizes
+with and without a frame, one drawer per bay, the pulls, and the warnings.
 
 ### Adding wedges or bolts to a generator
 

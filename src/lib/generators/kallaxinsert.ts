@@ -18,9 +18,13 @@
  * and hiding the gap. The frame is finger-jointed onto the sides, bottom and
  * top; the shelves and dividers butt against its back.
  *
- * Drawers are the obvious next mode, each riding on a full shelf.
+ * Any level can hold drawers instead: one per bay, each an open-topped
+ * finger-jointed box riding on the shelf or floor below it, so no runners are
+ * needed. A drawer's front is flush with the front of the insert (the frame's
+ * face, when there is one, since the frame's opening is the whole inside).
  */
 import type { BoxesConfig } from '../boxes';
+import { FingerHoleEdge, FingerHoleEdgeSettings } from '../edges/fingerhole';
 import { parseSections } from '../params/sections';
 import type { ParamValues } from '../params/schema';
 import { StorageShelf } from './storageshelf';
@@ -47,6 +51,46 @@ export interface KallaxInsertOptions {
   screwHeight: number;
   /** From the front and back ends of the carcass. */
   screwInset: number;
+  /** Levels holding drawers, counted from 1 at the bottom. */
+  drawerLevels: number[];
+  /** As typed, to warn when it cannot be read. */
+  drawerLevelsText: string;
+  /** Gap each side of a drawer, and above it. */
+  drawerPlay: number;
+  /** Gap left between a drawer's back and the carcass's back. */
+  drawerBackGap: number;
+  pull: Pull;
+  pullWidth: number;
+  /** A hole's height, or a scoop's depth. */
+  pullHeight: number;
+}
+
+export type Pull = 'hole' | 'scoop' | 'none';
+
+/** Drawer levels as typed: whole numbers separated by spaces or commas. Null when unreadable. */
+export function parseLevels(text: string): number[] | null {
+  const parts = text.split(/[\s,]+/).filter(Boolean);
+  const out: number[] = [];
+  for (const p of parts) {
+    if (!/^\d+$/.test(p)) return null;
+    const v = Number(p);
+    if (!out.includes(v)) out.push(v);
+  }
+  return out.sort((a, b) => a - b);
+}
+
+/**
+ * A drawer's outside size in a bay `width` wide and a level `height` tall
+ * (both clear), on a carcass `depth` deep from the drawer's front face to the
+ * back panel.
+ */
+export function drawerSize(width: number, height: number, depth: number, play: number, backGap: number): {
+  w: number;
+  h: number;
+  d: number;
+} {
+  // It sits on the shelf below, so the height loses only the gap above it.
+  return { w: width - 2 * play, h: height - play, d: depth - backGap };
 }
 
 /**
@@ -87,7 +131,8 @@ class KallaxInsert extends StorageShelf {
         topEdge: k.topClosed ? 'f' : 'e',
         // The frame's bottom rail is the lowest level's lip, and a retainer
         // would need the fingers the frame takes.
-        retainer: framed ? 0 : k.retainer,
+        // Drawers would have to lift over a retainer.
+        retainer: framed || k.drawerLevels.length ? 0 : k.retainer,
         retainerHoleEdge: false,
         wedged: false,
         bolted: false,
@@ -144,6 +189,9 @@ class KallaxInsert extends StorageShelf {
   private checkFit(): void {
     const t = this.thickness;
     const k = this.k;
+    if (parseLevels(k.drawerLevelsText) === null) {
+      this.warn('Drawer levels should be whole numbers, like 1 2.', 'drawer_levels');
+    }
     if (k.clearance < 0) this.warn('A negative clearance makes the insert bigger than the opening.', 'clearance');
     if (this.sh.some((h) => h < 3 * t)) {
       this.warn('A level has less than three thicknesses of clear height. Use fewer levels or change their proportions.', 'sh');
@@ -198,13 +246,89 @@ class KallaxInsert extends StorageShelf {
     });
   }
 
+  /**
+   * One open-topped drawer: the floor and sides fit inside the front and back,
+   * which run the full width, as in an Open Box.
+   */
+  private drawer(w: number, h: number, d: number, name: string): void {
+    const t = this.thickness;
+    const k = this.k;
+    const xi = w - 2 * t;
+    const yi = d - 2 * t;
+    const hi = h - t;
+    let top: 'e' | FingerHoleEdge = 'e';
+    let pullHole: (() => void) | null = null;
+    if (k.pull === 'scoop') {
+      const fh = new FingerHoleEdgeSettings(t, true, {
+        absolute_width: k.pullWidth,
+        relative_width: 0,
+        absolute_depth: k.pullHeight,
+        relative_depth: 0,
+      });
+      fh.wallheight = hi;
+      top = new FingerHoleEdge(this, fh);
+    } else if (k.pull === 'hole') {
+      // A rounded slot near the top, where a hand lifts as it pulls.
+      const pw = Math.min(k.pullWidth, xi - 2 * t);
+      const ph = Math.min(k.pullHeight, hi - 2 * t);
+      if (pw > 0 && ph > 0) {
+        const cy = hi - Math.max(t, Math.min(10, (hi - ph) / 2)) - ph / 2;
+        pullHole = () => this.rectangularHole(xi / 2, cy, pw, ph, ph / 2);
+      }
+    }
+    // One row per drawer, so its parts read together.
+    this.savedContext(() => {
+      this.rectangularWall(xi, hi, ['F', 'F', top, 'F'], { callback: [pullHole], move: 'right', label: `${name} front` });
+      this.rectangularWall(xi, hi, 'FFeF', { move: 'right', label: `${name} back` });
+      this.rectangularWall(yi, hi, 'Ffef', { move: 'right', label: `${name} left` });
+      this.rectangularWall(yi, hi, 'Ffef', { move: 'right', label: `${name} right` });
+      this.rectangularWall(xi, yi, 'ffff', { move: 'right', label: `${name} bottom` });
+    });
+    // Up past the row: as tall as the floor, or the walls if they are taller.
+    this.rectangularWall(xi, Math.max(yi, hi), 'ffff', { move: 'up only' });
+  }
+
+  private drawers(): void {
+    const t = this.thickness;
+    const k = this.k;
+    const levels = k.drawerLevels;
+    if (!levels.length) return;
+    if (levels.some((l) => l < 1 || l > this.sh.length)) {
+      this.warn(`Drawer levels are counted from 1 at the bottom, up to ${this.sh.length}.`, 'drawer_levels');
+    }
+    // The front is flush with the insert's front face, frame or no frame.
+    const depth = this.x + this.getEdge(this.front).spacing();
+    let tooSmall = false;
+    for (const level of levels) {
+      const height = this.sh[level - 1];
+      if (height === undefined) continue;
+      this.sy.forEach((width, i) => {
+        const size = drawerSize(width, height, depth, k.drawerPlay, k.drawerBackGap);
+        if (size.w < 4 * t || size.h < 3 * t || size.d < 4 * t) {
+          tooSmall = true;
+          return;
+        }
+        const name = this.sy.length > 1 ? `drawer ${level}.${i + 1}` : `drawer ${level}`;
+        this.drawer(size.w, size.h, size.d, name);
+      });
+    }
+    if (tooSmall) {
+      this.warn('Some drawers are too small to make and are left out. Give their levels or bays more room.', 'drawer_levels');
+    }
+    if (k.pull !== 'none' && k.pullHeight > Math.min(...levels.map((l) => this.sh[l - 1] ?? Infinity)) - k.drawerPlay - 3 * t) {
+      this.warn('The pull is taller than the lowest drawer can take, so it is cut smaller there.', 'pull_height');
+    }
+  }
+
   override render(): void {
     super.render();
     this.checkFit();
     if (this.k.flange > 0) this.frontFrame();
+    this.drawers();
   }
 }
 
+const drawersOn = (v: ParamValues) => typeof v['drawer_levels'] === 'string' && v['drawer_levels'].trim() !== '';
 const screwsOn = (v: ParamValues) => v['screw_holes'] === true;
 
 export const kallaxInsert: GeneratorDef = {
@@ -278,8 +402,9 @@ export const kallaxInsert: GeneratorDef = {
       kind: 'sections',
       label: 'Shelf proportions, bottom to top',
       default: '1*3',
-      group: 'layout',
+      group: 'dimensions',
       itemLabel: 'level',
+      relative: true,
       help: 'Relative heights: 1*3 is three equal levels, 2:1 makes the bottom level twice the top.',
     },
     {
@@ -287,8 +412,9 @@ export const kallaxInsert: GeneratorDef = {
       kind: 'sections',
       label: 'Bay proportions, left to right',
       default: '1',
-      group: 'layout',
+      group: 'dimensions',
       itemLabel: 'bay',
+      relative: true,
       help: 'Relative widths: 1 is one bay, 1*2 adds a divider down the middle.',
     },
     {
@@ -300,9 +426,87 @@ export const kallaxInsert: GeneratorDef = {
       min: 0,
       max: 200,
       step: 1,
-      group: 'layout',
+      group: 'dimensions',
       help: 'A lip across the front of every level. 0 leaves the fronts fully open.',
-      showIf: (v) => !(Number(v['flange']) > 0),
+      showIf: (v) => !(Number(v['flange']) > 0) && !drawersOn(v),
+    },
+    {
+      key: 'drawer_levels',
+      kind: 'text',
+      label: 'Drawer levels',
+      default: '',
+      group: 'dimensions',
+      placeholder: 'e.g. 1 2',
+      help: 'Levels that hold drawers instead of open shelves, counted from 1 at the bottom. One drawer per bay, each riding on the shelf below it.',
+    },
+    {
+      key: 'pull',
+      kind: 'enum',
+      label: 'Drawer pull',
+      default: 'hole',
+      choices: [
+        { value: 'hole', label: 'Hand hole', help: 'A rounded slot near the top of the front.' },
+        { value: 'scoop', label: 'Scoop', help: 'A notch cut down from the top of the front.' },
+        { value: 'none', label: 'None', help: 'Add your own knob or handle.' },
+      ],
+      group: 'dimensions',
+      section: 'Drawers',
+      showIf: drawersOn,
+    },
+    {
+      key: 'pull_width',
+      kind: 'length',
+      label: 'Pull width',
+      unit: 'mm',
+      default: 60,
+      min: 10,
+      max: 300,
+      step: 1,
+      group: 'dimensions',
+      section: 'Drawers',
+      showIf: (v) => drawersOn(v) && v['pull'] !== 'none',
+    },
+    {
+      key: 'pull_height',
+      kind: 'length',
+      label: 'Pull height',
+      unit: 'mm',
+      default: 20,
+      min: 5,
+      max: 200,
+      step: 1,
+      group: 'dimensions',
+      section: 'Drawers',
+      help: 'The hole’s height, or how deep the scoop cuts down.',
+      showIf: (v) => drawersOn(v) && v['pull'] !== 'none',
+    },
+    {
+      key: 'drawer_play',
+      kind: 'length',
+      label: 'Drawer play',
+      unit: 'mm',
+      default: 1,
+      min: 0,
+      max: 10,
+      step: 0.1,
+      group: 'dimensions',
+      section: 'Drawers',
+      help: 'Gap each side of a drawer and above it.',
+      showIf: drawersOn,
+    },
+    {
+      key: 'drawer_back_gap',
+      kind: 'length',
+      label: 'Gap behind drawers',
+      unit: 'mm',
+      default: 2,
+      min: 0,
+      max: 200,
+      step: 0.5,
+      group: 'dimensions',
+      section: 'Drawers',
+      help: 'Left between the back of a drawer and the back of the insert, so it shuts flush.',
+      showIf: drawersOn,
     },
     {
       key: 'top_closed',
@@ -392,6 +596,14 @@ export const kallaxInsert: GeneratorDef = {
         screwD: n(v, 'screw_d', 4),
         screwHeight: n(v, 'screw_height', 30),
         screwInset: n(v, 'screw_inset', 40),
+        // Unreadable levels are flagged by checkFit, so draw no drawers then.
+        drawerLevels: parseLevels(s(v, 'drawer_levels', '')) ?? [],
+        drawerLevelsText: s(v, 'drawer_levels', ''),
+        drawerPlay: n(v, 'drawer_play', 1),
+        drawerBackGap: n(v, 'drawer_back_gap', 2),
+        pull: s(v, 'pull', 'hole') as Pull,
+        pullWidth: n(v, 'pull_width', 60),
+        pullHeight: n(v, 'pull_height', 20),
       },
       config,
     ),

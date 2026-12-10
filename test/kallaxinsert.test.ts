@@ -5,7 +5,7 @@
  * where they are asked for.
  */
 import { describe, expect, it } from 'vitest';
-import { kallaxLayout } from '~/lib/generators/kallaxinsert';
+import { drawerSize, kallaxLayout, parseLevels } from '~/lib/generators/kallaxinsert';
 import { buildDrawing } from '~/lib/preview';
 import type { ParamValues } from '~/lib/params/schema';
 
@@ -101,5 +101,57 @@ describe('Kallax Insert', () => {
     expect(params({ screw_holes: true, screw_height: 1 })).toContain('screw_height');
     expect(params({ screw_holes: true, screw_inset: 2 })).toContain('screw_inset');
     expect(params({ screw_holes: true })).toEqual([]);
+  });
+
+  describe('drawers', () => {
+    // 3 mm stock, three levels in 327: the walls (floor in finger holes 2t,
+    // two shelves, top t) leave 104 clear each; one bay of 321.
+    const t = 3;
+    const closed = (v: ParamValues, name: string) => part(v, name).paths.filter((p) => p.closed).length;
+
+    it('reads levels', () => {
+      expect(parseLevels('')).toEqual([]);
+      expect(parseLevels('3, 1 1')).toEqual([1, 3]);
+      expect(parseLevels('1.5')).toBeNull();
+    });
+
+    it('fills its bay and level, less the play, flush with the front and short of the back', () => {
+      expect(drawerSize(321, 104, 377, 1, 2)).toEqual({ w: 319, h: 103, d: 375 });
+      for (const flange of [0, 10]) {
+        const v = { drawer_levels: '1', thickness: t, flange };
+        expect(part(v, 'drawer 1 front').bbox.width).toBeCloseTo(319, 6);
+        expect(part(v, 'drawer 1 front').bbox.height).toBeCloseTo(103, 6);
+        // 380 overall, less the back, less the gap behind: the frame, when
+        // there is one, is in the 380 and the drawer front comes through it.
+        expect(part(v, 'drawer 1 left').bbox.width).toBeCloseTo(380 - t - 2, 6);
+        expect(part(v, 'drawer 1 bottom').bbox.width).toBeCloseTo(319, 6);
+      }
+    });
+
+    it('puts one drawer in each bay of each drawer level', () => {
+      const n = names({ drawer_levels: '1 3', sy: '1*2' });
+      for (const d of ['drawer 1.1', 'drawer 1.2', 'drawer 3.1', 'drawer 3.2']) {
+        for (const side of ['front', 'back', 'left', 'right', 'bottom']) expect(n).toContain(`${d} ${side}`);
+      }
+      expect(n.filter((p) => p.startsWith('drawer 2'))).toEqual([]);
+      expect(n.filter((p) => p.startsWith('retainer'))).toEqual([]);
+      expect(draw({ drawer_levels: '1 3', sy: '1*2' }).warnings).toEqual([]);
+    });
+
+    it('cuts a hand hole in the front only, or a scoop, or nothing', () => {
+      const v = { drawer_levels: '2' };
+      expect(closed(v, 'drawer 2 front')).toBe(closed(v, 'drawer 2 back') + 1);
+      expect(closed({ ...v, pull: 'none' }, 'drawer 2 front')).toBe(closed(v, 'drawer 2 back'));
+      const scoop = { ...v, pull: 'scoop', pull_height: 20 };
+      expect(closed(scoop, 'drawer 2 front')).toBe(closed(scoop, 'drawer 2 back'));
+      expect(part(scoop, 'drawer 2 front').paths).not.toEqual(part(v, 'drawer 2 back').paths);
+    });
+
+    it('warns about levels it cannot read or that are not there', () => {
+      const params = (v: ParamValues) => draw(v).warnings.map((w) => w.param);
+      expect(params({ drawer_levels: 'one' })).toContain('drawer_levels');
+      expect(params({ drawer_levels: '4' })).toContain('drawer_levels');
+      expect(params({ drawer_levels: '1', sh: '1*30' })).toContain('drawer_levels');
+    });
   });
 });

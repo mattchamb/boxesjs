@@ -64,7 +64,7 @@ export function Control({ spec, value, onChange, warning, note, reset }: Control
           {reset && <ResetButton spec={spec} reset={reset} />}
         </div>
       ) : spec.kind === 'sections' ? (
-        <SectionEditor value={String(value)} onChange={onChange} itemLabel={spec.itemLabel} />
+        <SectionEditor value={String(value)} onChange={onChange} itemLabel={spec.itemLabel} relative={spec.relative} />
       ) : spec.kind === 'edge' ? (
         <EdgePicker choices={spec.choices} value={String(value)} onChange={onChange} />
       ) : spec.kind === 'enum' ? (
@@ -219,10 +219,12 @@ function SectionEditor({
   value,
   onChange,
   itemLabel = 'section',
+  relative = false,
 }: {
   value: string;
   onChange: (v: ParamValue) => void;
   itemLabel?: string;
+  relative?: boolean;
 }) {
   const [raw, setRaw] = useState(value);
   useEffect(() => setRaw(value), [value]);
@@ -266,7 +268,7 @@ function SectionEditor({
               step={1}
               value={s}
               autocomplete="off"
-              aria-label={`${itemLabel} ${i + 1} size in mm`}
+              aria-label={`${itemLabel} ${i + 1} ${relative ? 'share' : 'size in mm'}`}
               onInput={(e) => {
                 const n = Number((e.target as HTMLInputElement).value);
                 if (Number.isFinite(n) && n > 0) setAt(i, n);
@@ -320,7 +322,7 @@ function SectionEditor({
       ) : (
         <p class="section-summary">
           <span>
-            {sizes.length} × {itemLabel}, {Math.round(total * 10) / 10} mm total
+            {sizes.length} × {itemLabel}, {relative ? 'shared in proportion' : `${Math.round(total * 10) / 10} mm total`}
           </span>
           {sizes.length > 1 && (
             <button

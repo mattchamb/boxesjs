@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { BoltsPolicy, FingerJointSettings } from '~/lib/edges/fingerjoint';
 import { bedBoltSettingsFor, boltPositions, boltsClearOf } from '~/lib/edges/bolts';
-import { defaultsFor, getGenerator, paramsFor } from '~/lib/generators/registry';
+import { GENERATORS, defaultsFor, getGenerator, paramsFor } from '~/lib/generators/registry';
 import { toBoxesConfig } from '~/lib/params/common';
 import { decodeParams, encodeParams } from '~/lib/permalink';
 import { buildDrawing, renderPreview } from '~/lib/preview';
@@ -16,6 +16,16 @@ import { matchesQuery } from '~/lib/params/search';
 const shown = (id: string, values: ParamValues = {}) =>
   new Set(visibleParams(paramsFor(id), { ...defaultsFor(id), ...values }).map((s) => s.key));
 const has = (keys: Set<string>, prefix: string) => [...keys].some((k) => k.startsWith(prefix));
+
+describe('the layout group', () => {
+  // The panel leaves 'layout' out: it is the sheet bar above the preview. A
+  // generator's own parameter put there would have no control anywhere.
+  it('holds no generator’s own parameters', () => {
+    for (const g of GENERATORS) {
+      expect(g.params.filter((p) => p.group === 'layout').map((p) => `${g.meta.id}.${p.key}`)).toEqual([]);
+    }
+  });
+});
 
 describe('the panel shows a joint’s tuning only with that joint', () => {
   it('wedges, on a generator that offers them', () => {

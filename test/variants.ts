@@ -12,6 +12,8 @@ export const VARIANTS: { id: string; name: string; values: ParamValues }[] = [
   { id: 'kallaxinsert', name: '2 × 2, open top', values: { sh: '1*2', sy: '1*2', top_closed: false } },
   { id: 'kallaxinsert', name: 'uneven shelves, retainer', values: { sh: '2:1', retainer: 30 } },
   { id: 'kallaxinsert', name: 'other cubby', values: { opening_w: 250, opening_h: 300, depth: 200, sy: '1*2' } },
+  { id: 'kallaxinsert', name: 'drawers, two bays', values: { drawer_levels: '1 2', sy: '1*2' } },
+  { id: 'kallaxinsert', name: 'drawers, scoops, front frame', values: { drawer_levels: '1 2 3', pull: 'scoop', flange: 10, sh: '1 1 2' } },
   { id: 'kallaxinsert', name: 'front frame, screw holes', values: { flange: 10, screw_holes: true, screw_height: 50 } },
   { id: 'storageshelf', name: 'wedged tenons', values: { assembly: 'wedges', x: 200, sh: '120*3', sy: '150*2' } },
   { id: 'rectangularwall', name: 'wedged tenons', values: { bottom_edge: 'w', right_edge: 'W', top_edge: 'w', left_edge: 'W' } },
