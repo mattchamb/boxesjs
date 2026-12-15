@@ -23,7 +23,10 @@ export interface BBox {
 export interface DrawingText {
   text: string;
   layer: Layer;
-  /** Transform placing the text, already flipped into SVG coordinates. */
+  /**
+   * Transform placing the text, already flipped into SVG coordinates: its
+   * origin is the top of the text, for `dominant-baseline: hanging`.
+   */
   matrix: Affine;
   params: TextParams;
 }
@@ -227,7 +230,15 @@ export function renderBox(box: Boxes): Drawing {
       const geometry = p.path.filter((c) => c.c !== 'T');
       for (const c of p.path) {
         if (c.c === 'T') {
-          texts.push({ text: c.text, layer: layerForRGB(c.params.rgb), matrix: c.m, params: c.params });
+          // `text()` treats its anchor as the bottom of a line, with the text
+          // standing a font size above it (its extents above count it so).
+          // Every writer draws text hanging down from its anchor, so boxes.py's
+          // SVG writer raises it by a font size in the text's own frame, which
+          // after the y-flip is `translation(0, -fs)`; its LightBurn writer
+          // does the same in y-up space. Done once here, it holds for both,
+          // and for the preview.
+          const matrix = c.m.mul(Affine.translation(0, -c.params.fs));
+          texts.push({ text: c.text, layer: layerForRGB(c.params.rgb), matrix, params: c.params });
         }
       }
 

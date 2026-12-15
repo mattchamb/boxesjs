@@ -15,7 +15,17 @@ export interface GoldenSVG {
   height: number;
   /** Path `d` strings in document order. */
   paths: string[];
+  /** Text elements: their string and SVG `matrix(a b c d e f)`. */
+  texts: GoldenText[];
 }
+
+export interface GoldenText {
+  text: string;
+  matrix: number[];
+}
+
+const unescapeXML = (s: string) =>
+  s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
 export function loadGolden(name: string): GoldenSVG {
   const path = fileURLToPath(new URL(`../golden/${name}.svg`, import.meta.url));
@@ -30,7 +40,14 @@ export function loadGolden(name: string): GoldenSVG {
   let m: RegExpExecArray | null;
   while ((m = re.exec(svg)) !== null) paths.push(m[1]!);
 
-  return { width: w, height: h, paths };
+  const texts: GoldenText[] = [];
+  const tre = /<text\b([^>]*)>([^<]*)<\/text>/g;
+  while ((m = tre.exec(svg)) !== null) {
+    const tm = /transform="matrix\(([^)]*)\)"/.exec(m[1]!);
+    if (tm) texts.push({ text: unescapeXML(m[2]!), matrix: tm[1]!.trim().split(/[\s,]+/).map(Number) });
+  }
+
+  return { width: w, height: h, paths, texts };
 }
 
 export type Token = string | number;

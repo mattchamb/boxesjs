@@ -432,10 +432,8 @@ class GridfinityStripGrid extends Boxes {
       // rectangularWall, so the etching is placed in that frame.
       this.savedContext(() => {
         this.moveTo(-x0, -y0 + this.burn);
-        // Text hangs below its anchor here, as in boxes.py's SVG, so the
-        // anchor goes half the text's height above the middle.
         const fs = Math.min(h * 0.5, 3);
-        this.text(id, this.idAt, h / 2 + fs / 2, 0, 'center', fs, ETCHING);
+        this.text(id, this.idAt, h / 2, 0, 'middle center', fs, ETCHING);
       });
       this.ctx.moveTo(0, 0);
     }

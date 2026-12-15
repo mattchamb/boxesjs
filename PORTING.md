@@ -437,6 +437,17 @@ everything drawn afterwards — which is exactly the `text()` bug from §1.
 
 To find them: `grep -B3 "    def " boxes/__init__.py | grep -A3 "@restore"`.
 
+**Text stands above its anchor.** `text()` puts a line's bottom at its
+anchor and counts a font size above it in the part's extents, and every
+writer draws text hanging down from its origin, so boxes.py's SVG writer
+raises each text by its font size (`m @ translation(0, -fs)`, after the y-flip)
+and its LightBurn writer does the same in y-up space. Here that happens once,
+where `renderBox` builds each `DrawingText`, so the SVG, the preview and
+LightBurn all get it. The port first left it out, drawing every text a font
+size low, and nothing noticed because the golden check compared paths only;
+`golden.test.ts` now also matches every boxes.py text by position. New text
+needs no correction of its own: `'middle center'` at a point centres it there.
+
 **Port `move()`-adjacent code literally.** `Boxes.move()` interacts with the
 save/restore stack in a way that looks redundant and is not. Do not tidy it.
 
@@ -930,8 +941,8 @@ user sets the reach L and the ratios; `a` puts the smallest ratio's pivot at
 L, so both long arms match, and `b` puts E a hole and a web past its tracer
 hole. Holes crowd as 1/k² at high ratios, so `pantographLayout` reports
 ratios whose holes (or the joints among them) come closer than a hole and a
-web, warned on `ratios`. Labels are etched with their top edge as anchor,
-since text hangs below its anchor here as in boxes.py's SVG.
+web, warned on `ratios`. Labels are etched 0.75 mm clear of their hole, set
+with `'bottom center'` above it and `'top center'` below.
 `test/pantograph.test.ts` checks Q − O = k·(P − O) over a sweep of arm angles
 for every ratio.
 
@@ -1099,10 +1110,8 @@ user's own text (one line per block, `|` breaking a block), or nothing, in a
 chosen typeface, bold or italic. Text leaves the engine as text, so its width
 is up to the laser software's font: `fitSize` sizes it from typical character
 advances (`ADVANCE`) to half the face's height and four fifths of its width,
-and a fixed `text_size` warns when that estimate overflows. It is centred for
-text that hangs below its anchor, as the preview and SVG writer draw it; the
-port does not raise text by a font size as boxes.py's SVG writer does, so if
-that is ever fixed, `engraveFace` moves with it. `test/podium.test.ts` checks
+and a fixed `text_size` warns when that estimate overflows. `engraveFace`
+centres the capitals, which fill the top `CAP` of each line's font size. `test/podium.test.ts` checks
 that each divider's fingers line up exactly with the front's holes and notches
 together, and the engraving's lines, fit, centring and fonts.
 

@@ -151,10 +151,9 @@ class Pantograph extends Boxes {
             this.hole(h.at, w / 2, 0, h.d);
             if (h.k === undefined || !this.o.etch || fs < 1.5) continue;
             const up = side++ % 2 === 0;
-            // Text hangs below its anchor, as in boxes.py's own SVG output, so
-            // the anchor is the label's top edge either side of the hole.
-            const y = up ? w / 2 + h.d / 2 + 0.75 + fs : w / 2 - h.d / 2 - 0.75;
-            this.text(fmt(h.k), h.at, y, 0, 'center', fs, ETCHING);
+            // Either side of the hole, the label's near edge 0.75 mm clear.
+            if (up) this.text(fmt(h.k), h.at, w / 2 + h.d / 2 + 0.75, 0, 'bottom center', fs, ETCHING);
+            else this.text(fmt(h.k), h.at, w / 2 - h.d / 2 - 0.75, 0, 'top center', fs, ETCHING);
           }
         },
       ],

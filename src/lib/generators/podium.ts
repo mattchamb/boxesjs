@@ -251,10 +251,9 @@ export class Podium extends Boxes {
    * Centre `lines` on a block's face: `faceH` is the face below the top's
    * notches, starting at `x0` and `w` wide.
    *
-   * Text here hangs down from its anchor (the preview and SVG both set
-   * `dominant-baseline: hanging`, and the port does not raise it by a font
-   * size as boxes.py's SVG writer does), so each line's capitals span CAP
-   * below its anchor, and `text()` stacks earlier lines LINE above later ones.
+   * `text()` stands each line a font size tall above its anchor, with the
+   * capitals in the top CAP of that, and stacks earlier lines LINE above
+   * later ones; 'bottom' puts the last line's anchor at `y`.
    */
   private engraveFace(lines: string[], x0: number, w: number, faceH: number): void {
     const e = this.o.engrave;
@@ -266,7 +265,7 @@ export class Podium extends Boxes {
         this.warn(`At ${fs} mm, "${lines.join(' ')}" is likely wider or taller than its block's face. Set the size to 0 to fit it.`, 'text_size');
       }
     }
-    const y = faceH / 2 + (fs * CAP - fs * LINE * (lines.length - 1)) / 2;
+    const y = faceH / 2 - (fs * CAP + fs * LINE * (lines.length - 1)) / 2 - fs * (1 - CAP);
     this.setFont(e.typeface, e.bold, e.italic);
     this.text(lines.join('\n'), x0 + w / 2, y, 0, 'bottom center', fs, ETCHING);
     // Part labels are text too, and take whatever font was set last.
