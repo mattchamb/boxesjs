@@ -15,6 +15,8 @@ export const VARIANTS: { id: string; name: string; values: ParamValues }[] = [
   { id: 'kallaxinsert', name: 'drawers, two bays', values: { drawer_levels: '1 2', sy: '1*2' } },
   { id: 'kallaxinsert', name: 'drawers, scoops, front frame', values: { drawer_levels: '1 2 3', pull: 'scoop', flange: 10, sh: '1 1 2' } },
   { id: 'kallaxinsert', name: 'front frame, screw holes', values: { flange: 10, screw_holes: true, screw_height: 50 } },
+  { id: 'tieredstand', name: 'steps to the back, on the left', values: { align_x: 'left', align_y: 'back', heights: '60*4', step_y: 30 } },
+  { id: 'tieredstand', name: 'spare slots, inside measurements', values: { spare_slots: true, outside: false, heights: '50:50' } },
   { id: 'storageshelf', name: 'wedged tenons', values: { assembly: 'wedges', x: 200, sh: '120*3', sy: '150*2' } },
   { id: 'rectangularwall', name: 'wedged tenons', values: { bottom_edge: 'w', right_edge: 'W', top_edge: 'w', left_edge: 'W' } },
   { id: 'displayshelf', name: 'wedged tenons', values: { assembly: 'wedges', include_back: true, include_front: true, include_bottom: true } },

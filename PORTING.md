@@ -1069,6 +1069,20 @@ too small to make, and leaves that drawer out.
 size and depth, the screw holes' positions on both walls, the drawers' sizes
 with and without a frame, one drawer per bay, the pulls, and the warnings.
 
+**Tiered Stand** (`generators/tieredstand.ts`) is a display riser of stacked
+tiers, each a top and four walls with no bottom (ClosedBox's `FFFF`/`FfFf`/
+`ffff` less the bottom). The base's walls end in `e`; every tier above ends
+in `f`, and the top below carries matching `fingerHolesAt` rows on the centre
+lines of the upper tier's walls, so the tiers lift off dry or glue together.
+`tierLayout` works in outside measurements: each tier is the one below less a
+ledge on each side, the step on a stepping side and `minLedge` (2 × thickness)
+on an aligned one. Nothing can be truly flush, because a slot needs a web of
+plate between it and the top's own finger joint; a step below `minLedge` is
+widened to it with a warning. Tiers that would have no inside are dropped with
+a warning on `heights`. `spare_slots` slots the top tier for one more, sized as
+the next tier would be. `test/tieredstand.test.ts` checks that the slots in
+each top span exactly the footprint of the tier above.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the
