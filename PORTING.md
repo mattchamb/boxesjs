@@ -1083,6 +1083,35 @@ a warning on `heights`. `spare_slots` slots the top tier for one more, sized as
 the next tier would be. `test/tieredstand.test.ts` checks that the slots in
 each top span exactly the footprint of the tier above.
 
+**Podium** (`generators/podium.ts`) is a row of blocks of different heights
+built as one box with a stepped top. The front and back are one panel each,
+drawn by hand as an outer outline with `F` legs, since `polygonWall` draws an
+edge on its leg rather than pushing it out like `rectangularWall` does; the
+corner squares between legs are plain `edge(t)`. Neighbours share a divider as
+tall as the taller block, with an `F` top for that block's top and a row of
+finger holes for the shorter one's. A divider's front edge is a compound of
+two `f` runs: below the shorter block's top surface its fingers go into a
+column of holes in the panel, above it into the notches of the step's `F` leg,
+which sits on the shorter block's side of the divider. Neighbours closer in
+height than 2 × thickness have no room for that leg, so the generator warns
+and draws nothing. Each block's front is engraved with its place, the
+user's own text (one line per block, `|` breaking a block), or nothing, in a
+chosen typeface, bold or italic. Text leaves the engine as text, so its width
+is up to the laser software's font: `fitSize` sizes it from typical character
+advances (`ADVANCE`) to half the face's height and four fifths of its width,
+and a fixed `text_size` warns when that estimate overflows. It is centred for
+text that hangs below its anchor, as the preview and SVG writer draw it; the
+port does not raise text by a font size as boxes.py's SVG writer does, so if
+that is ever fixed, `engraveFace` moves with it. `test/podium.test.ts` checks
+that each divider's fingers line up exactly with the front's holes and notches
+together, and the engraving's lines, fit, centring and fonts.
+
+Fonts reach every writer through `geom/fonts.ts`: `fontFace` turns a text's
+style, bold and italic, and optional name into one face, so the SVG
+(`font-family`, `font-weight`, `font-style`), the preview and LightBurn ask
+for the same font. A sans face is still written as plain `Arial`, so text
+drawn before this is exported unchanged.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the

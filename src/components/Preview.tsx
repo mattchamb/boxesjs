@@ -232,6 +232,9 @@ export function Preview({ data, error, visibleLayers, showGrid }: Props) {
                       key={i}
                       transform={`matrix(${t.matrix.join(' ')})`}
                       font-size={t.size}
+                      font-family={t.font}
+                      font-weight={t.bold ? 'bold' : undefined}
+                      font-style={t.italic ? 'italic' : undefined}
                       text-anchor={t.anchor}
                       dominant-baseline="hanging"
                       fill={LAYER_INFO[t.layer].css}

@@ -9,6 +9,7 @@
  * namespace they need is declared on the root element.
  */
 import { LAYERS, LAYER_INFO, SHEET_OUTLINE, rgbToCSS, type Layer } from '../geom/colors';
+import { fontFace } from '../geom/fonts';
 import type { Drawing } from '../render';
 
 export interface SVGOptions {
@@ -93,9 +94,12 @@ export function toSVG(drawing: Drawing, options: SVGOptions = {}): string {
     for (const t of texts) {
       const m = t.matrix.toSVGMatrix().map(fmt).join(' ');
       const anchor = t.params.align === 'middle' ? 'middle' : t.params.align === 'end' ? 'end' : 'start';
+      const face = fontFace(t.params);
       out.push(
         `<text transform="matrix(${m})" font-size="${fmt(t.params.fs)}" ` +
-          `font-family="${esc(t.params.font ?? 'sans-serif')}" ` +
+          `font-family="${esc(face.css)}" ` +
+          (face.bold ? 'font-weight="bold" ' : '') +
+          (face.italic ? 'font-style="italic" ' : '') +
           `text-anchor="${anchor}" dominant-baseline="hanging" ` +
           `fill="${rgbToCSS(info.rgb)}" stroke="none">${esc(t.text)}</text>`,
       );

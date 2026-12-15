@@ -17,6 +17,7 @@
  */
 import { Affine } from '../geom/affine';
 import { LAYERS, LAYER_INFO, SHEET_OUTLINE, type Layer } from '../geom/colors';
+import { fontFace } from '../geom/fonts';
 import { transformPart } from '../layout/pack';
 import type { Material } from '../materials';
 import type { Drawing, DrawingPart, DrawingPath, DrawingText } from '../render';
@@ -149,15 +150,7 @@ function textXML(t: DrawingText, cutIndex: number, flipY: number): string[] {
   const f = flipY - m.f;
 
   const align = t.params.align === 'middle' ? '1' : t.params.align === 'end' ? '2' : '0';
-  const [style, bold, italic] = t.params.ff;
-  const font =
-    t.params.font && t.params.font !== 'Arial'
-      ? t.params.font
-      : style === 'serif'
-        ? 'Times New Roman'
-        : style === 'monospaced'
-          ? 'Courier New'
-          : 'Arial';
+  const { name: font, bold, italic } = fontFace(t.params);
 
   // LightBurn's H unit is not millimetres; 1 mm is roughly 1.75 H.
   const height = t.params.fs * 1.75 * 0.6086434;

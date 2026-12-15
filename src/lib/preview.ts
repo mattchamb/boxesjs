@@ -9,6 +9,8 @@
  */
 import type { ChartData } from './chart';
 import { LAYERS, type Layer } from './geom/colors';
+import type { TextParams } from './geom/context';
+import { fontFace } from './geom/fonts';
 import { toBoxesConfig } from './params/common';
 import { defaultsFor, getGenerator, paramsFor } from './generators/registry';
 import { bestLayout, packDrawing, realise, type LayoutSuggestion, type PackOptions } from './layout/pack';
@@ -21,6 +23,11 @@ export interface PreviewPart {
   bbox: BBox;
 }
 
+function fontOf(p: TextParams): { font: string; bold: boolean; italic: boolean } {
+  const { css, bold, italic } = fontFace(p);
+  return { font: css, bold, italic };
+}
+
 /** Plain data only — this crosses a worker boundary, so no class instances. */
 export interface PreviewText {
   text: string;
@@ -29,6 +36,10 @@ export interface PreviewText {
   matrix: [number, number, number, number, number, number];
   size: number;
   anchor: 'start' | 'middle' | 'end';
+  /** CSS font-family list, and weight and style when not the default. */
+  font: string;
+  bold: boolean;
+  italic: boolean;
 }
 
 export interface PreviewData {
@@ -113,6 +124,7 @@ export function toPreview(drawing: Drawing): PreviewData {
       layer: t.layer,
       matrix: t.matrix.toSVGMatrix(),
       size: t.params.fs,
+      ...fontOf(t.params),
       anchor:
         t.params.align === 'middle' ? ('middle' as const)
         : t.params.align === 'end' ? ('end' as const)
