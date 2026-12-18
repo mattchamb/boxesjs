@@ -119,6 +119,7 @@ import { storageShelf } from './storageshelf';
 import { kallaxInsert } from './kallaxinsert';
 import { tieredStand } from './tieredstand';
 import { podium } from './podium';
+import { spiralChuck } from './spiralchuck';
 import { tetris } from './tetris';
 import { trayInsert } from './trayinsert';
 import { twoPiece } from './twopiece';
@@ -216,6 +217,7 @@ const DEFS: GeneratorDef[] = [
   kallaxInsert,
   tieredStand,
   podium,
+  spiralChuck,
   paintStorage,
   frameLoom,
   wallHopper,
