@@ -1121,6 +1121,33 @@ style, bold and italic, and optional name into one face, so the SVG
 for the same font. A sans face is still written as plain `Arial`, so text
 drawn before this is exported unchanged.
 
+**Galton Board** (`generators/galtonboard.ts`) drops balls from a hopper
+through a triangle of pegs into bins. `galtonGeometry` works it all out in the
+board's own frame, and the drawing only follows it. The back panel carries
+everything: each wall is a strip with an `f` edge into `fingerHolesAt` slots,
+and the front is only bolted on, so it can be clear sheet of another
+thickness. The pegs are an equilateral lattice, pitch `max(peg, t) + 1.5 ×
+ball`, because one pitch spaces both the pegs and the dividers under the last
+row. The shoulders run parallel to the triangle, so turning a sealed board
+over funnels the balls back to the hopper. At the neck the shoulder and the
+hopper wall turn 60° away from the channel and their thicknesses would run
+into each other, so the hopper wall starts `t·sin 60°` up its line, where it
+just touches the shoulder's end. Bins are sized for the fullest bin's binomial
+mean plus two standard deviations, with the balls in a zigzag
+(`heightPerBall`). `reload: open` drops the lid, and makes the floor a gate
+resting on two ledges outside the bins. The stand's slot sets where the bolts
+may go. Each side bolt runs between two strips, the side wall (or, above the
+shoulder, a rail on its line) and a rim outside it, and each bolt at the neck
+between the slopes and a short post: without them the bolts
+would pull the panels together across the open channel and crack the front. The clear front is
+hand-cut by default, so not drawn: its size and holes are a note on
+`front_cut`. A wooden frame holds it down, its `windows` edged by the walls'
+faces, with `crossbars` each along a row of pegs. A curve on a hand-cut front
+warns and is left off. The neck's width and the fit of real balls have not been tried on a
+cut board. `test/galtonboard.test.ts` checks that a ball fits where it
+must and nowhere else, that walls touch without overlapping, the capacities,
+and the fingers against the slots.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the
