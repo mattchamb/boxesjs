@@ -1131,9 +1131,12 @@ thickness.
 The pegs are an equilateral lattice. One pitch spaces both the pegs and the
 dividers under the last row, so it is chosen to keep the gap between pegs at
 1.2–1.7 balls (wider and balls skip rows) and the bins at 1.15–1.6 balls
-(wider and two wedge side by side). That is possible only for pegs within
-about half a ball of the sheet's thickness; outside that range it warns with a
-peg size that works, and keeps the bins from jamming. Square pegs are 1.4 × the
+(wider and two wedge side by side), keeping `SLACK` (0.05 balls) inside both
+for dowel, sheet and kerf that are not quite what they say. That is possible
+only for pegs within about half a ball of the sheet's thickness. Outside it
+nothing is drawn, with one message giving a range of peg sizes that work,
+rounded inwards; a spacing that fits only without the slack draws with a
+warning. A pitch chosen by hand warns for each range it is outside. Square pegs are 1.4 × the
 sheet across, so thick sheet and small balls rule them out. These ranges and
 the shoulders' clearance come from a test cut with 4.8 mm MDF and 4.5 mm
 balls: its 4-ball neck jammed, its bins 1.94 balls wide jammed, and the balls

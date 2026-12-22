@@ -28,7 +28,7 @@ const SETUPS: [string, Partial<GaltonOptions>, number][] = [
   ['square pegs', { pegKind: 'square' }, 3],
   ['marbles in 6 mm', { ball: 16, balls: 60, rows: 8, pegDiameter: 6, bolt: 'M4' }, 6],
   ['thin pegs, thick sheet', { pegDiameter: 4, balls: 50 }, 6],
-  ['thick pegs, thin sheet', { pegDiameter: 4 }, 2],
+  ['thick pegs, thin sheet', { pegDiameter: 3.5 }, 2],
   ['4.5 mm BBs, 4.8 mm MDF, 5 mm dowel', { ball: 4.5, pegDiameter: 5 }, 4.8],
   ['many balls', { balls: 1000 }, 3],
   ['few balls', { balls: 10 }, 3],
@@ -381,21 +381,59 @@ describe('fitting a height', () => {
   });
 });
 
-describe('pegs that cannot suit the sheet and balls', () => {
-  it('warns about square pegs in thick sheet with small balls, as tested', () => {
+describe('pegs, sheet and balls', () => {
+  const SLACK = 0.05;
+  // Everything the owner has to hand.
+  const cases = [3, 4.8, 6].flatMap((t) => [4.5, 6].flatMap((ball) => [4.5, 6, 8, 10].map((peg) => [t, ball, peg] as const)));
+
+  it.each(cases)('%s mm sheet, %s mm balls, %s mm pegs: a good board, a close one, or one clear message', (t, ball, peg) => {
+    const g = galtonGeometry({ ...BASE, ball, pegDiameter: peg }, t);
+    if (g.fatal) {
+      // Only the message that fixes it, not a spacing that would jam the bins.
+      expect(g.issues).toHaveLength(1);
+      expect(g.issues[0]!.param).toBe('peg_diameter');
+      expect(g.issues[0]!.message).toMatch(/Use round pegs [\d.]+ to [\d.]+ mm across/);
+      return;
+    }
+    const [gap, bin] = [g.pegGap / ball, g.binWidth / ball];
+    const close = g.issues.filter((i) => /only just work/.test(i.message));
+    expect(g.issues.length).toBe(close.length);
+    const margin = close.length ? 0 : SLACK - 1e-9;
+    expect(gap).toBeGreaterThanOrEqual(1.2 + margin - 1e-9);
+    expect(gap).toBeLessThanOrEqual(1.7 - margin + 1e-9);
+    expect(bin).toBeGreaterThanOrEqual(1.15 + margin - 1e-9);
+    expect(bin).toBeLessThanOrEqual(1.6 - margin + 1e-9);
+  });
+
+  it('draws nothing for square pegs in thick sheet with small balls, as tested, and says why', () => {
     const g = galtonGeometry({ ...BASE, ball: 4.5, pegKind: 'square' }, 4.8);
+    expect(g.fatal).toBe(true);
     expect(g.issues.map((i) => i.param)).toEqual(['peg_type']);
-    expect(g.issues[0]!.message).toMatch(/round pegs 2\.3 to 6\.6 mm/);
-    // And still keeps the bins from jamming.
-    expect(g.binWidth / 4.5).toBeLessThanOrEqual(1.6 + 1e-9);
+    expect(g.issues[0]!.message).toMatch(/round pegs 2\.8 to 6\.1 mm/);
   });
 
   it('suggests a round peg size that works', () => {
-    const g = galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 8 }, 4.8);
+    const g = galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 10 }, 4.8);
     const [from, to] = g.issues[0]!.message.match(/([\d.]+) to ([\d.]+) mm/)!.slice(1).map(Number);
     for (const peg of [from! + 0.05, (from! + to!) / 2, to! - 0.05]) {
       expect(galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: peg }, 4.8).issues).toEqual([]);
     }
+  });
+
+  it('warns about spacing chosen by hand that is outside the ranges', () => {
+    const on = (pitch: number) => galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 4.5, pitch }, 4.8).issues.map((i) => i.message);
+    expect(on(11.55)).toEqual([]);
+    expect(on(13)).toEqual([expect.stringMatching(/Bins .* over 1.6/), expect.stringMatching(/Gaps .* over 1.7/)]);
+    expect(on(9.85)).toEqual([expect.stringMatching(/Bins .* under 1.15/), expect.stringMatching(/Gaps .* under 1.2/)]);
+  });
+
+  it('shows the spacing to the nearest tenth, rounding halves up', () => {
+    // 6 mm pegs and 4.5 mm balls in 4.8 mm sheet: 6 + 1.55 × 4.5 = 12.15 mm, held as 12.1499….
+    const d = draw({ thickness: 4.8, ball_diameter: 4.5, peg_diameter: 6, pitch: 4.5 + 7.65 });
+    expect(d.notes?.find((n) => n.param === 'pitch')).toBeUndefined();
+    const auto = draw({ thickness: 6, ball_diameter: 4.5, peg_diameter: 4.5 });
+    const pitch = galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 4.5 }, 6).pitch;
+    expect(auto.notes?.find((n) => n.param === 'pitch')?.message).toBe(`${(Math.round(pitch * 10 + 1e-6) / 10).toString()} mm.`);
   });
 });
 

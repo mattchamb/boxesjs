@@ -80,6 +80,8 @@ const PACKING = 0.7;
 /** Gaps between pegs and bin widths that work, in balls. */
 const GAP = { min: 1.2, ideal: 1.5, max: 1.7 };
 const BIN = { min: 1.15, max: 1.6 };
+/** How far inside those ranges the automatic pitch keeps, in balls. */
+const SLACK = 0.05;
 /** Clearance between the outer pegs and the shoulders, in balls: less than one, so no ball gets by. */
 const HUG = 0.5;
 /** Clearance above and below the open board's gate. */
@@ -205,36 +207,57 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   // One pitch spaces both the pegs and the dividers under the last row. The
   // gap between pegs must let a ball through without letting it skip rows,
   // and the bins must keep two balls from wedging side by side.
+  // The auto pitch keeps a little inside both ranges, for dowel, sheet and
+  // kerf that are not quite what they say.
   const lo = Math.max(pegD + GAP.min * d, t + BIN.min * d);
   const hi = Math.min(pegD + GAP.max * d, t + BIN.max * d);
+  const slack = SLACK * d;
   const ideal = Math.max(pegD, t) + GAP.ideal * d;
-  let pitch = o.pitch > 0 ? o.pitch : lo <= hi ? Math.min(hi, Math.max(lo, ideal)) : ideal;
-  if (!(o.pitch > 0) && lo > hi) {
-    // The pitch range is open only for pegs within these of the dividers' thickness.
-    const [from, to] = [Math.max(1, t - (GAP.max - BIN.min) * d), t + (BIN.max - GAP.min) * d];
+  // Round pegs this close to the dividers' thickness leave room for that.
+  const [from, to] = [Math.max(1, t - (GAP.max - BIN.min - 2 * SLACK) * d), t + (BIN.max - GAP.min - 2 * SLACK) * d];
+  // Rounded inwards, so both ends are inside it.
+  const pegsThatWork = `Use round pegs ${(Math.ceil(from * 10 - 1e-6) / 10).toFixed(1)} to ${(Math.floor(to * 10 + 1e-6) / 10).toFixed(1)} mm across.`;
+  const pegParam = o.pegKind === 'square' ? 'peg_type' : 'peg_diameter';
+  const pegsAre = o.pegKind === 'square' ? `Square pegs from this sheet, ${pegD.toFixed(1)} mm across,` : `${pegD} mm pegs`;
+  let pitch: number;
+  let mismatched = false;
+  if (o.pitch > 0) pitch = o.pitch;
+  else if (lo > hi) {
+    // No pitch gives both: draw nothing rather than a board that jams or
+    // lets balls skip rows, and say only what would fix it.
+    mismatched = true;
+    pitch = ideal;
+    fail(
+      `${pegsAre} with ${t} mm dividers leave no spacing where balls both pass the pegs and stay one to a row in the bins. ${pegsThatWork}`,
+      pegParam,
+    );
+  } else if (hi - lo < 2 * slack) {
+    pitch = (lo + hi) / 2;
     issues.push({
-      message:
-        (o.pegKind === 'square'
-          ? `Square pegs from this sheet are ${pegD.toFixed(1)} mm across, which`
-          : `With ${pegD} mm pegs and ${t} mm dividers, the spacing`) +
-        ` leaves either the gaps between pegs too wide, so balls skip rows, or the bins wide enough to jam. Use round pegs ${from.toFixed(1)} to ${to.toFixed(1)} mm across.`,
-      param: o.pegKind === 'square' ? 'peg_type' : 'peg_diameter',
+      message: `${pegsAre} only just work with ${t} mm dividers: a little off in the dowel, the sheet or the cut could jam the bins or the pegs. ${pegsThatWork}`,
+      param: pegParam,
     });
-    // Jammed bins stop the board; skipped rows only widen the curve.
-    pitch = Math.max(pegD + GAP.min * d, t + BIN.min * d);
-    if (pitch - t > BIN.max * d) pitch = t + BIN.max * d;
-  }
+  } else pitch = Math.min(hi - slack, Math.max(lo + slack, ideal));
   const pegGap = pitch - pegD;
   const binWidth = pitch - t;
-  if (Math.min(pegGap, binWidth) < 1.1 * d) {
+  if (!mismatched && Math.min(pegGap, binWidth) < 1.1 * d) {
     fail(
       `A ${d} mm ball needs at least ${(1.1 * d + Math.max(pegD, t)).toFixed(1)} mm of peg spacing to pass the pegs and drop into the bins.`,
       'pitch',
     );
-  } else if (o.pitch > 0 && binWidth > BIN.max * d) {
-    issues.push({ message: `Bins over ${BIN.max} balls wide let two balls wedge side by side.`, param: 'pitch' });
-  } else if (o.pitch > 0 && pegGap > GAP.max * d) {
-    issues.push({ message: `With gaps over ${GAP.max} balls wide, balls skip rows and the curve spreads.`, param: 'pitch' });
+  } else if (o.pitch > 0) {
+    // Chosen by hand: say which range it is outside, if any.
+    const balls = (v: number) => (v / d).toFixed(2);
+    if (binWidth > BIN.max * d) {
+      issues.push({ message: `Bins ${balls(binWidth)} balls wide, over ${BIN.max}, let two balls wedge side by side.`, param: 'pitch' });
+    } else if (binWidth < BIN.min * d) {
+      issues.push({ message: `Bins ${balls(binWidth)} balls wide, under ${BIN.min}, are tight enough to jam.`, param: 'pitch' });
+    }
+    if (pegGap > GAP.max * d) {
+      issues.push({ message: `Gaps ${balls(pegGap)} balls wide, over ${GAP.max}, let balls skip rows and spread the curve.`, param: 'pitch' });
+    } else if (pegGap < GAP.min * d) {
+      issues.push({ message: `Gaps ${balls(pegGap)} balls wide, under ${GAP.min}, are tight enough to jam.`, param: 'pitch' });
+    }
   }
   const depth = o.depth > 0 ? o.depth : 1.25 * d;
   if (depth < d + 0.2) fail(`The channel must be deeper than the ${d} mm balls.`, 'depth');
@@ -295,7 +318,7 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   // pass the last peg into the outside bin. Only one row long, it is no lane.
   const yStep = yLast + rowHeight;
   const xStep = hug(yStep);
-  if (width / 2 - (((bins - 2) / 2) * pitch + pegD / 2) < 1.1 * d) {
+  if (!fatal && width / 2 - (((bins - 2) / 2) * pitch + pegD / 2) < 1.1 * d) {
     fail('There is no room for a ball between the last peg and the side.', 'pitch');
   }
   // The hopper opens at the same slope until it has the area, or meets the
@@ -639,7 +662,8 @@ export class GaltonBoard extends Boxes {
 
   private describe(g: GaltonGeometry): void {
     const o = this.o;
-    const mm = (v: number) => String(Math.round(v * 10) / 10);
+    // Nudged, so 12.15 that is really 12.1499… still rounds up.
+    const mm = (v: number) => String(Math.round(v * 10 + 1e-6) / 10);
     const { x0, x1, y0, y1 } = g.panel;
     this.note(`${g.balls} balls. The board is ${mm(x1 - x0)} × ${mm(y1 - y0)} mm, with ${g.pegs.length + (g.antijam ? 1 : 0)} pegs and ${g.bins} bins.`, 'rows');
     if (o.frontCut === 'hand') {
