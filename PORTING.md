@@ -1122,31 +1122,65 @@ for the same font. A sans face is still written as plain `Arial`, so text
 drawn before this is exported unchanged.
 
 **Galton Board** (`generators/galtonboard.ts`) drops balls from a hopper
-through a triangle of pegs into bins. `galtonGeometry` works it all out in the
+through a lattice of pegs into bins. `galtonGeometry` works it all out in the
 board's own frame, and the drawing only follows it. The back panel carries
 everything: each wall is a strip with an `f` edge into `fingerHolesAt` slots,
 and the front is only bolted on, so it can be clear sheet of another
-thickness. The pegs are an equilateral lattice, pitch `max(peg, t) + 1.5 ×
-ball`, because one pitch spaces both the pegs and the dividers under the last
-row. The shoulders run parallel to the triangle, so turning a sealed board
-over funnels the balls back to the hopper. At the neck the shoulder and the
-hopper wall turn 60° away from the channel and their thicknesses would run
-into each other, so the hopper wall starts `t·sin 60°` up its line, where it
-just touches the shoulder's end. Bins are sized for the fullest bin's binomial
-mean plus two standard deviations, with the balls in a zigzag
-(`heightPerBall`). `reload: open` drops the lid, and makes the floor a gate
-resting on two ledges outside the bins. The stand's slot sets where the bolts
-may go. Each side bolt runs between two strips, the side wall (or, above the
-shoulder, a rail on its line) and a rim outside it, and each bolt at the neck
-between the slopes and a short post: without them the bolts
-would pull the panels together across the open channel and crack the front. The clear front is
-hand-cut by default, so not drawn: its size and holes are a note on
-`front_cut`. A wooden frame holds it down, its `windows` edged by the walls'
-faces, with `crossbars` each along a row of pegs. A curve on a hand-cut front
-warns and is left off. The neck's width and the fit of real balls have not been tried on a
-cut board. `test/galtonboard.test.ts` checks that a ball fits where it
-must and nowhere else, that walls touch without overlapping, the capacities,
-and the fingers against the slots.
+thickness.
+
+The pegs are an equilateral lattice. One pitch spaces both the pegs and the
+dividers under the last row, so it is chosen to keep the gap between pegs at
+1.2–1.7 balls (wider and balls skip rows) and the bins at 1.15–1.6 balls
+(wider and two wedge side by side). That is possible only for pegs within
+about half a ball of the sheet's thickness; outside that range it warns with a
+peg size that works, and keeps the bins from jamming. Square pegs are 1.4 × the
+sheet across, so thick sheet and small balls rule them out. These ranges and
+the shoulders' clearance come from a test cut with 4.8 mm MDF and 4.5 mm
+balls: its 4-ball neck jammed, its bins 1.94 balls wide jammed, and the balls
+took a lane wider than a ball between the outer pegs and the shoulders. The
+neck is 4.5 balls, with an anti-jam peg (`antijam`) a neck's width above it:
+in 2D silo experiments (Zuriguel et al., PRL 107, 278001, 2011) an obstacle
+over the outlet breaks up the arches that clog it. Its height is untested, so
+it is a parameter; each way past it is kept at least half the neck, and the
+hopper grows to hold it.
+
+The shoulders run parallel to the lattice, half a ball clear of the outer pegs
+(`HUG`), so there is no lane and a ball that reaches them bounces back.
+Turning a sealed board over still funnels the balls back to the hopper,
+through the gaps. The top row is as wide as it must be to span the neck
+(`topRow`), so there are `rows + topRow` bins. Beside the last row a
+horizontal `step` takes the wall out to the side, so a ball can pass the last
+peg into the outside bin; one row long, that is no lane. Where a wall turns
+60° away from the channel, at the neck and at the step, the next wall's
+thickness would run into its end, so it starts `t·sin 60°` along, where it just
+touches that end. The curve's spread adds where in the neck each ball
+started, taken as uniform across it, to the rows' turns; the fullest bin's
+share comes from that normal curve. Bins are sized for its mean count plus one
+(`snug`) or two (`roomy`) standard deviations, with the balls in a zigzag
+(`heightPerBall`). In simulated runs the fullest bin overflowed on about one
+run in five and a few in a hundred: the choices' help says so. `max_height`
+replaces the number of balls with the most that fit (`fitBalls`, a binary
+search over `galtonGeometry`).
+
+`reload: open` drops the lid, and makes the floor a gate resting on two ledges
+outside the bins. The stand's feet are a polygon (`stand.foot`) with the slot leaning
+back by `lean`, so the balls roll on the back panel rather than the clear
+front. The slot is placed so the board's weight sits over the middle of the
+feet, and the rails are set clear of the tilted board. The two feet are alike
+and are etched with which way is the front. The stand's slot sets where the bolts may go. Each side bolt
+runs between two strips, the side wall (or, above the step, a rail on its
+line) and a rim outside it, and each bolt at the neck between the slopes and a
+short post: without them the bolts would pull the panels together across the
+open channel and crack the front. The clear front is hand-cut by default, so
+not drawn: its size and holes are a note on `front_cut`. A wooden frame holds
+it down, its `windows` edged by the walls' faces, with `crossbars` each along a
+row of pegs. A curve on a hand-cut front warns and is left off.
+
+`test/galtonboard.test.ts` checks that a ball fits where it must and nowhere
+else, that the gaps and bins are in range and the suggested peg sizes work,
+that there is no lane down the shoulders, that walls touch without
+overlapping, the capacities, the bolts' support, the frame, and the fingers
+against the slots.
 
 ### Adding wedges or bolts to a generator
 

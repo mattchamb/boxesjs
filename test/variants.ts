@@ -25,6 +25,7 @@ export const VARIANTS: { id: string; name: string; values: ParamValues }[] = [
   { id: 'spiralchuck', name: 'clockwise, inside grip, no locks', values: { spin: 'cw', grip: 'inside', locks: 0 } },
   { id: 'spiralchuck', name: 'custom wheel, tall pins, M4', values: { wheel: 'custom', pin_spacing: 200, pin_height: 12, diameter: 300, bolt: 'M4', thickness: 4.8, grip_max: 180 } },
   { id: 'galtonboard', name: 'labelled', values: { labels: true } },
+  { id: 'galtonboard', name: '4.5 mm BBs in 4.8 mm MDF, 390 mm tall', values: { thickness: 4.8, ball_diameter: 4.5, peg_diameter: 5, rows: 9, max_height: 390 } },
   { id: 'galtonboard', name: 'poured in, gate and tray', values: { reload: 'open', curve: 'back' } },
   { id: 'galtonboard', name: 'laser-cut pegs, no stand', values: { peg_type: 'square', rows: 6, stand: false, curve: 'none', front_frame: false } },
   { id: 'galtonboard', name: 'marbles, 6 mm sheet, pegs through the front', values: { ball_diameter: 16, balls: 60, rows: 8, thickness: 6, peg_diameter: 6, peg_front: true, bolt: 'M4', front_cut: 'laser', front_thickness: 3, curve: 'front' } },

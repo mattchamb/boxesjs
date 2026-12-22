@@ -5,7 +5,7 @@
  * the balls, and the strips' fingers match the holes in the back.
  */
 import { describe, expect, it } from 'vitest';
-import { insideRing, polylines, ringsCross, type Pt } from '~/lib/geom/crossings';
+import { insideRing, polylines, ringCrossesItself, ringsCross, type Pt } from '~/lib/geom/crossings';
 import {
   binomial,
   galtonGeometry,
@@ -20,21 +20,24 @@ import { overlappingPairs } from './helpers/generators';
 
 const BASE: GaltonOptions = {
   reload: 'flip', ball: 6, balls: 100, rows: 12, pegKind: 'round', pegDiameter: 3, pegFit: 0, pegFront: false,
-  curve: 'back', stand: true, frontThickness: 1, frontCut: 'hand', frame: true, crossbars: 1, bolt: 'M3', neck: 4, pitch: 0, depth: 0, binHeight: 0,
+  curve: 'back', stand: true, lean: 10, frontThickness: 1, frontCut: 'hand', frame: true, crossbars: 1, bolt: 'M3', neck: 4.5, antijam: 1, binMargin: 2, pitch: 0, depth: 0, binHeight: 0,
 };
 const SETUPS: [string, Partial<GaltonOptions>, number][] = [
   ['defaults', {}, 3],
   ['poured in', { reload: 'open' }, 3],
   ['square pegs', { pegKind: 'square' }, 3],
   ['marbles in 6 mm', { ball: 16, balls: 60, rows: 8, pegDiameter: 6, bolt: 'M4' }, 6],
-  ['thin pegs, thick sheet', { pegDiameter: 2, balls: 50 }, 6],
-  ['thick pegs, thin sheet', { pegDiameter: 6 }, 2],
+  ['thin pegs, thick sheet', { pegDiameter: 4, balls: 50 }, 6],
+  ['thick pegs, thin sheet', { pegDiameter: 4 }, 2],
+  ['4.5 mm BBs, 4.8 mm MDF, 5 mm dowel', { ball: 4.5, pegDiameter: 5 }, 4.8],
   ['many balls', { balls: 1000 }, 3],
   ['few balls', { balls: 10 }, 3],
   ['few rows', { rows: 4 }, 3],
   ['many rows, BBs', { rows: 24, ball: 4.5, balls: 400 }, 3],
-  ['narrow neck', { neck: 2 }, 3],
-  ['wide neck', { neck: 7 }, 3],
+  ['narrowest neck without a warning', { neck: 3.5 }, 3],
+  ['no anti-jam peg, wide neck', { antijam: 0, neck: 6 }, 3],
+  ['snug bins', { binMargin: 1 }, 3],
+  ['wide neck', { neck: 11 }, 3],
 ];
 
 const seg = (p: readonly number[], a: readonly number[], b: readonly number[]) => {
@@ -68,23 +71,58 @@ describe.each(SETUPS)('%s', (_, o, t) => {
 
   it('can be drawn', () => expect(g.fatal).toBe(false));
 
-  it('lets a ball between any two pegs, and past the walls', () => {
+  it('draws with nothing to warn about', () => expect(g.issues).toEqual([]));
+
+  it('lets a ball between any two pegs, and keeps the gaps and bins in range', () => {
     const r = g.pegD / 2;
     g.pegs.forEach((p, i) => {
-      for (const q of g.pegs.slice(i + 1)) expect(Math.hypot(p[0] - q[0], p[1] - q[1]) - 2 * r).toBeGreaterThan(1.09 * d);
-      for (const w of bodies) {
-        if (w.name.startsWith('divider')) continue;
-        expect(toBody(p, w.q) - r, w.name).toBeGreaterThan(d);
-      }
+      for (const q of g.pegs.slice(i + 1)) expect(Math.hypot(p[0] - q[0], p[1] - q[1]) - 2 * r).toBeGreaterThan(1.19 * d);
     });
-    expect(g.binWidth).toBeGreaterThan(1.09 * d);
+    expect(g.pegGap / d).toBeGreaterThanOrEqual(1.2 - 1e-9);
+    expect(g.pegGap / d).toBeLessThanOrEqual(1.7 + 1e-9);
+    expect(g.binWidth / d).toBeGreaterThanOrEqual(1.15 - 1e-9);
+    expect(g.binWidth / d).toBeLessThanOrEqual(1.6 + 1e-9);
     expect(g.depth).toBeGreaterThan(d);
   });
 
+  it('leaves no lane down the shoulders', () => {
+    const shoulder = bodies.find((w) => w.name === 'right shoulder')!.q;
+    const rows = [...new Set(g.pegs.map((p) => p[1]))].sort((a, b) => b - a);
+    rows.forEach((y, k) => {
+      const outer = g.pegs.filter((p) => p[1] === y).reduce((a, p) => (p[0] > a[0] ? p : a));
+      const gap = toBody(outer, shoulder) - g.pegD / 2;
+      if (k < rows.length - 1) {
+        // Too close for a ball, but not so close as to pinch one.
+        expect(gap, `row ${k + 1}`).toBeLessThan(0.9 * d);
+        expect(gap, `row ${k + 1}`).toBeGreaterThan(0.3 * d);
+      } else {
+        // Beside the last row a ball can get by, into the outside bin.
+        const side = bodies.find((w) => w.name === 'right side')!.q;
+        expect(toBody(outer, side) - g.pegD / 2).toBeGreaterThan(1.09 * d);
+      }
+    });
+    for (const p of g.pegs) {
+      for (const w of bodies) {
+        if (w.name.startsWith('divider')) continue;
+        expect(toBody(p, w.q) - g.pegD / 2, w.name).toBeGreaterThan(0.3 * d);
+      }
+    }
+  });
+
+  it('spans the neck with the top row, a little below it', () => {
+    const top = g.pegs.filter((p) => p[1] === g.pegs[0]![1]);
+    expect(top).toHaveLength(g.topRow);
+    const span = top[top.length - 1]![0] - top[0]![0] + g.pegD + 2 * 0.5 * d;
+    expect(span).toBeGreaterThan(g.neck.width * 0.999);
+    expect(g.neck.y - top[0]![1]).toBeGreaterThanOrEqual(g.pegD / 2 + 0.5 * d - 1e-9);
+    expect(g.bins).toBe(opts.rows + g.topRow);
+  });
+
   it('stands a divider under each peg of the last row, too close for a ball', () => {
-    const last = g.pegs.slice(-opts.rows);
+    const last = g.pegs.filter((p) => p[1] === g.pegs[g.pegs.length - 1]![1]);
     const dividers = bodies.filter((w) => w.name.startsWith('divider'));
-    expect(dividers).toHaveLength(opts.rows);
+    expect(dividers).toHaveLength(g.bins - 1);
+    expect(last).toHaveLength(g.bins - 1);
     last.forEach((p, i) => {
       const xs = dividers[i]!.q.map((v) => v[0]);
       expect((Math.min(...xs) + Math.max(...xs)) / 2).toBeCloseTo(p[0], 9);
@@ -117,7 +155,28 @@ describe.each(SETUPS)('%s', (_, o, t) => {
 
   it('holds all the balls in the hopper, and the fullest bin', () => {
     expect(g.hopperArea).toBeGreaterThan((opts.balls * Math.PI * d * d) / 4 / 0.7);
-    expect(g.binHeight).toBeGreaterThan(opts.balls * Math.max(...binomial(opts.rows)) * g.perBall);
+    expect(g.binHeight).toBeGreaterThan(opts.balls * g.peak * g.perBall);
+    // The curve is a little wider than the rows alone make it, so its fullest
+    // bin holds a little less than theirs.
+    expect(g.peak).toBeLessThan(Math.max(...binomial(opts.rows)));
+    expect(g.peak).toBeGreaterThan(0.7 * Math.max(...binomial(opts.rows)));
+  });
+
+  it('makes the hopper tall enough for the anti-jam peg', () => {
+    const high = galtonGeometry({ ...opts, antijam: 4 }, t);
+    expect(high.issues).toEqual([]);
+    expect(high.top - high.antijam![1]).toBeGreaterThanOrEqual(high.pegD / 2 + d);
+  });
+
+  it('puts the anti-jam peg over the neck, with room each side to pass', () => {
+    if (!opts.antijam) return expect(g.antijam).toBeNull();
+    const [x, y] = g.antijam!;
+    expect(x).toBe(0);
+    expect(y - g.neck.y).toBeCloseTo(opts.antijam * g.neck.width, 9);
+    for (const w of bodies.filter((b) => b.name.endsWith('hopper wall'))) {
+      expect(toBody(g.antijam!, w.q) - g.pegD / 2, w.name).toBeGreaterThanOrEqual(g.neck.width / 2 - 1e-9);
+    }
+    expect(y).toBeLessThan(g.top - g.pegD / 2 - d);
   });
 
   it('keeps the bolts clear of the walls, the pegs and the stand', () => {
@@ -208,7 +267,7 @@ describe.each(DRAWN)('the cut parts: %s', (_, v) => {
       const all = ring.map((p) => p[0]);
       expect(Math.max(...all) - Math.min(...all)).toBeCloseTo(wallLength(w), 2);
     }
-    expect(rings(part('back'), 'inner')).toHaveLength(fingers + g.pegs.length + g.bolts.length);
+    expect(rings(part('back'), 'inner')).toHaveLength(fingers + g.pegs.length + (g.antijam ? 1 : 0) + g.bolts.length);
   });
 });
 
@@ -243,6 +302,103 @@ describe.each(SETUPS)('the frame: %s', (_, o, t) => {
   });
 });
 
+describe.each([
+  ['upright', { lean: 0 }],
+  ['leaning back', {}],
+  ['leaning far back', { lean: 20 }],
+  ['leaning back, poured in', { reload: 'open' }],
+  ['leaning back, marbles', { ball: 16, balls: 60, rows: 8, pegDiameter: 6 }],
+] as [string, Partial<GaltonOptions>][])('the stand, %s', (_, o) => {
+  const opts = { ...BASE, ...o };
+  const t = opts.ball > 10 ? 6 : 3;
+  const g = galtonGeometry(opts, t);
+  const st = g.stand;
+  type P = readonly [number, number];
+  const quad = (a: P, b: P, c: P, d: P) => [a, b, c, d] as const;
+  // The board in a foot: as thick as the slot, as tall as the panels.
+  const tall = g.panel.y1 - g.panel.y0;
+  const { front, back, up } = st.seat;
+  const board = quad(front, back, [back[0] + tall * up[0], back[1] + tall * up[1]], [front[0] + tall * up[0], front[1] + tall * up[1]]);
+  const column = (r: { x: number; y0: number; length: number }) =>
+    quad([r.x - t / 2, r.y0], [r.x + t / 2, r.y0], [r.x + t / 2, r.y0 + r.length], [r.x - t / 2, r.y0 + r.length]);
+
+  it('leans the slot back by the angle asked, as wide as the board is thick', () => {
+    const angle = Math.atan2(up[0], up[1]) / (Math.PI / 180);
+    expect(angle).toBeCloseTo(opts.lean, 9);
+    expect(Math.hypot(back[0] - front[0], back[1] - front[1])).toBeCloseTo(st.slotWidth, 9);
+    // Leaning back, the back is towards larger x.
+    if (opts.lean > 0) expect(up[0]).toBeGreaterThan(0);
+  });
+
+  it('keeps the rails clear of the board, and inside the foot', () => {
+    for (const rail of [st.backRail, st.frontRail]) {
+      if (!rail) continue;
+      expect(overlap(column(rail) as Quad, board as Quad)).toBeLessThan(0);
+      for (const [x, y] of column(rail)) expect(insideRing([x, y], st.foot.map(([a, b]): Pt => [a, b]))).toBe(true);
+    }
+    expect(st.backRail.x).toBeGreaterThan(Math.max(...board.slice(0, 2).map((p) => p[0])));
+    // In front of the board and below its bottom, so it does not hide the bins.
+    expect(!st.frontRail || st.frontRail.y0 + st.frontRail.length < front[1]).toBe(true);
+  });
+
+  it('stands the board with its weight over the middle of the feet', () => {
+    const middle = [(front[0] + back[0]) / 2 + (tall / 2) * up[0], 0];
+    expect(middle[0]! / st.footDepth).toBeCloseTo(0.5, 9);
+    expect(ringCrossesItself(st.foot.map(([a, b]): Pt => [a, b]))).toBe(false);
+  });
+
+  it('leaves the board resting on the slot, with the tray clear below', () => {
+    expect(Math.min(front[1], back[1])).toBeGreaterThan(st.tray ? st.tray.h + t : 0);
+  });
+});
+
+describe('fitting a height', () => {
+  const fit = (v: ParamValues) => draw({ thickness: 4.8, ball_diameter: 4.5, peg_diameter: 5, rows: 9, max_height: 390, ...v });
+  const sizes = (v: ParamValues) => {
+    const d = fit(v);
+    const back = d.parts.find((p) => p.name === 'back')!;
+    return { note: d.notes?.find((n) => n.param === 'max_height')?.message ?? '', height: back.bbox.height };
+  };
+
+  it('fits the most balls that keep the board within it', () => {
+    const { note, height } = sizes({});
+    const balls = Number(note.match(/^(\d+) balls fit/)![1]);
+    expect(height).toBeLessThanOrEqual(390);
+    const opts = { ...BASE, ball: 4.5, pegDiameter: 5, rows: 9 };
+    const tall = (n: number) => {
+      const g = galtonGeometry({ ...opts, balls: n }, 4.8);
+      return g.panel.y1 - g.panel.y0;
+    };
+    expect(tall(balls)).toBeLessThanOrEqual(390);
+    expect(tall(balls + 1)).toBeGreaterThan(390);
+    expect(balls).toBeGreaterThan(170);
+  });
+
+  it('fits more with snug bins, and ignores the number of balls', () => {
+    const count = (v: ParamValues) => Number(sizes(v).note.match(/^(\d+)/)![1]);
+    expect(count({ bin_margin: 'snug' })).toBeGreaterThan(count({}) + 10);
+    expect(count({ balls: 20 })).toBe(count({}));
+  });
+});
+
+describe('pegs that cannot suit the sheet and balls', () => {
+  it('warns about square pegs in thick sheet with small balls, as tested', () => {
+    const g = galtonGeometry({ ...BASE, ball: 4.5, pegKind: 'square' }, 4.8);
+    expect(g.issues.map((i) => i.param)).toEqual(['peg_type']);
+    expect(g.issues[0]!.message).toMatch(/round pegs 2\.3 to 6\.6 mm/);
+    // And still keeps the bins from jamming.
+    expect(g.binWidth / 4.5).toBeLessThanOrEqual(1.6 + 1e-9);
+  });
+
+  it('suggests a round peg size that works', () => {
+    const g = galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 8 }, 4.8);
+    const [from, to] = g.issues[0]!.message.match(/([\d.]+) to ([\d.]+) mm/)!.slice(1).map(Number);
+    for (const peg of [from! + 0.05, (from! + to!) / 2, to! - 0.05]) {
+      expect(galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: peg }, 4.8).issues).toEqual([]);
+    }
+  });
+});
+
 describe('options', () => {
   it('draws the clear front only for the laser, and the frame when asked', () => {
     const panels = (v: ParamValues) => draw(v).parts.map((p) => p.name).filter((n) => ['back', 'front', 'frame'].includes(n));
@@ -264,13 +420,13 @@ describe('options', () => {
 
   it('drills the pegs through the front only when the laser does it', () => {
     const holes = (v: ParamValues) => rings(draw({ peg_front: true, ...v }).parts.find((p) => p.name === 'front')!, 'inner').length;
-    expect(holes({ front_cut: 'laser' }) - holes({ front_cut: 'laser', peg_front: false })).toBe(78);
+    expect(holes({ front_cut: 'laser' }) - holes({ front_cut: 'laser', peg_front: false })).toBe(galtonGeometry(BASE, 3).pegs.length + 1);
     expect(galtonGeometry({ ...BASE, pegFront: true }, 3).pegLength).toBe(galtonGeometry(BASE, 3).pegLength);
   });
 
   it('cuts one square peg for each hole, and none for round ones', () => {
     const pegs = (v: ParamValues) => draw(v).parts.filter((p) => /^peg \d/.test(p.name)).length;
-    expect(pegs({ peg_type: 'square', rows: 6 })).toBe(21);
+    expect(pegs({ peg_type: 'square', rows: 6 })).toBe(galtonGeometry({ ...BASE, pegKind: 'square', rows: 6 }, 3).pegs.length + 1);
     expect(pegs({})).toBe(0);
   });
 
@@ -282,8 +438,11 @@ describe('options', () => {
     expect(draw({ curve: 'front' }).warnings.map((w) => w.param)).toEqual(['curve']);
     expect(engraved({ curve: 'none' })).toEqual([]);
     const g = galtonGeometry(BASE, 3);
-    const top = Math.max(...idealCurve(g, 12, 100).map((p) => p[1]));
-    expect(top / (100 * binomial(12)[6]! * g.perBall)).toBeCloseTo(1, 1);
+    const top = Math.max(...idealCurve(g).map((p) => p[1]));
+    expect(top / ((100 * g.perBall) / (g.spread * Math.sqrt(2 * Math.PI)))).toBeCloseTo(1, 3);
+    // Wider than the rows alone spread it, for where in the neck each ball started.
+    expect(g.spread).toBeGreaterThan(Math.sqrt(12) / 2);
+    expect(g.spread).toBeLessThan(1.2 * (Math.sqrt(12) / 2));
   });
 
   it('has a gate and tray only when poured in', () => {
@@ -302,8 +461,13 @@ describe('options', () => {
     expect(on({ depth: 5 })).toContain('depth');
     expect(on({ depth: 11 })).toContain('depth');
     expect(on({ bin_height: 50 })).toContain('bin_height');
-    expect(on({ neck: 2 })).toContain('neck');
-    expect(on({ rows: 2, neck: 10 })).toContain('neck');
+    expect(on({ neck: 3 })).toContain('neck');
+    expect(on({ neck: 4, antijam: 0 })).toContain('neck');
+    expect(on({ neck: 4 })).not.toContain('neck');
+    expect(on({ antijam: 0.05 })).toContain('antijam');
+    expect(on({ max_height: 100 })).toContain('max_height');
+    expect(on({ pitch: 15 })).toContain('pitch');
+    expect(on({ pitch: 13.5, peg_diameter: 4.5 })).toContain('pitch');
     expect(on({ front_frame: false, front_thickness: 0.5 })).toContain('front_thickness');
     expect(on({ crossbars: 4, rows: 4 })).toContain('crossbars');
     expect(on({ ball_diameter: 40, balls: 2000 })).toContain('balls');
