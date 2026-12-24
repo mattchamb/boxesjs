@@ -533,6 +533,7 @@ export function realise(drawing: Drawing, o: PackOptions, arrangement: Arrangeme
       ) as Drawing['stats']['lengthByLayer'],
     },
     warnings,
+    ...(drawing.notes ? { notes: drawing.notes } : {}),
     ...(drawing.charts ? { charts: drawing.charts } : {}),
     sheets,
   };
