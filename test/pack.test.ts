@@ -256,7 +256,7 @@ describe('packDrawing', () => {
   it('keeps what the generator noted, such as how long to cut the pegs', () => {
     const v = decodeParams('galtonboard', 'max_height=390&peg_diameter=4&bolt=M4&burn=0.09');
     const plain = buildDrawing('galtonboard', v);
-    expect(plain.notes?.find((n) => n.param === 'peg_diameter')?.message).toBe('103 pegs, each 10.2 mm long.');
+    expect(plain.notes?.find((n) => n.param === 'peg_diameter')?.message).toBe('163 pegs, each 10.2 mm long.');
     expect(buildDrawing('galtonboard', { ...v, pack: true }).notes).toEqual(plain.notes);
   });
 

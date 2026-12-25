@@ -13,9 +13,11 @@
  *   bolts' load and holds down sheet thin enough to cut by hand. Few lasers
  *   in a hobby workshop cut clear plastic, so by default the front is only
  *   described, not drawn.
- * - The walls follow the triangle of pegs up to a neck, and open out again
- *   above it into the hopper. The slopes outside the triangle are what lets a
- *   sealed board reload: upside down, they funnel the balls back.
+ * - The pegs fill a trapeze wider than the neck the balls fall from, so on a
+ *   run they do not reach the walls. The walls follow it up, a clear lane
+ *   outside the pegs, then a roof leads in to the neck, and above that they
+ *   open out into the hopper. The slopes are what lets a sealed board reload:
+ *   upside down, they funnel the balls back, along that lane.
  *
  * `galtonGeometry` works in the board's own frame: x = 0 on the centre line,
  * y = 0 on the floor of the bins, y up. Rows and slopes are those of an
@@ -56,6 +58,8 @@ export interface GaltonOptions {
   bolt: BoltSize;
   /** Neck width, in balls. */
   neck: number;
+  /** Pegs in the top row beyond those that span the neck, on each side. */
+  spare: number;
   /** A peg in the hopper, this many neck widths above it, to break up jams; 0 for none. */
   antijam: number;
   /** Size the bins for one or two standard deviations over the fullest bin's mean. */
@@ -82,8 +86,18 @@ const GAP = { min: 1.2, ideal: 1.5, max: 1.7 };
 const BIN = { min: 1.15, max: 1.6 };
 /** How far inside those ranges the automatic pitch keeps, in balls. */
 const SLACK = 0.05;
-/** Clearance between the outer pegs and the shoulders, in balls: less than one, so no ball gets by. */
-const HUG = 0.5;
+/**
+ * Clearance between the outer pegs and the walls round them, in balls. It must
+ * let a ball by: turned over to reload, balls land on the shoulders, and any
+ * peg closer than a ball would hold them there.
+ */
+const LANE = 1.5;
+/**
+ * Slope of the roof from the shoulders in to the neck. Steep enough for balls
+ * to roll down it when the board is turned over, but no more: the steeper it
+ * is, the further they fall from the neck to the first pegs.
+ */
+const ROOF = 35 * RAD;
 /** Clearance above and below the open board's gate. */
 const GATE_PLAY = 0.5;
 
@@ -266,10 +280,6 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   }
   const rowHeight = pitch * SIN60;
 
-  // The shoulders run along the outer pegs, closer than a ball, so there is no
-  // lane down the side: a ball that reaches them is bounced back in. The top
-  // row is as wide as it must be to span the neck above it, a little higher
-  // than its pegs.
   const neckWidth = Math.max(o.neck * d, 1.1 * d);
   // With a peg above it to break up the arches that jam it, a neck can be
   // narrower: in experiments such an obstacle cuts jamming many times over.
@@ -277,9 +287,10 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   if (o.neck < jams) {
     issues.push({ message: `A neck under about ${jams} balls wide is likely to jam${o.antijam > 0 ? '' : ', unless there is an anti-jam peg above it'}.`, param: 'neck' });
   }
-  const out = (pegD / 2 + HUG * d) / SIN60;
-  const drop = pegD / 2 + 0.5 * d;
-  const topRow = Math.max(1, Math.ceil(1 + (2 * (neckWidth / 2 + drop / TAN60 - out)) / pitch));
+  // The outer pegs move out by half a pitch a row, as fast as a ball can turn
+  // that way, so spare pegs beyond the neck keep the balls off the walls.
+  const spare = Math.max(0, Math.round(o.spare));
+  const topRow = Math.ceil(1 + neckWidth / pitch - 1e-9) + 2 * spare;
   const bins = rows + topRow;
   const width = bins * pitch - t;
 
@@ -303,21 +314,26 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
     });
   }
 
-  // Each divider stands under a peg of the last row, too close for a ball to
-  // get between them.
-  const yLast = binHeight + pegD / 2 + 0.4 * d;
+  // Each divider stands under a peg of the last row, with an empty row between
+  // them: any closer and balls jam between the pegs and the dividers' tops.
+  const yLast = binHeight + pegD / 2 + 0.4 * d + rowHeight;
   const yFirst = yLast + (rows - 1) * rowHeight;
   const pegs: Pt[] = [];
   for (let r = 0; r < rows; r++) {
     const n = topRow + r;
     for (let i = 0; i < n; i++) pegs.push([(i - (n - 1) / 2) * pitch, yFirst - r * rowHeight]);
   }
-  const hug = (y: number) => ((topRow - 1) / 2) * pitch + out + (yFirst - y) / TAN60;
-  const yNeck = yFirst + (hug(yFirst) - neckWidth / 2) * TAN60;
-  // Beside the last row the shoulder steps out to the side wall, so a ball can
-  // pass the last peg into the outside bin. Only one row long, it is no lane.
-  const yStep = yLast + rowHeight;
-  const xStep = hug(yStep);
+  // The shoulder and the roof both pass this far from the top row's outer peg,
+  // which is at xOuter. They meet at (xRoof, yRoof).
+  const clearance = pegD / 2 + LANE * d;
+  const xOuter = ((topRow - 1) / 2) * pitch;
+  const yNeck = yFirst + clearance / Math.cos(ROOF) + (xOuter - neckWidth / 2) * Math.tan(ROOF);
+  const out = clearance / SIN60;
+  const past = (out - clearance / (TAN60 * Math.cos(ROOF))) / (1 - Math.tan(ROOF) / TAN60);
+  const xRoof = xOuter + past;
+  const yRoof = yFirst + (out - past) * TAN60;
+  // Where the shoulder meets the side wall, near the last row.
+  const ySide = yFirst - (width / 2 - xOuter - out) * TAN60;
   if (!fatal && width / 2 - (((bins - 2) / 2) * pitch + pegD / 2) < 1.1 * d) {
     fail('There is no room for a ball between the last peg and the side.', 'pitch');
   }
@@ -355,12 +371,12 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   for (const [sx, where] of [[-1, 'left'], [1, 'right']] as const) {
     const pair = (name: string, a: Pt, to: Pt) =>
       walls.push({ name: `${where} ${name}`, a: [sx * a[0], a[1]], b: [sx * to[0], to[1]], side: sx === 1 ? -1 : 1 });
-    // Where a wall turns 60° away from the channel, the next one's thickness
-    // would run into its end: the next starts where it just clears it.
-    const cut = t * SIN60;
-    pair('side', [width / 2, 0], [width / 2, yStep]);
-    pair('step', [width / 2 + t, yStep], [xStep + cut, yStep]);
-    pair('shoulder', [xStep, yStep], [neckWidth / 2, yNeck]);
+    pair('side', [width / 2, 0], [width / 2, ySide]);
+    pair('shoulder', [width / 2, ySide], [xRoof, yRoof]);
+    pair('roof', [xRoof, yRoof], [neckWidth / 2, yNeck]);
+    // At the neck the walls turn away from the channel, so the hopper wall's
+    // thickness would run into the roof's end: start it where it just clears.
+    const cut = t * Math.sin(60 * RAD + ROOF);
     pair('hopper wall', [neckWidth / 2 + cut / 2, yNeck + cut * SIN60], [xFlare, yNeck + flare]);
     if (straight > 0) pair('upper side', [width / 2, yNeck + flare], [width / 2, top]);
   }
@@ -378,8 +394,8 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   const xBolt = width / 2 + t + channel / 2;
   const xRim = width / 2 + t + channel;
   const half = xRim + t + web;
-  // Above the step; the hopper's thickness reaches the line 2t short of its face.
-  const rail0 = yStep + t;
+  // The shoulder's and the hopper's thickness each reach the line 2t past their faces.
+  const rail0 = ySide + 2 * t;
   const rail1 = Math.min(top, yNeck + flareMax - 2 * t);
   for (const [sx, where] of [[-1, 'left'], [1, 'right']] as const) {
     const side = sx === 1 ? -1 : 1;
@@ -428,14 +444,18 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   }
   // And a pair in the waist, where the panels would otherwise be held only at
   // their edges, when there is room between the slopes and the flange.
-  const waist = neckWidth / 2 + (t + bolt.d / 2 + 3) / SIN60;
+  // The bolt sits as far from the roof as from the hopper wall.
+  const reach = (t + bolt.d / 2 + 3) / Math.sin(60 * RAD + ROOF);
+  const waist = neckWidth / 2 + reach * (Math.cos(ROOF) + 0.5);
+  const yWaist = yNeck + reach * (SIN60 - Math.sin(ROOF));
   // The slopes are close by on the neck's side; a post closes the triangle.
   const xPost = waist + channel / 2;
-  const post = Math.min(30, 2 * ((xPost - neckWidth / 2) * TAN60 - 2 * t) - 2);
-  if (xPost + t + 2 < width / 2 && post > 3 * t) {
+  const post0 = Math.max(yWaist - 15, yNeck - (xPost - neckWidth / 2) * Math.tan(ROOF) + t / Math.cos(ROOF) + 1);
+  const post1 = Math.min(yWaist + 15, yNeck + (xPost - neckWidth / 2) * TAN60 - 2 * t - 1);
+  if (xPost + t + 2 < width / 2 && post1 - post0 > 3 * t) {
     for (const [sx, where] of [[-1, 'left'], [1, 'right']] as const) {
-      bolts.push([sx * waist, yNeck]);
-      walls.push({ name: `${where} post`, a: [sx * xPost, yNeck - post / 2], b: [sx * xPost, yNeck + post / 2], side: sx === 1 ? -1 : 1 });
+      bolts.push([sx * waist, yWaist]);
+      walls.push({ name: `${where} post`, a: [sx * xPost, post0], b: [sx * xPost, post1], side: sx === 1 ? -1 : 1 });
     }
   }
 
@@ -450,12 +470,10 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
     if (bars < wanted) {
       issues.push({ message: `There is only room for ${bars} across the pegs.`, param: 'crossbars' });
     }
-    const face: Pt[] = [[width / 2, 0], [width / 2, yStep], [xStep, yStep], [neckWidth / 2, yNeck], [xFlare, yNeck + flare]];
+    const face: Pt[] = [[width / 2, 0], [width / 2, ySide], [xRoof, yRoof], [neckWidth / 2, yNeck], [xFlare, yNeck + flare]];
     if (straight > 0) face.push([width / 2, top]);
     const at = (y: number): number => {
       const i = Math.max(1, face.findIndex((p) => p[1] >= y));
-      // A level run has the same height at both ends: take its outer one.
-      if (face[i]![1] === face[i - 1]![1]) return face[i - 1]![0];
       const [a, c] = [face[i - 1]!, face[i]!];
       return a[0] + ((c[0] - a[0]) * (y - a[1])) / (c[1] - a[1]);
     };
@@ -738,11 +756,12 @@ export class GaltonBoard extends Boxes {
     });
   }
 
+  /** The area under the curve, down to the floor: closed, so it can be engraved as a fill. */
   private curve(g: GaltonGeometry): void {
     const pts = idealCurve(g);
-    this.withHoleColor(ETCHING, () => {
-      pts.forEach(([x, y], i) => (i === 0 ? this.ctx.moveTo(x, y) : this.ctx.lineTo(x, y)));
-    });
+    const ring: Pt[] = [[pts[0]![0], 0], ...pts, [pts[pts.length - 1]![0], 0]];
+    // No kerf: it is a mark, not a cut.
+    this.withHoleColor(ETCHING, () => this.drawPoints(ring.map(([x, y]): [number, number] => [x, y]), 0));
   }
 
   /** A strip that slides between the panels, with a tab too wide to follow. */
@@ -854,13 +873,14 @@ export const galtonBoard: GeneratorDef = {
         { value: 'snug', label: 'Snug', help: 'Shorter, for more balls in the same height. In simulated runs the fullest bin overflowed on about one run in five, piling balls up into the last pegs.' },
       ],
     },
-    { key: 'rows', kind: 'number', label: 'Rows of pegs', default: 12, min: 2, max: 40, step: 1, integer: true, group: 'dimensions', help: 'Each row is one left-or-right turn. The top row is wide enough to span the neck, so there are a few more bins than rows.' },
+    { key: 'rows', kind: 'number', label: 'Rows of pegs', default: 12, min: 2, max: 40, step: 1, integer: true, group: 'dimensions', help: 'Each row is one left-or-right turn. The top row is wider than the neck, so there are more bins than rows.' },
     {
       key: 'curve',
       kind: 'enum',
       label: 'Engrave ideal curve',
       default: 'back',
       group: 'dimensions',
+      help: 'A closed shape, from the curve down to the floor of the bins. Set the engrave layer to Fill in LightBurn to shade it, or leave it as a line for the outline.',
       choices: [
         { value: 'back', label: 'On the back', help: 'Inside, behind the balls.' },
         { value: 'front', label: 'On the front', help: 'Needs a front cut on the laser.' },
@@ -908,6 +928,7 @@ export const galtonBoard: GeneratorDef = {
       ],
     },
     { key: 'neck', kind: 'number', label: 'Neck width', unit: '× ball', default: 4.5, min: 1.5, max: 12, step: 0.1, group: 'advanced', help: 'Narrower jams more. Wider widens the curve a little, and makes the top row of pegs, and so the board, wider.' },
+    { key: 'spare_pegs', kind: 'number', label: 'Spare pegs each side', default: 2, min: 1, max: 6, step: 1, integer: true, group: 'advanced', help: 'Pegs in the top row beyond the neck, to keep the balls away from the walls. Each adds two bins to the width.' },
     { key: 'antijam', kind: 'number', label: 'Anti-jam peg height', unit: '× neck', default: 1, min: 0, max: 4, step: 0.1, group: 'advanced', help: 'A peg this far above the neck breaks up the arches of balls that jam it. If balls still stick, try it higher or lower. 0 for none.' },
     { key: 'pitch', kind: 'length', label: 'Peg spacing', unit: 'mm', default: 0, min: 0, max: 100, step: 0.1, group: 'advanced', help: 'Centre to centre, and so the bins too. 0 picks one that suits the pegs, the dividers and the balls.' },
     { key: 'depth', kind: 'length', label: 'Channel depth', unit: 'mm', default: 0, min: 0, max: 60, step: 0.1, group: 'advanced', help: 'Between the panels. 0 for 1¼ balls, which keeps them in one layer.' },
@@ -934,6 +955,7 @@ export const galtonBoard: GeneratorDef = {
         crossbars: n(v, 'crossbars', 1),
         bolt: pick(s(v, 'bolt'), ['M3', 'M4']),
         neck: n(v, 'neck', 4.5),
+        spare: n(v, 'spare_pegs', 2),
         antijam: n(v, 'antijam', 1),
         binMargin: s(v, 'bin_margin', 'roomy') === 'snug' ? 1 : 2,
         pitch: n(v, 'pitch', 0),

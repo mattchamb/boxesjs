@@ -1137,26 +1137,33 @@ only for pegs within about half a ball of the sheet's thickness. Outside it
 nothing is drawn, with one message giving a range of peg sizes that work,
 rounded inwards; a spacing that fits only without the slack draws with a
 warning. A pitch chosen by hand warns for each range it is outside. Square pegs are 1.4 × the
-sheet across, so thick sheet and small balls rule them out. These ranges and
-the shoulders' clearance come from a test cut with 4.8 mm MDF and 4.5 mm
-balls: its 4-ball neck jammed, its bins 1.94 balls wide jammed, and the balls
-took a lane wider than a ball between the outer pegs and the shoulders. The
+sheet across, so thick sheet and small balls rule them out. These ranges come
+from a test cut with 4.8 mm MDF and 4.5 mm balls: its 4-ball neck jammed, and
+its bins 1.94 balls wide jammed. The
 neck is 4.5 balls, with an anti-jam peg (`antijam`) a neck's width above it:
 in 2D silo experiments (Zuriguel et al., PRL 107, 278001, 2011) an obstacle
 over the outlet breaks up the arches that clog it. Its height is untested, so
 it is a parameter; each way past it is kept at least half the neck, and the
 hopper grows to hold it.
 
-The shoulders run parallel to the lattice, half a ball clear of the outer pegs
-(`HUG`), so there is no lane and a ball that reaches them bounces back.
-Turning a sealed board over still funnels the balls back to the hopper,
-through the gaps. The top row is as wide as it must be to span the neck
-(`topRow`), so there are `rows + topRow` bins. Beside the last row a
-horizontal `step` takes the wall out to the side, so a ball can pass the last
-peg into the outside bin; one row long, that is no lane. Where a wall turns
-60° away from the channel, at the neck and at the step, the next wall's
-thickness would run into its end, so it starts `t·sin 60°` along, where it just
-touches that end. The curve's spread adds where in the neck each ball
+The pegs fill a trapeze wider than the neck: the top row spans it, plus
+`spare_pegs` (2) each side. The outer pegs move out half a pitch a row, as fast
+as a ball can turn that way, so balls seldom reach the walls on a run. The
+first test cut had a lane down the shoulders that balls ran along; the second
+closed it to half a ball, and balls lodged between the outer pegs and the
+wall. Turned over, a ball on the shoulder is held there by the next peg, since
+that peg's centre is further from the wall than the ball's. So with the spare
+pegs to keep balls away on a run, the lane is open again (`LANE`, 1.5 balls),
+for balls to roll down on a reload. Never put a peg closer than a ball to a
+wall round the lattice. In a rough one-ball-at-a-time simulation of a 9-row board, the
+half-ball gap trapped two thirds of the balls on a reload, and this layout none.
+A `roof` at 35° leads from the shoulders in to the neck: steep enough to roll
+down when turned over, and no steeper, since its rise is how far balls fall
+to the first pegs, and a longer fall spreads the curve. There are `rows + topRow`
+bins. An empty row separates the last pegs from the dividers' tops, where
+balls jammed when they were 0.4 balls apart. At the neck the walls turn away
+from the channel and the hopper wall's thickness would run into the roof's
+end, so it starts just far enough along to touch that end. The curve's spread adds where in the neck each ball
 started, taken as uniform across it, to the rows' turns; the fullest bin's
 share comes from that normal curve. Bins are sized for its mean count plus one
 (`snug`) or two (`roomy`) standard deviations, with the balls in a zigzag
@@ -1171,17 +1178,20 @@ back by `lean`, so the balls roll on the back panel rather than the clear
 front. The slot is placed so the board's weight sits over the middle of the
 feet, and the rails are set clear of the tilted board. The two feet are alike
 and are etched with which way is the front. The stand's slot sets where the bolts may go. Each side bolt
-runs between two strips, the side wall (or, above the step, a rail on its
+runs between two strips, the side wall (or, above the shoulder, a rail on its
 line) and a rim outside it, and each bolt at the neck between the slopes and a
 short post: without them the bolts would pull the panels together across the
 open channel and crack the front. The clear front is hand-cut by default, so
 not drawn: its size and holes are a note on `front_cut`. A wooden frame holds
 it down, its `windows` edged by the walls' faces, with `crossbars` each along a
 row of pegs. A curve on a hand-cut front warns and is left off.
+The curve is a closed shape down to the floor of the bins, so that LightBurn can
+fill it; the `.lbrn2` still writes the engrave layer as a line, since other
+generators' engraving is open lines.
 
 `test/galtonboard.test.ts` checks that a ball fits where it must and nowhere
 else, that the gaps and bins are in range and the suggested peg sizes work,
-that there is no lane down the shoulders, that walls touch without
+that a ball can pass between every peg and wall, that walls touch without
 overlapping, the capacities, the bolts' support, the frame, and the fingers
 against the slots.
 
