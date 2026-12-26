@@ -32,6 +32,16 @@ export interface GeneratorMeta {
   thumbnail?: ParamValues;
 }
 
+/** One of the materials of a design that mixes them: gets a preset of its own in the panel. */
+export interface StockSpec {
+  /** As passed to `Boxes.useStock`. */
+  id: string;
+  label: string;
+  /** Keys of the parameters its preset sets. The preset is shown above the thickness. */
+  thickness: string;
+  kerf: string;
+}
+
 export interface GeneratorDef {
   meta: GeneratorMeta;
   /** Generator-specific parameters; the common ones are appended by the registry. */
@@ -43,6 +53,13 @@ export interface GeneratorDef {
    * The user can still change these; only the starting value moves.
    */
   paramDefaults?: Record<string, ParamValue>;
+  /** Shared parameters that do nothing for this design, kept out of the panel. */
+  hide?: string[];
+  /**
+   * The materials, for a design that mixes them. They replace the page's one
+   * preset, with its shared `thickness` and `burn`.
+   */
+  stocks?: StockSpec[];
   create(values: ParamValues, config: BoxesConfig): Boxes;
 }
 

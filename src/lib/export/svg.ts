@@ -8,7 +8,7 @@
  * this purpose — but the `inkscape:label` layer names are kept, so the
  * namespace they need is declared on the root element.
  */
-import { LAYERS, LAYER_INFO, SHEET_OUTLINE, rgbToCSS, type Layer } from '../geom/colors';
+import { LAYERS, LAYER_INFO, SHEET_OUTLINE, rgbToCSS, stockLayerColour, type Layer } from '../geom/colors';
 import { fontFace } from '../geom/fonts';
 import type { Drawing } from '../render';
 
@@ -78,34 +78,41 @@ export function toSVG(drawing: Drawing, options: SVGOptions = {}): string {
     out.push('</g>');
   }
 
-  for (const layer of active) {
-    const info = LAYER_INFO[layer];
-    const d = drawing.layers[layer];
-    const texts = drawing.parts.flatMap((p) => p.texts.filter((t) => t.layer === layer));
-    if (!d && texts.length === 0) continue;
+  // Each material gets layers, and so colours, of its own.
+  (drawing.stocks ?? [undefined]).forEach((stock, k) => {
+    for (const layer of active) {
+      const info = LAYER_INFO[layer];
+      const parts = stock ? drawing.parts.filter((p) => p.stock === stock.id) : drawing.parts;
+      const d = stock
+        ? parts.flatMap((p) => p.paths.filter((x) => x.layer === layer).map((x) => x.d)).join(' ')
+        : drawing.layers[layer];
+      const texts = parts.flatMap((p) => p.texts.filter((t) => t.layer === layer));
+      const colour = stockLayerColour(layer, k);
+      if (!d && texts.length === 0) continue;
 
-    out.push(
-      `<g id="${info.id}" inkscape:label="${esc(info.name)}" ` +
-        `fill="none" stroke="${rgbToCSS(info.rgb)}" stroke-width="${strokeWidth}" ` +
-        `stroke-linecap="round" stroke-linejoin="round">`,
-    );
-    if (d) out.push(`<path d="${d}"/>`);
-
-    for (const t of texts) {
-      const m = t.matrix.toSVGMatrix().map(fmt).join(' ');
-      const anchor = t.params.align === 'middle' ? 'middle' : t.params.align === 'end' ? 'end' : 'start';
-      const face = fontFace(t.params);
       out.push(
-        `<text transform="matrix(${m})" font-size="${fmt(t.params.fs)}" ` +
-          `font-family="${esc(face.css)}" ` +
-          (face.bold ? 'font-weight="bold" ' : '') +
-          (face.italic ? 'font-style="italic" ' : '') +
-          `text-anchor="${anchor}" dominant-baseline="hanging" ` +
-          `fill="${rgbToCSS(info.rgb)}" stroke="none">${esc(t.text)}</text>`,
+        `<g id="${stock ? `${stock.id}-` : ''}${info.id}" inkscape:label="${esc(stock ? `${stock.name}: ${info.name}` : info.name)}" ` +
+          `fill="none" stroke="${colour}" stroke-width="${strokeWidth}" ` +
+          `stroke-linecap="round" stroke-linejoin="round">`,
       );
+      if (d) out.push(`<path d="${d}"/>`);
+
+      for (const t of texts) {
+        const m = t.matrix.toSVGMatrix().map(fmt).join(' ');
+        const anchor = t.params.align === 'middle' ? 'middle' : t.params.align === 'end' ? 'end' : 'start';
+        const face = fontFace(t.params);
+        out.push(
+          `<text transform="matrix(${m})" font-size="${fmt(t.params.fs)}" ` +
+            `font-family="${esc(face.css)}" ` +
+            (face.bold ? 'font-weight="bold" ' : '') +
+            (face.italic ? 'font-style="italic" ' : '') +
+            `text-anchor="${anchor}" dominant-baseline="hanging" ` +
+            `fill="${colour}" stroke="none">${esc(t.text)}</text>`,
+        );
+      }
+      out.push('</g>');
     }
-    out.push('</g>');
-  }
+  });
 
   out.push('</svg>');
   return out.join('\n');

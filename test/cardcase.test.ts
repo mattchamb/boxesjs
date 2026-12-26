@@ -1,0 +1,327 @@
+/**
+ * The Card Display Case is this port's own, so there is no boxes.py golden. It
+ * was first drawn by hand as two CAD models, a 5 × 4 case and a 3 × 3 test cut,
+ * and the generator has to give both back. Beyond those two sizes, what
+ * matters is that the parts still meet and the cards still fit.
+ */
+import { describe, expect, it } from 'vitest';
+import { insideRing, polylines, ringCrossesItself, ringsCross, type Pt } from '~/lib/geom/crossings';
+import {
+  bedAngle, cardCaseGeometry, casesInSuitcase, ringArea, size, testOptions,
+  type CardCaseOptions, type CasePart,
+} from '~/lib/generators/cardcase';
+import { defaultsFor, getGenerator, paramsFor } from '~/lib/generators/registry';
+import { toLBRN2 } from '~/lib/export/lbrn2';
+import { toSVG } from '~/lib/export/svg';
+import { BUILTIN_MATERIALS, stockMaterial, type Material } from '~/lib/materials';
+import { visibleParams } from '~/lib/params/schema';
+import { buildDrawing, optimiseLayout } from '~/lib/preview';
+import type { ParamValues } from '~/lib/params/schema';
+import { overlappingPairs } from './helpers/generators';
+
+const FULL: CardCaseOptions = {
+  columns: 5, rows: 4, itemWidth: 77, itemHeight: 102, itemThickness: 2.4, lean: 20, height: 0,
+  wall: 7, stand: 3, base: 4.75, lid: 4.5, slotFit: 0.1, shackleHole: 10.5, practiceLid: false, gauge: false,
+};
+const BED = [400, 415] as const;
+const part = (g: { parts: CasePart[] }, name: string) => g.parts.find((q) => q.name === name)!;
+const dims = (q: CasePart) => { const { w, h } = size(q.outline); return [w, h]; };
+const has = (q: CasePart, x: number, y: number) =>
+  expect(Math.min(...q.outline.map((k) => Math.hypot(k.x - x, k.y - y))), `${q.name} ${x},${y}`).toBeLessThan(0.02);
+
+describe('the two CAD models', () => {
+  const g = cardCaseGeometry(FULL);
+  const t = cardCaseGeometry(testOptions(FULL, BED));
+
+  it.each([
+    ['front', 448, 91, 304, 91.25],
+    ['back', 448, 99.7, 304, 99.95],
+    ['end', 400, 70, 304.5, 70],
+    ['lip', 436, 14, 292, 14],
+    ['lid support', 420, 10, 276, 10],
+    ['shelf', 406, 90, 262, 90],
+    ['card stop', 406, 31, 262, 31],
+    ['base', 421, 385, 277, 289.5],
+    ['ledge', 400, 10, 256, 10],
+    ['end ledge', 384, 10, 288.5, 10],
+    ['runner', 360, 30, 264.5, 30],
+    ['rib', 382.5, 60.3, 287, 60.3],
+    ['bracing rib', 382.5, 60.3, 287, 60.3],
+  ])('%s is the size it was', (name, w, h, tw, th) => {
+    const [a, c] = [dims(part(g, name)), dims(part(t, name))];
+    [[a[0], w], [a[1], h], [c[0], tw], [c[1], th]].forEach(([got, want]) => expect(got).toBeCloseTo(want!, 6));
+  });
+
+  it('spaces the cards, ribs and lid as they were', () => {
+    expect([g.colPitch, g.rowPitch, g.inner.width, g.inner.depth, g.floor]).toEqual([82, 95.5, 422, 386, 9.5]);
+    expect([...g.ribs, ...g.braces]).toEqual([-123, 123, -41, 41]);
+    expect([...t.ribs, ...t.braces]).toEqual([-123, 123, -41, 41]);
+    expect([g.lid.width, g.lid.depth, t.lid.width, t.lid.depth]).toEqual([446, 385, 302, 289.5]);
+    expect(g.itemOffset).toBeCloseTo(0.95, 2);
+  });
+
+  it('puts the holes where they were', () => {
+    const holes = (q: CasePart) => q.holes.map((k) => (k.kind === 'round' ? [k.x, k.y, k.d] : [k.x, k.y, k.w, k.h]).map((x) => +x.toFixed(2)));
+    expect(holes(part(g, 'front'))).toEqual(expect.arrayContaining([[-214.5, 17.5, 7.1, 15.1], [214.5, 52.5, 7.1, 15.1], [214.5, 35, 4.4]]));
+    expect(holes(part(g, 'back'))).toEqual(expect.arrayContaining([[-120, 80.45, 10.5], [120, 80.45, 10.5]]));
+    expect(holes(part(t, 'back'))).toEqual(expect.arrayContaining([[75, 80.7, 10.5]]));
+    expect(holes(part(g, 'end'))).toEqual([[-150, 55, 6.5], [150, 24, 6.5], [148, 60, 8]]);
+    expect(holes(part(t, 'end'))).toEqual([[-102.25, 55, 6.5], [102.25, 24, 6.5], [100.25, 60, 8]]);
+    // Slots given there by the centres of their ends.
+    expect(holes(part(g, 'cheek'))).toEqual([[148, 60, 6.6], [-156.25, 55, 29.5, 16], [143.75, 25, 29.5, 16]]);
+    const slot = [(31 - 1.03) / Math.cos(Math.PI / 9) - 2, (31 - 1.03 + 40 + 1.03) / Math.cos(Math.PI / 9) + 2];
+    const post = part(g, 'shelf').holes[2]!;
+    expect(post.y).toBeCloseTo((slot[0]! + slot[1]!) / 2, 1);
+    expect(part(g, 'card stop').holes[0]).toMatchObject({ x: -123, y: 17, w: 3.2, h: 10.2 });
+  });
+
+  it('shapes the cheeks and ribs as they were', () => {
+    const c = part(g, 'cheek');
+    has(c, -178.5, 23.5); has(c, -164.5, 9.5); has(c, 180, 72);
+    // Rounded to the millimetre there.
+    const near = (q: CasePart, x: number, y: number) => expect(Math.min(...q.outline.map((k) => Math.hypot(k.x - x, k.y - y)))).toBeLessThan(0.2);
+    near(c, 226, 176); near(c, 226, 220);
+    near(part(t, 'cheek'), 184, 143.3); near(part(t, 'cheek'), 184, 187.3);
+    const tan = Math.tan(Math.PI / 9);
+    for (const r of [part(g, 'rib'), part(g, 'bracing rib')]) {
+      has(r, 0, 7.5); has(r, 92.5, 31.5); has(r, 95.5, 21.5); has(r, 99.7, 9.5);
+      has(r, 92.5, 7.5 + (92.5 - 1.03) * tan); has(r, 3 * 95.5 + 88, 13.5 + 86.97 * tan);
+    }
+    has(part(g, 'bracing rib'), 2 * 95.5 + 31, 60.3); has(part(g, 'bracing rib'), 2 * 95.5 + 71, 60.3);
+  });
+
+  it('fits four in the suitcase it was designed for', () => {
+    expect(g.pack.long).toBe(448);
+    expect(g.pack.stack).toBe(42);
+    // 411 there.
+    expect(g.pack.short).toBeCloseTo(410.7, 6);
+    expect(casesInSuitcase(g.pack, [700, 450, 250])).toBeGreaterThanOrEqual(4);
+    expect(casesInSuitcase(g.pack, [440, 440, 250])).toBe(0);
+  });
+
+  it('cuts the test case square on a Falcon2 Pro, and the full walls diagonally', () => {
+    for (const q of t.parts) expect([0, 90], q.name).toContain(bedAngle(q.outline, BED));
+    expect(bedAngle(part(g, 'front').outline, BED)).toBeGreaterThan(0);
+    expect(bedAngle(part(g, 'base').outline, BED)).toBeNull();
+  });
+});
+
+const ITEMS: [string, Partial<CardCaseOptions>][] = [
+  ['toploaders', {}],
+  ['bare cards', { itemWidth: 64, itemHeight: 89, itemThickness: 0.5 }],
+  ['sleeved cards', { itemWidth: 67, itemHeight: 93, itemThickness: 1 }],
+  ['slabs', { itemWidth: 83, itemHeight: 137, itemThickness: 6.5 }],
+  ['thick and square', { itemWidth: 150, itemHeight: 150, itemThickness: 15 }],
+  ['steep', { lean: 25 }],
+  ['shallow', { lean: 15 }],
+  ['thin walls, thick stand', { wall: 5, stand: 5 }],
+  ['thick base and lid', { wall: 8, base: 9, lid: 8 }],
+];
+const SIZES = [[2, 2], [3, 3], [4, 3], [5, 4], [8, 6]] as const;
+const SETUPS = ITEMS.flatMap(([name, o]) => SIZES.map(([columns, rows]) => [`${name}, ${columns} × ${rows}`, { ...FULL, ...o, columns, rows }] as const));
+
+describe.each(SETUPS)('%s', (_, o) => {
+  const g = cardCaseGeometry(o);
+  const [sin, cos] = [Math.sin((o.lean * Math.PI) / 180), Math.cos((o.lean * Math.PI) / 180)];
+  /** A point over row i's shelf, along it and up from its underside: (y from the stand's front, z). */
+  const over = (i: number, d: number, up: number) => [i * g.rowPitch + o.stand * sin + d * cos - up * sin, g.shelf.z + 2 * i + d * sin + up * cos] as const;
+
+  it('can be drawn', () => expect(g.fatal).toBeNull());
+
+  it('draws simple outlines, counter-clockwise, with every hole inside and apart', () => {
+    for (const q of g.parts) {
+      const ring = q.outline.map((k): Pt => [k.x, k.y]);
+      expect(ringArea(q.outline), q.name).toBeGreaterThan(0);
+      expect(ringCrossesItself([...ring, ring[0]!]), q.name).toBe(false);
+      const boxes = q.holes.map((k) => (k.kind === 'round' ? [k.x, k.y, k.d / 2, k.d / 2] : [k.x, k.y, k.w / 2, k.h / 2]));
+      boxes.forEach(([x, y, a, c], i) => {
+        for (const [i1, j1] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+          expect(insideRing([x! + i1 * a!, y! + j1 * c!], ring), `${q.name} hole ${i}`).toBe(true);
+        }
+        for (const [x2, y2, a2, c2] of boxes.slice(i + 1)) {
+          expect(Math.max(Math.abs(x! - x2!) - a! - a2!, Math.abs(y! - y2!) - c! - c2!), `${q.name} hole ${i}`).toBeGreaterThan(1.5);
+        }
+      });
+    }
+  });
+
+  it('closes over the cards', () => {
+    expect(g.height - over(o.rows - 1, g.itemOffset + o.itemHeight, o.stand + o.itemThickness)[1]).toBeGreaterThanOrEqual(5);
+  });
+
+  it('keeps each row clear of the card stop behind and in front of it', () => {
+    const stop = size(part(g, 'card stop').outline).h;
+    // In front: the item's face stays behind the stop's back.
+    expect(over(1, g.itemOffset, o.stand + o.itemThickness)[0]).toBeGreaterThan(g.rowPitch);
+    // Behind: its underside passes over the stop's top.
+    const d = (g.rowPitch - o.stand - over(0, 0, o.stand)[0]) / cos;
+    expect(over(0, d, o.stand)[1] - (g.shelf.z + 2 + stop)).toBeGreaterThan(1);
+    // And the shelf ends short of it.
+    expect(over(0, g.shelf.depth, 0)[0]).toBeLessThan(g.rowPitch - o.stand);
+  });
+
+  it('stands the bracing posts between the cards, and fits the shelves between the cheeks', () => {
+    for (const x of g.braces) {
+      const nearest = Math.min(...Array.from({ length: o.columns }, (_, i) => Math.abs(x - (i - (o.columns - 1) / 2) * g.colPitch)));
+      expect(nearest - o.itemWidth / 2 - o.stand / 2).toBeCloseTo(1, 6);
+    }
+    expect(g.shelf.width).toBeGreaterThan(o.columns * g.colPitch - o.stand - 2);
+    expect(g.inner.width - 2 * o.wall - g.shelf.width).toBeCloseTo(2, 6);
+  });
+
+  it('puts the tabs through the slots', () => {
+    const [front, end] = [part(g, 'front'), part(g, 'end')];
+    const slots = front.holes.filter((k) => k.kind === 'rect' && k.x > 0);
+    expect(slots).toHaveLength(2);
+    for (const k of slots) {
+      const tab = end.outline.filter((q) => q.x > g.inner.depth / 2 + 1 && Math.abs(q.y - k.y) < 8);
+      expect(tab.map((q) => Math.abs(q.y - k.y))).toEqual([7.5, 7.5]);
+    }
+  });
+});
+
+describe('drawing', () => {
+  const KERF = { wall_kerf: 0.1, stand_kerf: 0.05, base_kerf: 0.2 };
+  const draw = (values: ParamValues) => buildDrawing('cardcase', { labels: false, pack: false, ...values });
+
+  it.each(['case', 'test'])('draws the %s with nothing to warn about', (build) => {
+    const d = draw({ build });
+    expect(d.warnings).toEqual([]);
+    expect(overlappingPairs(d.parts, 'cardcase')).toEqual([]);
+    expect(d.stocks!.map((k) => k.id)).toEqual(['walls', 'stand', 'base']);
+  });
+
+  it('cuts every outline to size, each material’s kerf outside', () => {
+    const g = cardCaseGeometry(FULL);
+    const d = draw({ ...KERF, base_cut: 'laser' });
+    for (const q of g.parts) {
+      for (const name of q.copies ?? [q.name]) {
+        const got = d.parts.find((k) => k.name === name)!;
+        // Rounded corners pull in a sloping outline's extremes.
+        const kerf = 2 * KERF[`${({ walls: 'wall', stand: 'stand', base: 'base' } as const)[q.sheet]}_kerf`];
+        const slack = q.name === 'cheek' ? 8 : 0.01;
+        expect(Math.abs(got.bbox.width - size(q.outline).w - kerf), name).toBeLessThan(slack);
+        expect(Math.abs(got.bbox.height - size(q.outline).h - kerf), name).toBeLessThan(slack);
+        for (const k of got.paths) expect(k.closed, name).toBe(true);
+      }
+    }
+  });
+
+  it('rounds the end of the hook’s notch without cutting through', () => {
+    const d = draw({ wall_kerf: 0 });
+    const cheek = d.parts.find((q) => q.name === 'right cheek')!;
+    const rings = cheek.paths.flatMap((q) => polylines(q.cmds));
+    expect(rings).toHaveLength(4);
+    rings.forEach((a, i) => rings.slice(i + 1).forEach((c) => expect(ringsCross(a, c)).toBe(false)));
+    expect(ringCrossesItself(rings.sort((a, c) => c.length - a.length)[0]!)).toBe(false);
+  });
+
+  it.each(['case', 'test'])('packs the %s on Falcon2 Pro sheets, no two materials on one', (build) => {
+    const values = { ...defaultsFor('cardcase'), build };
+    const d = buildDrawing('cardcase', values, optimiseLayout('cardcase', values, { iterations: 3 }));
+    expect(d.optimised).toBe(true);
+    expect(d.warnings).toEqual([]);
+    expect(d.sheets!.flatMap((p) => p.parts).sort((a, c) => a - c)).toEqual(d.parts.map((_, i) => i));
+    expect(d.sheets!.map((p) => p.stock)).toEqual([...d.sheets!.map((p) => p.stock)].sort((a, c) => ORDER.indexOf(a!) - ORDER.indexOf(c!)));
+    for (const p of d.sheets!) {
+      for (const i of p.parts) {
+        const k = d.parts[i]!.bbox;
+        expect(d.parts[i]!.stock).toBe(p.stock);
+        expect(k.x).toBeGreaterThanOrEqual(p.x);
+        expect(k.x + k.width).toBeLessThanOrEqual(p.x + p.width);
+        expect(k.y).toBeGreaterThanOrEqual(p.y);
+        expect(k.y + k.height).toBeLessThanOrEqual(p.y + p.height);
+      }
+    }
+  });
+
+  it('cuts as many copies of every material as are asked for', () => {
+    const [one, two] = [1, 2].map((pack_copies) => draw({ pack: true, build: 'test', pack_copies }));
+    expect(two!.parts).toHaveLength(2 * one!.parts.length);
+    two!.stocks!.forEach((k, i) => expect(k.lengthByLayer.cut).toBeCloseTo(2 * one!.stocks![i]!.lengthByLayer.cut, 6));
+  });
+
+  it('drops an optimised layout made for other settings', () => {
+    const values = { ...defaultsFor('cardcase'), build: 'test' };
+    const nested = optimiseLayout('cardcase', values, { iterations: 0 });
+    expect(buildDrawing('cardcase', { ...values, wall_kerf: 0.2 }, nested).optimised).toBeUndefined();
+  });
+
+  it('suggests a case that does fit the suitcase', () => {
+    const w = draw({ suitcase: 'cabin' }).warnings.find((k) => k.param === 'suitcase')!;
+    const [, columns, rows] = /(\d+) columns × (\d+) rows/.exec(w.message)!;
+    expect(draw({ suitcase: 'cabin', columns: Number(columns), rows: Number(rows) }).warnings).toEqual([]);
+  });
+
+  it('refuses a lid that would sit on the cards', () => {
+    const d = draw({ height: 60 });
+    expect(d.parts).toHaveLength(0);
+    expect(d.warnings[0]!.param).toBe('height');
+  });
+});
+
+const ORDER = ['walls', 'stand', 'base'];
+
+describe('one file for every material', () => {
+  const preset = (id: string) => BUILTIN_MATERIALS.find((m) => m.id === id)!;
+  const materials: Record<string, Material> = { walls: preset('ply-7'), stand: preset('ply-3'), base: preset('mdf-4.8') };
+  const d = buildDrawing('cardcase', { build: 'test' });
+  const xml = toLBRN2(d, { material: preset('card-2'), materials });
+  const layers = [...xml.matchAll(/<CutSetting Type="Cut">([\s\S]*?)<\/CutSetting>/g)].map((m) => {
+    const value = (tag: string) => new RegExp(`<${tag} Value="([^"]*)"`).exec(m[1]!)![1]!;
+    return { index: Number(value('index')), name: value('name'), priority: Number(value('priority')), speed: Number(value('speed')), power: Number(value('maxPower')) };
+  });
+
+  it('gives each material its own LightBurn layers, holes first', () => {
+    expect(layers.map((k) => k.name)).toEqual([
+      'Walls, 7 mm: Inner Cut', 'Walls, 7 mm: Outer Cut',
+      'Shelves and ribs, 3 mm: Inner Cut', 'Shelves and ribs, 3 mm: Outer Cut',
+      'Base, 4.8 mm: Outer Cut',
+    ]);
+    expect(new Set(layers.map((k) => k.index)).size).toBe(layers.length);
+    expect(layers.every((k) => k.index < 30)).toBe(true);
+    expect(layers.map((k) => k.priority)).toEqual(layers.map((k) => k.priority).sort((a, c) => a - c));
+  });
+
+  it('cuts each with its own preset', () => {
+    for (const [i, id] of ORDER.entries()) {
+      for (const k of layers.filter((x) => x.name.startsWith(d.stocks![i]!.name))) {
+        expect([k.speed, k.power]).toEqual([+materials[id]!.layers.cut.speed.toFixed(3), materials[id]!.layers.cut.power]);
+      }
+    }
+  });
+
+  it('draws every page with the layers of its own material only', () => {
+    const [head, ...rest] = xml.split('<Shape Type="Group" SubType="Page"');
+    const pages = [head!, ...rest];
+    expect(pages).toHaveLength(d.sheets!.length);
+    pages.forEach((page, i) => {
+      const used = new Set([...page.matchAll(/Type="Path" CutIndex="(\d+)"/g)].map((m) => Number(m[1])));
+      const stock = d.stocks!.find((k) => k.id === d.sheets![i]!.stock)!;
+      expect(used.size).toBeGreaterThan(0);
+      for (const index of used) expect(layers.find((k) => k.index === index)!.name.startsWith(stock.name)).toBe(true);
+      expect(page).toContain(`Name="${d.sheets![i]!.label}"`);
+    });
+  });
+
+  it('keeps them apart by colour in an SVG', () => {
+    const svg = toSVG(d);
+    const colours = [...svg.matchAll(/<g id="(\w+-(?:cut|inner))"[^>]* stroke="([^"]+)"/g)].map((m) => m[2]);
+    expect(colours).toHaveLength(5);
+    expect(new Set(colours).size).toBe(5);
+  });
+
+  it('starts each material on the preset nearest its thickness', () => {
+    const of = (id: string, thickness: number) => stockMaterial('cardcase', id, thickness, BUILTIN_MATERIALS)!.id;
+    expect([of('walls', 7), of('stand', 3), of('base', 4.75)]).toEqual(['ply-7', 'ply-3', 'mdf-4.8']);
+  });
+
+  it('names parameters that exist, and shows none that do nothing', () => {
+    const keys = paramsFor('cardcase').map((k) => k.key);
+    const gen = getGenerator('cardcase');
+    for (const k of gen.stocks!) expect(keys).toEqual(expect.arrayContaining([k.thickness, k.kerf]));
+    for (const k of gen.hide!) expect(keys).toContain(k);
+    const shown = visibleParams(paramsFor('cardcase'), defaultsFor('cardcase')).map((k) => k.key);
+    expect(shown.filter((k) => gen.hide!.includes(k))).toEqual([]);
+  });
+});

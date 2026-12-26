@@ -210,3 +210,19 @@ describe('optimised layouts in the drawing', () => {
     }
   });
 });
+
+describe('a strip longer than the sheet', () => {
+  const d = drawingOf([partOf('strip', rect(0, 0, 395, 10))]);
+
+  it('lies across the diagonal when finer turns are allowed', () => {
+    const o = opts({ angleStep: 45 });
+    const a = nest(d, o, { iterations: 5 }).arrangement;
+    expect(a.oversize).toEqual([]);
+    expect(a.sheets[0]![0]!.angle % 90).toBe(45);
+    expect(realise(d, o, a).warnings).toEqual([]);
+  });
+
+  it('hangs off its sheet when they are not', () => {
+    expect(nest(d, opts({ angleStep: 90 }), { iterations: 5 }).arrangement.oversize).toEqual([0]);
+  });
+});

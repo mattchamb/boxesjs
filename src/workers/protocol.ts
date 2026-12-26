@@ -25,6 +25,8 @@ export interface ExportRequest {
   nest?: NestResult | null;
   format: ExportFormat;
   material: Material;
+  /** Settings for each of the design's stocks, by id, when it mixes materials. */
+  materials?: Record<string, Material>;
   layers?: Layer[];
   permalink?: string;
   title?: string;

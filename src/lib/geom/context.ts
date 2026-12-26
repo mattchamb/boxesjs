@@ -218,6 +218,8 @@ export class Part {
    * that does not ask, so nothing else's output can change.
    */
   cutSharedOnce = false;
+  /** Id of the stock it is cut from, in a design that mixes materials: see `Boxes.useStock`. */
+  stock = '';
 
   constructor(name: string) {
     this.name = name;
@@ -282,6 +284,8 @@ export class Part {
 export class Surface {
   scale = 1.0;
   invertY = false;
+  /** Given to every part started from now on. */
+  stock = '';
   parts: Part[] = [];
   private _p: Part;
   private count = 0;
@@ -296,9 +300,11 @@ export class Surface {
     if (last && last.pathes.length === 0) {
       // Reuse the empty part rather than accumulating blanks.
       this._p.name = name;
+      this._p.stock = this.stock;
       return this._p;
     }
     const p = new Part(name);
+    p.stock = this.stock;
     this.parts.push(p);
     this._p = p;
     return p;

@@ -131,6 +131,34 @@ export const SHEET_OUTLINE = {
   rgb: ANNOTATIONS,
 } as const;
 
+/**
+ * A design cut from several materials needs each layer once per material, so
+ * that each keeps its own speed and power. The first material has the usual
+ * layers; every later one has the same layers this many indices further on.
+ */
+const STOCK_STRIDE = 7;
+/** LightBurn has 30 cut layers, C00–C29. */
+export const MAX_STOCKS = 4;
+
+/** A layer's LightBurn index for the design's `stock`-th material. Tool layers are shared. */
+export function stockLayerIndex(layer: Layer, stock: number): number {
+  const { lightburnIndex, isTool } = LAYER_INFO[layer];
+  return isTool ? lightburnIndex : lightburnIndex + stock * STOCK_STRIDE;
+}
+
+/** LightBurn's palette, C00 on: an imported SVG is split into layers by these. */
+const LIGHTBURN_PALETTE = [
+  '#000000', '#0000ff', '#ff0000', '#00e000', '#d0d000', '#ff8000', '#00e0e0', '#ff00ff', '#b4b4b4', '#0000a0',
+  '#a00000', '#00a000', '#a0a000', '#c08000', '#00a0ff', '#a000a0', '#808080', '#7d87b9', '#bb7784', '#4a6fe3',
+  '#d33f6a', '#8cd78c', '#f0b98d', '#f6c4e1', '#fa9ed4', '#500a78', '#b45a00', '#004754', '#86fa88', '#ffdb66',
+];
+
+/** The stroke colour that puts an SVG's layer on the same LightBurn layer. */
+export function stockLayerColour(layer: Layer, stock: number): string {
+  const info = LAYER_INFO[layer];
+  return stock === 0 || info.isTool ? rgbToCSS(info.rgb) : LIGHTBURN_PALETTE[stockLayerIndex(layer, stock)]!;
+}
+
 const EPS = 1e-6;
 
 /** Map a drawing colour onto the layer it belongs to. */

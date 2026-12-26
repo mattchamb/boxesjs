@@ -121,6 +121,7 @@ import { tieredStand } from './tieredstand';
 import { podium } from './podium';
 import { spiralChuck } from './spiralchuck';
 import { galtonBoard } from './galtonboard';
+import { cardCase } from './cardcase';
 import { tetris } from './tetris';
 import { trayInsert } from './trayinsert';
 import { twoPiece } from './twopiece';
@@ -220,6 +221,7 @@ const DEFS: GeneratorDef[] = [
   podium,
   spiralChuck,
   galtonBoard,
+  cardCase,
   paintStorage,
   frameLoom,
   wallHopper,
@@ -410,8 +412,10 @@ export function paramsFor(id: string): ParamSpec[] {
   const overrides = gen.paramDefaults ?? {};
   // Shared param blocks are spread into a generator's own list too (lid and
   // handle options), so overrides have to reach both halves.
-  const apply = (spec: ParamSpec) =>
-    spec.key in overrides ? ({ ...spec, default: overrides[spec.key] } as ParamSpec) : spec;
+  const apply = (spec: ParamSpec) => {
+    const out = spec.key in overrides ? ({ ...spec, default: overrides[spec.key] } as ParamSpec) : spec;
+    return gen.hide?.includes(spec.key) ? { ...out, showIf: () => false } : out;
+  };
   // A generator may declare a shared key itself where boxes.py repurposes
   // that argument (Sphere's `tabs` is a tab count); its own spec wins.
   const own = new Set(gen.params.map((spec) => spec.key));

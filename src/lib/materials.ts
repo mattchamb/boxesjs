@@ -216,6 +216,35 @@ export function setSelectedMaterialId(id: string): void {
   localStorage.setItem(SELECTED_KEY, id);
 }
 
+const STOCKS_KEY = 'boxesjs.material.stocks.v1';
+
+function savedStocks(): Record<string, string> {
+  if (!hasStorage()) return {};
+  try {
+    return (JSON.parse(localStorage.getItem(STOCKS_KEY) ?? '{}') as Record<string, string> | null) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * The preset for one material of a design that mixes them: the one last chosen
+ * for it, or else the one nearest its thickness.
+ */
+export function stockMaterial(generator: string, stock: string, thickness: number, all: Material[]): Material | undefined {
+  const saved = savedStocks()[`${generator}.${stock}`];
+  const off = (m: Material) => Math.abs(m.thickness - thickness);
+  return (
+    all.find((m) => m.id === saved) ??
+    all.reduce<Material | undefined>((best, m) => (!best || off(m) < off(best) - 1e-9 ? m : best), undefined)
+  );
+}
+
+export function setStockMaterialId(generator: string, stock: string, id: string): void {
+  if (!hasStorage()) return;
+  localStorage.setItem(STOCKS_KEY, JSON.stringify({ ...savedStocks(), [`${generator}.${stock}`]: id }));
+}
+
 export function findMaterial(id: string | null | undefined): Material | undefined {
   if (!id) return undefined;
   return loadMaterials().find((m) => m.id === id);

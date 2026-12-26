@@ -5,7 +5,7 @@
  * structure, so geometry is computed exactly once per parameter change.
  */
 import { cutsMeet } from './geom/crossings';
-import type { Boxes, BoxesConfig } from './boxes';
+import type { Boxes, BoxesConfig, Stock } from './boxes';
 import type { ChartData } from './chart';
 import { LAYERS, layerForRGB, type Layer } from './geom/colors';
 import { EPS, Path, pointsEqual, type PathCmd, type TextParams } from './geom/context';
@@ -50,6 +50,14 @@ export interface DrawingPart {
    * whose shared edges are cut once has open outlines, which enclose nothing.
    */
   area?: number;
+  /** Id of one of `Drawing.stocks`, when the design mixes materials. */
+  stock?: string;
+}
+
+/** One of the materials of a design that mixes them. */
+export interface DrawingStock extends Stock {
+  /** Per-layer cut length of its parts, for time estimates. */
+  lengthByLayer: Record<Layer, number>;
 }
 
 export interface DrawingStats {
@@ -68,6 +76,9 @@ export interface Sheet extends BBox {
   parts: number[];
   /** Fraction of the sheet that ends up in parts: their outlines' area less their holes'. */
   used: number;
+  /** The stock it is a sheet of, and what to call it, when the design mixes materials. */
+  stock?: string;
+  label?: string;
 }
 
 export interface Drawing {
@@ -80,6 +91,8 @@ export interface Drawing {
   /** Shown under their fields, plainly: what the generator chose, not what is wrong. */
   notes?: { param: string; message: string }[];
   charts?: ChartData[];
+  /** Present only when the design mixes materials: each is cut from sheets, and on layers, of its own. */
+  stocks?: DrawingStock[];
   /**
    * Present only when the parts have been packed onto stock sheets: the sheets,
    * side by side, in the same coordinates as the parts.
@@ -182,9 +195,12 @@ export function renderBox(box: Boxes): Drawing {
   const cutsMeetIn: string[] = [];
   const layerChunks = emptyLayerRecord<string[]>(() => []);
   const lengthByLayer = emptyLayerRecord<number>(() => 0);
+  const stocks: DrawingStock[] = box.stocks.map((x) => ({ ...x, lengthByLayer: emptyLayerRecord<number>(() => 0) }));
 
   for (const part of surface.parts) {
     if (part.pathes.length === 0) continue;
+    // Drawn before any stock was chosen, as the reference ruler is: any will do.
+    const stock = stocks.find((x) => x.id === part.stock) ?? stocks[0];
 
     const paths: DrawingPath[] = [];
     const texts: DrawingText[] = [];
@@ -266,7 +282,9 @@ export function renderBox(box: Boxes): Drawing {
 
       paths.push({ layer, d, cmds: geometry, closed });
       layerChunks[layer].push(d);
-      lengthByLayer[layer] += pathLength(geometry);
+      const length = pathLength(geometry);
+      lengthByLayer[layer] += length;
+      if (stock) stock.lengthByLayer[layer] += length;
     }
 
     if (paths.length === 0 && texts.length === 0) continue;
@@ -284,6 +302,7 @@ export function renderBox(box: Boxes): Drawing {
       paths,
       texts,
       ...(area !== undefined ? { area } : {}),
+      ...(stock ? { stock: stock.id } : {}),
     });
   }
 
@@ -308,6 +327,7 @@ export function renderBox(box: Boxes): Drawing {
     warnings: box.warnings,
     ...(box.notes.length ? { notes: box.notes } : {}),
     ...(box.charts.length ? { charts: box.charts } : {}),
+    ...(stocks.length ? { stocks } : {}),
   };
 }
 

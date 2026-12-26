@@ -14,9 +14,12 @@
  * hand. Pages need LightBurn 2: page 1 is the project's top-level shapes, and
  * every later page is a top-level group of `SubType="Page"` with its own
  * canvas in the same coordinates.
+ *
+ * A design that mixes materials gets a set of layers for each, with that
+ * material's settings, so one file cuts all of them.
  */
 import { Affine } from '../geom/affine';
-import { LAYERS, LAYER_INFO, SHEET_OUTLINE, type Layer } from '../geom/colors';
+import { LAYERS, LAYER_INFO, MAX_STOCKS, SHEET_OUTLINE, stockLayerIndex, type Layer } from '../geom/colors';
 import { fontFace } from '../geom/fonts';
 import { transformPart } from '../layout/pack';
 import type { Material } from '../materials';
@@ -25,6 +28,8 @@ import type { PathCmd } from '../geom/context';
 
 export interface LBRN2Options {
   material: Material;
+  /** Settings for each of the drawing's stocks, by id; `material` stands in for any left out. */
+  materials?: Record<string, Material>;
   layers?: Layer[];
   permalink?: string;
   title?: string;
@@ -165,16 +170,16 @@ function textXML(t: DrawingText, cutIndex: number, flipY: number): string[] {
 }
 
 /** One group per part, so a whole wall moves together in LightBurn. */
-function partXML(part: DrawingPart, active: Layer[], flipY: number): string[] {
+function partXML(part: DrawingPart, active: Layer[], flipY: number, stock: number): string[] {
   const children: string[] = [];
 
   for (const path of part.paths) {
     if (!active.includes(path.layer)) continue;
-    children.push(...shapeXML(path, LAYER_INFO[path.layer].lightburnIndex, flipY));
+    children.push(...shapeXML(path, stockLayerIndex(path.layer, stock), flipY));
   }
   for (const t of part.texts) {
     if (!active.includes(t.layer)) continue;
-    children.push(...textXML(t, LAYER_INFO[t.layer].lightburnIndex, flipY));
+    children.push(...textXML(t, stockLayerIndex(t.layer, stock), flipY));
   }
   if (children.length === 0) return [];
 
@@ -184,6 +189,10 @@ function partXML(part: DrawingPart, active: Layer[], flipY: number): string[] {
 export function toLBRN2(drawing: Drawing, options: LBRN2Options): string {
   const { material, permalink, title = 'boxesjs' } = options;
   const sheets = drawing.sheets;
+  const stocks = drawing.stocks ?? [];
+  if (stocks.length > MAX_STOCKS) throw new Error(`LightBurn has layers for at most ${MAX_STOCKS} materials`);
+  const settings = stocks.length ? stocks.map((s) => options.materials?.[s.id] ?? material) : [material];
+  const stockOf = (p: DrawingPart) => Math.max(0, stocks.findIndex((s) => s.id === p.stock));
 
   const used = new Set<Layer>();
   for (const l of LAYERS) {
@@ -203,37 +212,46 @@ export function toLBRN2(drawing: Drawing, options: LBRN2Options): string {
   out.push(
     sheets
       ? '<LightBurnProject AppVersion="2.2.00" FormatVersion="1" MaterialHeight="0" ' +
-          'MirrorX="False" MirrorY="False" CurrentPage="0" Page0Name="Page 1">'
+          `MirrorX="False" MirrorY="False" CurrentPage="0" Page0Name="${esc(sheets[0]?.label ?? 'Page 1')}">`
       : '<LightBurnProject AppVersion="1.7.00" FormatVersion="1" MaterialHeight="0" ' +
           'MirrorX="False" MirrorY="False">',
   );
 
   // Cut settings, in the order they should run: marking first, perimeter last.
-  for (const layer of active) {
-    const info = LAYER_INFO[layer];
-    const m = material.layers[layer];
+  settings.forEach((material, k) => {
+    const stock = stocks[k];
+    for (const layer of active) {
+      const info = LAYER_INFO[layer];
+      const m = material.layers[layer];
+      const index = stockLayerIndex(layer, k);
 
-    if (info.isTool) {
-      out.push('<CutSetting Type="Tool">');
-      out.push(`<index Value="${info.lightburnIndex}"/>`);
-      out.push(`<name Value="${esc(info.name)}"/>`);
-      out.push(`<priority Value="${info.priority}"/>`);
+      if (info.isTool) {
+        // Shared by every material.
+        if (k > 0) continue;
+        out.push('<CutSetting Type="Tool">');
+        out.push(`<index Value="${index}"/>`);
+        out.push(`<name Value="${esc(info.name)}"/>`);
+        out.push(`<priority Value="${info.priority}"/>`);
+        out.push('</CutSetting>');
+        continue;
+      }
+      // A layer none of this material's parts use would only be clutter.
+      if (stock && !drawing.parts.some((p) => p.stock === stock.id && [...p.paths, ...p.texts].some((x) => x.layer === layer))) continue;
+
+      out.push('<CutSetting Type="Cut">');
+      out.push(`<index Value="${index}"/>`);
+      out.push(`<name Value="${esc(stock ? `${stock.name}: ${info.name}` : info.name)}"/>`);
+      // One material after another, each in the usual order.
+      out.push(`<priority Value="${info.priority + k * LAYERS.length}"/>`);
+      out.push(`<speed Value="${fmt(m.speed)}"/>`);
+      out.push(`<maxPower Value="${fmt(m.power)}"/>`);
+      out.push(`<maxPower2 Value="${fmt(m.power)}"/>`);
+      out.push(`<numPasses Value="${Math.max(1, Math.round(m.passes))}"/>`);
+      out.push(`<airAssist Value="${m.airAssist ? 1 : 0}"/>`);
+      out.push(`<doOutput Value="${m.enabled ? 1 : 0}"/>`);
       out.push('</CutSetting>');
-      continue;
     }
-
-    out.push('<CutSetting Type="Cut">');
-    out.push(`<index Value="${info.lightburnIndex}"/>`);
-    out.push(`<name Value="${esc(info.name)}"/>`);
-    out.push(`<priority Value="${info.priority}"/>`);
-    out.push(`<speed Value="${fmt(m.speed)}"/>`);
-    out.push(`<maxPower Value="${fmt(m.power)}"/>`);
-    out.push(`<maxPower2 Value="${fmt(m.power)}"/>`);
-    out.push(`<numPasses Value="${Math.max(1, Math.round(m.passes))}"/>`);
-    out.push(`<airAssist Value="${m.airAssist ? 1 : 0}"/>`);
-    out.push(`<doOutput Value="${m.enabled ? 1 : 0}"/>`);
-    out.push('</CutSetting>');
-  }
+  });
 
   if (sheets) {
     out.push('<CutSetting Type="Tool">');
@@ -251,13 +269,13 @@ export function toLBRN2(drawing: Drawing, options: LBRN2Options): string {
         // A rectangle is placed by its centre.
         `<XForm>1 0 0 1 ${fmt(sheet.width / 2)} ${fmt(sheet.height / 2)}</XForm>`,
         '</Shape>',
-        ...sheet.parts.flatMap((idx) => partXML(transformPart(drawing.parts[idx]!, home), active, sheet.height)),
+        ...sheet.parts.flatMap((idx) => partXML(transformPart(drawing.parts[idx]!, home), active, sheet.height, stockOf(drawing.parts[idx]!))),
       ];
       if (i === 0) {
         out.push(...shapes);
         return;
       }
-      out.push(`<Shape Type="Group" SubType="Page" Name="Page ${i + 1}">`);
+      out.push(`<Shape Type="Group" SubType="Page" Name="${esc(sheet.label ?? `Page ${i + 1}`)}">`);
       out.push('<XForm>1 0 0 1 0 0</XForm>');
       out.push('<Children>');
       out.push(...shapes);
@@ -265,12 +283,14 @@ export function toLBRN2(drawing: Drawing, options: LBRN2Options): string {
       out.push('</Shape>');
     });
   } else {
-    for (const part of drawing.parts) out.push(...partXML(part, active, flipY));
+    for (const part of drawing.parts) out.push(...partXML(part, active, flipY, stockOf(part)));
   }
 
   const notes = [
     `${title} — created with boxesjs`,
-    `Material: ${material.name} (${material.thickness}mm, kerf ${material.kerf}mm)`,
+    ...settings.map(
+      (m, k) => `${stocks[k]?.name ?? 'Material'}: ${m.name} (${m.thickness}mm, kerf ${m.kerf}mm)`,
+    ),
     permalink ? `Settings: ${permalink}` : null,
   ]
     .filter(Boolean)

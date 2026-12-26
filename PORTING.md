@@ -1195,6 +1195,33 @@ that a ball can pass between every peg and wall, that walls touch without
 overlapping, the capacities, the bolts' support, the frame, and the fingers
 against the slots.
 
+**Card Display Case** (`generators/cardcase.ts`) is a lockable case for cards
+and toploaders that packs flat. It began as two hand-drawn CAD models, a 5 × 4
+case and a 3 × 3 test cut; `cardCaseGeometry` gives both back, and
+`test/cardcase.test.ts` holds it to their sizes, so a changed constant there is
+a changed design.
+
+It mixes three materials, each a **stock** (`Boxes.useStock`, called before
+drawing its parts, with its kerf). Parts carry their stock's id; `byStock` and
+`joinStocks` pack each material onto sheets of its own, `nestStocks` optimises
+them, and the exporters give each its own layers (`stockLayerIndex`: the usual
+ones, 7 indices further on per material), so one LightBurn file holds the lot.
+A generator that does this lists its `stocks` in its `GeneratorDef`, which
+replaces the page's one preset with one per material, and `hide`s the shared
+`thickness` and `burn`. Generators without stocks are untouched by any of it.
+
+Each part is an `outline` of corners with radii, drawn by `turtlePath` so the
+corners are true arcs; `bite` rounds out the end of the cheek hook's notch. Fixed
+sizes there (the hook, lip and lugs) are the CAD models', whose strength was
+only ever estimated, for a 5 × 4 case. The row pitch, card stops and height
+follow from the item's size and the card angle; the lip's 2.5 mm over the lid
+and the cheeks suit a lid opened to 20° only, so that is not a parameter.
+`FlatPack` stacks one case as walls, ledges with the shelves and ribs between
+them, base, runners, cheeks and lid. `test` shrinks to 3 × 3 or less, until every
+part lies square on the bed. The full case's front and back walls fit a 400 × 415
+bed only diagonally, which is why `Nester` turns a part by the fine step when no
+quarter turn fits, even a rectangle.
+
 ### Adding wedges or bolts to a generator
 
 Everything above as a checklist. Do it in a commit of its own, after the

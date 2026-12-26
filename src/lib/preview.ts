@@ -13,9 +13,9 @@ import type { TextParams } from './geom/context';
 import { fontFace } from './geom/fonts';
 import { toBoxesConfig } from './params/common';
 import { defaultsFor, getGenerator, paramsFor } from './generators/registry';
-import { bestLayout, packDrawing, realise, type LayoutSuggestion, type PackOptions } from './layout/pack';
-import { layoutKey, nest, type NestOptions, type NestResult } from './layout/nest';
-import { renderBox, type BBox, type Drawing, type DrawingStats, type Sheet } from './render';
+import { bestLayout, byStock, copyCount, joinStocks, packDrawing, realise, type LayoutSuggestion, type PackOptions } from './layout/pack';
+import { layoutKey, nestStocks, type NestOptions, type NestResult } from './layout/nest';
+import { renderBox, type BBox, type Drawing, type DrawingStats, type DrawingStock, type Sheet } from './render';
 import type { ParamValues } from './params/schema';
 
 export interface PreviewPart {
@@ -52,6 +52,8 @@ export interface PreviewData {
   notes?: { param: string; message: string }[];
   charts?: ChartData[];
   sheets?: Sheet[];
+  /** The materials, when the design mixes them. */
+  stocks?: DrawingStock[];
   /** The sheets are laid out by an optimised layout, not MaxRects. */
   optimised?: boolean;
 }
@@ -68,7 +70,12 @@ export function buildDrawing(generator: string, values: ParamValues, nested?: Ne
   const drawing = renderBox(getGenerator(generator).create(full, toBoxesConfig(full)));
   if (full['pack'] !== true) return drawing;
   const o = packOptions(full);
-  if (nested && nested.key === layoutKey(drawing, o)) return { ...realise(drawing, o, nested.arrangement), optimised: true };
+  const fits = nested && nested.key === layoutKey(drawing, o);
+  if (drawing.stocks) {
+    const packed = byStock(drawing).map((d, i) => (fits ? realise(d, o, nested.groups![i]!.arrangement) : packDrawing(d, o)));
+    return { ...joinStocks(drawing, packed, copyCount(o)), ...(fits ? { optimised: true } : {}) };
+  }
+  if (fits) return { ...realise(drawing, o, nested.arrangement), optimised: true };
   return packDrawing(drawing, o);
 }
 
@@ -77,7 +84,7 @@ export function optimiseLayout(generator: string, values: ParamValues, opts: Nes
   const full = { ...defaultsFor(generator), ...values };
   if (full['pack'] !== true) return null;
   const drawing = renderBox(getGenerator(generator).create(full, toBoxesConfig(full)));
-  return nest(drawing, packOptions(full), opts);
+  return nestStocks(drawing, packOptions(full), opts);
 }
 
 function packOptions(full: ParamValues): PackOptions {
@@ -105,6 +112,8 @@ export function suggestLayout(generator: string, values: ParamValues): LayoutSug
   const max = spec && 'max' in spec ? spec.max : 1;
   const num = (k: string) => Number(full[k]);
   const drawing = renderBox(getGenerator(generator).create(full, toBoxesConfig(full)));
+  // Its materials come on sheets of their own, so there is no one count to suggest.
+  if (drawing.stocks) return null;
   const panels = full['use_panels'] === true;
   return bestLayout(drawing, packOptions(full), {
     panel: panels ? { width: num('panel_width'), height: num('panel_height') } : undefined,
@@ -142,6 +151,7 @@ export function toPreview(drawing: Drawing): PreviewData {
     ...(drawing.notes ? { notes: drawing.notes } : {}),
     ...(drawing.charts ? { charts: drawing.charts } : {}),
     ...(drawing.sheets ? { sheets: drawing.sheets } : {}),
+    ...(drawing.stocks ? { stocks: drawing.stocks } : {}),
     ...(drawing.optimised ? { optimised: true } : {}),
   };
 }

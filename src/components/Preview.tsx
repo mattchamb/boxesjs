@@ -206,7 +206,7 @@ export function Preview({ data, error, visibleLayers, showGrid }: Props) {
                   {showGrid && <rect x={s.x} y={s.y} width={s.width} height={s.height} fill="url(#grid)" />}
                   {data.sheets && (
                     <text class="sheet-caption" x={s.x} y={s.y + s.height + 2} font-size={5} dominant-baseline="hanging">
-                      Sheet {i + 1}
+                      {data.sheets[i]!.label ?? `Sheet ${i + 1}`}
                     </text>
                   )}
                 </g>

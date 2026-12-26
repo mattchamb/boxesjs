@@ -330,7 +330,7 @@ const OFFSETS = [
 describe.each(
   listGenerators().flatMap((g) => OFFSETS.map((o) => ({ id: g.meta.id, ...o }))),
 )('$id × $copies packed onto 300 × 400, $edge mm from the edge, $gap mm apart', ({ id, edge, gap, copies }) => {
-  const values: ParamValues = { ...defaultsFor(id), labels: true, reference: 0 };
+  const values: ParamValues = { ...defaultsFor(id), labels: true, reference: 0, pack: false };
   const plain = buildDrawing(id, values);
   const settings = { ...values, pack: true, sheet_margin: edge, pack_gap: gap, pack_copies: copies };
   const packed = buildDrawing(id, settings);

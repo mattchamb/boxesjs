@@ -26,7 +26,7 @@ function runExport(req: ExportRequest): WorkerResponse {
       data: {
         filename: `${slug(title)}.lbrn2`,
         mime: 'application/xml',
-        text: toLBRN2(drawing, { ...common, material: req.material }),
+        text: toLBRN2(drawing, { ...common, material: req.material, materials: req.materials }),
       },
     };
   }

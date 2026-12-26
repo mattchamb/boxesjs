@@ -92,6 +92,13 @@ export const DEFAULT_CONFIG: BoxesConfig = {
   edgeSettings: {},
 };
 
+/** One of the materials a design is cut from. */
+export interface Stock {
+  id: string;
+  /** Names its layers and sheets, such as “Walls, 7 mm”. */
+  name: string;
+}
+
 export abstract class Boxes {
   thickness: number;
   burn: number;
@@ -127,6 +134,8 @@ export abstract class Boxes {
   warnings: { param?: string; message: string }[] = [];
   /** What a generator worked out for a field, such as a size left to it: not a problem, so not a warning. */
   notes: { param: string; message: string }[] = [];
+  /** The materials used so far, in order, by a design that mixes them. */
+  stocks: Stock[] = [];
   /** Diagrams for the panel; never drawn on the sheet. */
   charts: ChartData[] = [];
 
@@ -164,6 +173,19 @@ export abstract class Boxes {
     if (!this.notes.some((w) => w.message === message && w.param === param)) {
       this.notes.push({ message, param });
     }
+  }
+
+  /**
+   * Cut the parts that follow from `stock`, with its own kerf. Parts of
+   * different stocks never share a sheet, and get layers of their own in the
+   * exported file, so one file can cut a design that mixes materials.
+   */
+  protected useStock(stock: Stock, burn: number): void {
+    if (!this.stocks.some((x) => x.id === stock.id)) this.stocks.push(stock);
+    this.burn = burn;
+    this.surface.stock = stock.id;
+    // A part still empty was started before the change.
+    if (this.surface.currentPart.pathes.length === 0) this.surface.currentPart.stock = stock.id;
   }
 
   // ==========================================================================

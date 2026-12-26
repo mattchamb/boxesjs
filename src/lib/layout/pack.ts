@@ -318,6 +318,7 @@ export function transformPart(part: DrawingPart, m: Affine): DrawingPart {
     paths,
     texts: part.texts.map((t) => ({ ...t, matrix: m.mul(t.matrix) })),
     ...(part.area !== undefined ? { area: part.area } : {}),
+    ...(part.stock !== undefined ? { stock: part.stock } : {}),
   };
 }
 
@@ -535,6 +536,86 @@ export function realise(drawing: Drawing, o: PackOptions, arrangement: Arrangeme
     warnings,
     ...(drawing.notes ? { notes: drawing.notes } : {}),
     ...(drawing.charts ? { charts: drawing.charts } : {}),
+    ...(drawing.stocks ? { stocks: drawing.stocks } : {}),
+    sheets,
+  };
+}
+
+/** The drawing's parts of each stock, as drawings of their own that can be packed on their own. */
+export function byStock(drawing: Drawing): Drawing[] {
+  return (drawing.stocks ?? [])
+    .map((stock) => {
+      const parts = drawing.parts.filter((p) => p.stock === stock.id);
+      return {
+        ...drawing,
+        parts,
+        stocks: [stock],
+        stats: {
+          ...drawing.stats,
+          partCount: parts.length,
+          cutLengthMm: stock.lengthByLayer.cut + stock.lengthByLayer.inner,
+          lengthByLayer: stock.lengthByLayer,
+        },
+        // Whole-design messages, put back once by `joinStocks`.
+        warnings: [],
+      };
+    })
+    .filter((d) => d.parts.length > 0);
+}
+
+/**
+ * Packed drawings of one stock each, side by side in one. Two materials can
+ * share a file but never a sheet, which is why they are packed apart.
+ */
+export function joinStocks(drawing: Drawing, packed: Drawing[], copies: number): Drawing {
+  // Kept in the design's order, copy after copy, as `realise` leaves them.
+  const n = drawing.parts.length;
+  const parts = Array<DrawingPart>(n * copies);
+  const sheets: Sheet[] = [];
+  const warnings = [...drawing.warnings];
+  let x0 = 0;
+  let height = 0;
+  for (const d of packed) {
+    const { name, id } = d.stocks![0]!;
+    const mine = drawing.parts.flatMap((p, i) => (p.stock === id ? [i] : []));
+    const place = (k: number) => Math.floor(k / mine.length) * n + mine[k % mine.length]!;
+    const shift = Affine.translation(x0, 0);
+    d.parts.forEach((p, k) => (parts[place(k)] = transformPart(p, shift)));
+    d.sheets!.forEach((s, i) =>
+      sheets.push({
+        ...s,
+        x: s.x + x0,
+        parts: s.parts.map(place),
+        stock: id,
+        label: `${name}: sheet ${i + 1} of ${d.sheets!.length}`,
+      }),
+    );
+    warnings.push(...d.warnings.map((w) => ({ ...w, message: `${name}: ${w.message}` })));
+    x0 += d.bbox.width + SHEET_GAP;
+    height = Math.max(height, d.bbox.height);
+  }
+
+  const width = Math.max(0, x0 - SHEET_GAP);
+  const layers = emptyLayerRecord<string>(() => '');
+  for (const l of LAYERS) {
+    layers[l] = parts.flatMap((p) => p.paths.filter((x) => x.layer === l).map((x) => x.d)).join(' ');
+  }
+  const times = (r: Drawing['stats']['lengthByLayer']) =>
+    Object.fromEntries(LAYERS.map((l) => [l, r[l] * copies])) as Drawing['stats']['lengthByLayer'];
+  return {
+    ...drawing,
+    parts,
+    layers,
+    bbox: { x: 0, y: 0, width, height },
+    stats: {
+      partCount: drawing.stats.partCount * copies,
+      widthMm: width,
+      heightMm: height,
+      cutLengthMm: drawing.stats.cutLengthMm * copies,
+      lengthByLayer: times(drawing.stats.lengthByLayer),
+    },
+    stocks: drawing.stocks!.map((s) => ({ ...s, lengthByLayer: times(s.lengthByLayer) })),
+    warnings,
     sheets,
   };
 }

@@ -18,6 +18,7 @@ import {
   copyCount,
   ORDERS,
   piecesOf,
+  byStock,
   planRects,
   turn,
   type Arrangement,
@@ -36,6 +37,8 @@ export interface NestResult {
   used: number;
   /** Sheets MaxRects needs for the same drawing, for comparison. */
   baseline: number;
+  /** In a design that mixes materials, a result for each; `arrangement` is then empty. */
+  groups?: NestResult[];
 }
 
 export interface NestOptions {
@@ -232,9 +235,17 @@ export class Nester {
       for (const a of quarter) {
         if (!out.some((b) => sameShape(this.shape(d, a).fp, this.shape(d, b).fp))) out.push(a);
       }
-      return out;
+      if (step >= 90 || out.some((a) => this.fitsEmpty(this.shape(d, a)))) return out;
+      // Too long to lie square, but a long thin part may still fit across the
+      // sheet's diagonal, and then those are the only turns worth trying.
+      const across: number[] = [];
+      for (let a = step; a < 360; a += step) {
+        if (this.fitsEmpty(this.shape(d, a)) && !across.some((b) => sameShape(this.shape(d, a).fp, this.shape(d, b).fp))) across.push(a);
+      }
+      return across.length ? across : out;
     });
     this.turns = this.once.map((_, d) => {
+      if (!this.auto[d]!.some((a) => a % 90 === 0)) return this.auto[d]!;
       const fp = this.shape(d, 0).fp;
       const box = fp.rows.length * (Math.max(0, ...fp.rows.flatMap((r) => r.filter((_, i) => i % 2))) + 1);
       // Turning a near rectangle by less than a quarter only makes it wider.
@@ -425,7 +436,8 @@ export class Nester {
   /**
    * Lower is better: one for every sheet past the first, plus how far down the
    * last sheet the parts reach — less leaves a bigger offcut, and a last sheet
-   * that empties is one sheet fewer.
+   * that empties is one sheet fewer. A part left hanging off a sheet, which
+   * MaxRects leaves where only a diagonal would fit it, costs more than either.
    */
   cost(a: Arrangement): number {
     const last = a.sheets[a.sheets.length - 1] ?? [];
@@ -434,7 +446,7 @@ export class Nester {
       const fp = this.shape(pl.piece % this.once.length, pl.angle).fp;
       bottom = Math.max(bottom, pl.y + fp.y0 + fp.height);
     }
-    return a.sheets.length - 1 + bottom / this.o.sheetHeight;
+    return a.sheets.length - 1 + bottom / this.o.sheetHeight + 100 * a.oversize.length;
   }
 
   used(a: Arrangement): number {
@@ -538,4 +550,48 @@ export function nest(drawing: Drawing, o: PackOptions, opts: NestOptions = {}): 
   }
 
   return result(better());
+}
+
+/**
+ * `nest`, for a design that may mix materials: each is nested onto sheets of
+ * its own, sharing the time between those that could still save a sheet.
+ */
+export function nestStocks(drawing: Drawing, o: PackOptions, opts: NestOptions = {}): NestResult {
+  const drawings = byStock(drawing);
+  if (drawings.length === 0) return nest(drawing, o, opts);
+
+  const start = Date.now();
+  const key = layoutKey(drawing, o);
+  const groups = drawings.map((d) => nest(d, o, { seed: opts.seed, iterations: 0 }));
+  const joined = (): NestResult => {
+    const sheets = groups.reduce((t, g) => t + g.sheets, 0);
+    return {
+      key,
+      arrangement: { sheets: [], oversize: [] },
+      sheets,
+      used: groups.reduce((t, g) => t + g.used * g.sheets, 0) / sheets,
+      baseline: groups.reduce((t, g) => t + g.baseline, 0),
+      groups: groups.slice(),
+    };
+  };
+  const report = () => opts.onProgress?.(joined(), Date.now() - start);
+  report();
+
+  // No layout uses fewer sheets than the parts' own area fills.
+  const open = groups.flatMap((g, i) => (g.arrangement.oversize.length || g.sheets > Math.ceil(g.sheets * g.used - 1e-9) ? [i] : []));
+  const budget = opts.budgetMs ?? (opts.iterations === undefined ? 5000 : undefined);
+  open.forEach((i, k) => {
+    // Shared out as it goes, so what the first layouts took is not overrun.
+    const left = budget === undefined ? undefined : Math.max(0, budget - (Date.now() - start)) / (open.length - k);
+    groups[i] = nest(drawings[i]!, o, {
+      seed: opts.seed,
+      iterations: opts.iterations,
+      budgetMs: left,
+      onProgress: (best) => {
+        groups[i] = best;
+        report();
+      },
+    });
+  });
+  return joined();
 }

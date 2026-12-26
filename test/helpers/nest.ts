@@ -157,14 +157,16 @@ export function describeNestedGenerators(shard: number, shards: number) {
     });
 
     it('keeps parts inside their sheet', () => {
-      const oversize = new Set(result.arrangement.oversize);
+      // One arrangement, or one for each material of a design that mixes them.
+      const placements = (result.groups ?? [result]).flatMap(({ arrangement: a }) =>
+        a.sheets.map((placed) => ({ count: placed.length, hangs: placed.some((p) => a.oversize.includes(p.piece)) })),
+      );
       // One expect per point costs more than the nesting itself; collect strays instead.
       const strays: string[] = [];
       let k = 0;
       for (const [si, s] of packed.sheets!.entries()) {
-        const placed = result.arrangement.sheets[si]!;
-        k += placed.length;
-        if (placed.some((p) => oversize.has(p.piece))) continue;
+        k += placements[si]!.count;
+        if (placements[si]!.hangs) continue;
         for (const i of s.parts) {
           for (const l of linesOf(packed.parts[i]!)) {
             for (const [x, y] of l) {
