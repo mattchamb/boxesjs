@@ -1138,8 +1138,10 @@ ball passes. The neck pours balls faster than one at a time. Bins are the
 exception below 1.6 balls, where a pair is too steep to wedge, so a spacing
 chosen by hand may have those. Wider than the most, three wedge abreast in a
 bin. The pitch is also kept small enough for the pegs (`BITE`) that a ball
-cannot fall straight down between two columns of them. All that is possible
-only for pegs within about a third of a ball of the sheet's thickness. Outside it
+cannot fall straight down between two columns of them; that only spoils the
+curve, as do gaps over 2.6 balls, so pegs too thin for the sheet warn and
+still draw. Pegs over about a third of a ball thicker than the sheet would make
+the bins wide enough to jam. For those
 nothing is drawn, with one message giving a range of peg sizes that work,
 rounded inwards; a spacing that fits only without the slack draws with a
 warning. A pitch chosen by hand warns for each range it is outside. Square pegs are 1.4 × the

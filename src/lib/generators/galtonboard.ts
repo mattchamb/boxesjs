@@ -232,20 +232,21 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   // One pitch spaces both the pegs and the dividers under the last row, so it
   // must suit both. Every other row's pegs line up, half a pitch from the
   // next row's: too far apart for their size, and a ball falls between the
-  // columns without touching any.
+  // columns without touching any. That, or gaps too wide, spoils the curve
+  // but jams nothing, so it only warns.
   // The auto pitch is the closest that works, for the smallest board, but a
   // little inside the ranges, for dowel, sheet and kerf that are not quite
   // what they say.
   const lo = Math.max(pegD + GAP.min * d, t + BIN.min * d);
-  const widest = 2 * pegD + (2 - BITE) * d;
-  const hi = Math.min(pegD + GAP.max * d, t + BIN.max * d, widest);
+  const widest = Math.min(pegD + GAP.max * d, 2 * pegD + (2 - BITE) * d);
+  const hi = t + BIN.max * d;
   const slack = SLACK * d;
   // Round pegs this close to the dividers' thickness leave room for that.
   const from = Math.max(
     1,
-    t - (GAP.max - BIN.min - 2 * SLACK) * d,
-    (t + (BIN.min - 2 + BITE + 2 * SLACK) * d) / 2,
-    (GAP.min - 2 + BITE + 2 * SLACK) * d,
+    t - (GAP.max - BIN.min - SLACK) * d,
+    (t + (BIN.min - 2 + BITE + SLACK) * d) / 2,
+    (GAP.min - 2 + BITE + SLACK) * d,
   );
   const to = t + (BIN.max - GAP.min - 2 * SLACK) * d;
   // Rounded inwards, so both ends are inside it.
@@ -256,21 +257,27 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   let mismatched = false;
   if (o.pitch > 0) pitch = o.pitch;
   else if (lo > hi) {
-    // No pitch gives both: draw nothing rather than a board that jams or
-    // lets balls miss the pegs, and say only what would fix it.
+    // No pitch gives both: draw nothing rather than a board that jams, and
+    // say only what would fix it.
     mismatched = true;
     pitch = lo;
     fail(
-      `${pegsAre} with ${t} mm dividers leave no spacing where balls neither jam nor miss the pegs. ${pegsThatWork}`,
+      `${pegsAre} with ${t} mm dividers leave no spacing where balls pass both the pegs and the bins without jamming. ${pegsThatWork}`,
       pegParam,
     );
   } else if (hi - lo < 2 * slack) {
     pitch = (lo + hi) / 2;
     issues.push({
-      message: `${pegsAre} only just work with ${t} mm dividers: a little off in the dowel, the sheet or the cut could let balls jam or miss the pegs. ${pegsThatWork}`,
+      message: `${pegsAre} only just work with ${t} mm dividers: a little off in the dowel, the sheet or the cut could let balls jam. ${pegsThatWork}`,
       param: pegParam,
     });
   } else pitch = lo + slack;
+  if (!(o.pitch > 0) && !fatal && pitch > widest + 1e-6) {
+    issues.push({
+      message: `${pegsAre} are thin for ${d} mm balls and ${t} mm dividers: some balls will fall between them, so the curve will be less even. ${pegsThatWork}`,
+      param: pegParam,
+    });
+  }
   const pegGap = pitch - pegD;
   const binWidth = pitch - t;
   if (!mismatched && Math.min(pegGap, binWidth) < 1.1 * d) {
@@ -290,7 +297,7 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
     } else if (binWidth > SINGLE.max * d + eps && binWidth < BIN.min * d - eps) {
       issues.push({ message: `Bins ${balls(binWidth)} balls wide, between ${SINGLE.max} and ${BIN.min}, let two balls wedge side by side.`, param: 'pitch' });
     }
-    if (pegGap > GAP.max * d + eps || pitch > widest + eps) {
+    if (pitch > widest + eps) {
       issues.push({ message: `Gaps ${balls(pegGap)} balls wide are too wide for these pegs: balls miss them.`, param: 'pitch' });
     } else if (pegGap < GAP.min * d - eps) {
       issues.push({ message: `Gaps ${balls(pegGap)} balls wide, under ${GAP.min}, let two balls wedge between the pegs and hold up the rest.`, param: 'pitch' });

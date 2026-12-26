@@ -407,7 +407,7 @@ describe('pegs, sheet and balls', () => {
           drawn++;
           const what = `${t} mm sheet, ${ball} mm balls, ${peg} mm pegs`;
           expect(Math.min(g.pegGap, g.binWidth) / ball, what).toBeGreaterThan(2.09);
-          expect(g.pitch / 2 - g.pegD, what).toBeLessThan(ball);
+          if (!g.issues.some((i) => /thin for/.test(i.message))) expect(g.pitch / 2 - g.pegD, what).toBeLessThan(ball);
         }
       }
     }
@@ -432,7 +432,7 @@ describe('pegs, sheet and balls', () => {
     const g = galtonGeometry({ ...BASE, ball: 4.5, pegKind: 'square' }, 4.8);
     expect(g.fatal).toBe(true);
     expect(g.issues.map((i) => i.param)).toEqual(['peg_type']);
-    expect(g.issues[0]!.message).toMatch(/round pegs 3\.1 to 6\.1 mm/);
+    expect(g.issues[0]!.message).toMatch(/round pegs 3\.0 to 6\.1 mm/);
   });
 
   it('suggests a round peg size that works', () => {
@@ -453,11 +453,19 @@ describe('pegs, sheet and balls', () => {
     expect(on(9.85)).toEqual([expect.stringMatching(/Bins .* under 1.15/), expect.stringMatching(/Gaps .* under 2.1/)]);
   });
 
-  it('will not have pegs so thin that balls fall between their columns', () => {
+  it('warns about pegs so thin that balls fall between their columns, but still draws', () => {
     const g = galtonGeometry({ ...BASE, pegDiameter: 1 }, 3);
-    expect(g.fatal).toBe(true);
-    expect(g.issues[0]!.message).toMatch(/Use round pegs 2\.4 to/);
+    expect(g.fatal).toBe(false);
+    expect(g.issues.map((i) => i.message)).toEqual([expect.stringMatching(/thin for .* Use round pegs 2\.3 to/)]);
     expect(galtonGeometry({ ...BASE, pegDiameter: 1, pitch: 15.6 }, 3).issues.map((i) => i.message)).toEqual([expect.stringMatching(/balls miss them/)]);
+  });
+
+  it('draws the default board in every common thickness of sheet', () => {
+    for (const thickness of [2, 3, 3.2, 4, 4.8, 5, 6, 7]) {
+      const d = draw({ thickness });
+      expect(d.parts.map((p) => p.name), `${thickness} mm`).toContain('back');
+      expect(d.warnings.length, `${thickness} mm`).toBeLessThanOrEqual(1);
+    }
   });
 
   it('shows the spacing to the nearest tenth, rounding halves up', () => {
