@@ -23,6 +23,8 @@
   /* Wider on wide screens, where edge pickers and segments otherwise wrap. */
   --panel-w: clamp(340px, 26vw, 440px);
   --search-h: 45px;
+  /* Height of the preview pinned above the controls; none on wide screens. */
+  --pinned-h: 0px;
 
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -49,6 +51,10 @@
     --error-border: #5c2621;
     --grid: #1e1e25;
   }
+}
+
+@media (max-width: 900px) {
+  :root { --pinned-h: 38vh; }
 }
 
 * { box-sizing: border-box; }
@@ -128,8 +134,10 @@ button, input, select, textarea {
 
 @media (max-width: 900px) {
   .app {
-    grid-template-columns: 1fr;
-    grid-template-rows: 45vh 1fr;
+    /* One column, and flex rather than grid: a sticky grid item can't leave its
+       own row, so the pinned preview would scroll away with it. */
+    display: flex;
+    flex-direction: column;
     /* Narrow layout scrolls the page instead of filling it. */
     flex: none;
     height: auto;
@@ -145,12 +153,14 @@ button, input, select, textarea {
   min-height: 0;
 }
 
-/* On narrow screens the preview moves above the controls and stays put while
-   you scroll the parameters. `order` is scoped to this breakpoint — setting it
-   unconditionally would swap the desktop columns. */
+/* On narrow screens the preview moves above the controls. `order` is scoped to
+   this breakpoint — setting it unconditionally would swap the desktop columns.
+   The page does the scrolling, so the panel must not be a scroll container, or
+   its sticky search box and headings would stick to it and not the screen. */
 @media (max-width: 900px) {
-  .panel { order: 2; border-right: none; border-top: 1px solid var(--border); }
-  .stage { order: 1; position: sticky; top: 0; }
+  .panel { order: 2; border-right: none; border-top: 1px solid var(--border); overflow: visible; }
+  /* A field focused from the keyboard scrolls clear of what is pinned above it. */
+  .group-body :is(input, select, button) { scroll-margin-top: calc(var(--pinned-h) + var(--search-h) + 48px); }
 }
 
 .panel-head {
@@ -182,7 +192,7 @@ button, input, select, textarea {
 
 .panel-search {
   position: sticky;
-  top: 0;
+  top: var(--pinned-h);
   z-index: 3;
   height: var(--search-h);
   display: flex;
@@ -223,7 +233,7 @@ button, input, select, textarea {
   gap: 8px;
   user-select: none;
   position: sticky;
-  top: var(--search-h);
+  top: calc(var(--pinned-h) + var(--search-h));
   z-index: 2;
   background: var(--bg-panel);
 }
@@ -687,8 +697,22 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   touch-action: none;
 }
 
+/* Only the drawing stays put while you scroll the parameters: wrapped onto a
+   phone, the toolbars around it are taller than the drawing, and pinning them
+   too would leave no room for the controls. The stage's box is dissolved so the
+   drawing can stick for the length of the page, not just of the stage. */
 @media (max-width: 900px) {
-  .canvas-wrap { min-height: 38vh; }
+  .stage { display: contents; }
+  .canvas-wrap {
+    flex: none;
+    height: var(--pinned-h);
+    position: sticky;
+    top: 0;
+    /* Above the panel's sticky search box and headings. */
+    z-index: 4;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 .canvas-wrap svg { display: block; width: 100%; height: 100%; }
