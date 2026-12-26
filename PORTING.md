@@ -1129,22 +1129,31 @@ and the front is only bolted on, so it can be clear sheet of another
 thickness.
 
 The pegs are an equilateral lattice. One pitch spaces both the pegs and the
-dividers under the last row, so it is chosen to keep the gap between pegs at
-1.2–1.7 balls (wider and balls skip rows) and the bins at 1.15–1.6 balls
-(wider and two wedge side by side), keeping `SLACK` (0.05 balls) inside both
-for dowel, sheet and kerf that are not quite what they say. That is possible
-only for pegs within about half a ball of the sheet's thickness. Outside it
+dividers under the last row, and it is the closest that keeps the gap between
+pegs at 2.1–2.6 balls and the bins at 2.1–2.5, `SLACK` (0.05 balls) inside
+both for dowel, sheet and kerf that are not quite what they say. **Never leave
+a gap between one and two balls wide where balls arrive together**: a pair
+leans on each other across it and holds up all the rest, however easily one
+ball passes. The neck pours balls faster than one at a time. Bins are the
+exception below 1.6 balls, where a pair is too steep to wedge, so a spacing
+chosen by hand may have those. Wider than the most, three wedge abreast in a
+bin. The pitch is also kept small enough for the pegs (`BITE`) that a ball
+cannot fall straight down between two columns of them. All that is possible
+only for pegs within about a third of a ball of the sheet's thickness. Outside it
 nothing is drawn, with one message giving a range of peg sizes that work,
 rounded inwards; a spacing that fits only without the slack draws with a
 warning. A pitch chosen by hand warns for each range it is outside. Square pegs are 1.4 × the
-sheet across, so thick sheet and small balls rule them out. These ranges come
-from a test cut with 4.8 mm MDF and 4.5 mm balls: its 4-ball neck jammed, and
-its bins 1.94 balls wide jammed. The
+sheet across, so thick sheet and small balls rule them out. A test cut with
+4.8 mm MDF and 4.5 mm balls jammed at its 4-ball neck and in its bins 1.94
+balls wide. The rest comes from a 2D many-ball simulation with contact,
+friction (0.15–0.45) and spin, not from a cut: with gaps of 1.5 balls nearly
+every run stuck, and from 2.0 none did. Bins 2.4 balls wide emptied, and 2.55
+stuck on a reload at the highest friction. The
 neck is 4.5 balls, with an anti-jam peg (`antijam`) a neck's width above it:
 in 2D silo experiments (Zuriguel et al., PRL 107, 278001, 2011) an obstacle
 over the outlet breaks up the arches that clog it. Its height is untested, so
-it is a parameter; each way past it is kept at least half the neck, and the
-hopper grows to hold it.
+it is a parameter, and in the simulation it made little difference; each way past it is kept at least 3 balls wide, since
+closer ones jammed, and the hopper grows to hold it.
 
 The pegs fill a trapeze wider than the neck: the top row spans it, plus
 `spare_pegs` (2) each side. The outer pegs move out half a pitch a row, as fast
@@ -1153,8 +1162,8 @@ first test cut had a lane down the shoulders that balls ran along; the second
 closed it to half a ball, and balls lodged between the outer pegs and the
 wall. Turned over, a ball on the shoulder is held there by the next peg, since
 that peg's centre is further from the wall than the ball's. So with the spare
-pegs to keep balls away on a run, the lane is open again (`LANE`, 1.5 balls),
-for balls to roll down on a reload. Never put a peg closer than a ball to a
+pegs to keep balls away on a run, the lane is open again (`LANE`, 2.2 balls),
+for balls to roll down on a reload. At 1.5 balls pairs wedged in it. Never put a peg closer than two balls to a
 wall round the lattice. In a rough one-ball-at-a-time simulation of a 9-row board, the
 half-ball gap trapped two thirds of the balls on a reload, and this layout none.
 A `roof` at 35° leads from the shoulders in to the neck: steep enough to roll

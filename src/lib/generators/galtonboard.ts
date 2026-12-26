@@ -81,17 +81,28 @@ const SIN60 = Math.sqrt(3) / 2;
 const TAN60 = Math.sqrt(3);
 /** Share of the hopper balls really fill, loosely poured in one layer. */
 const PACKING = 0.7;
-/** Gaps between pegs and bin widths that work, in balls. */
-const GAP = { min: 1.2, ideal: 1.5, max: 1.7 };
-const BIN = { min: 1.15, max: 1.6 };
+/**
+ * Gaps between pegs and bin widths that work, in balls. Balls pour from the
+ * neck together, and in any gap under two balls wide a pair can lean on each
+ * other and hold up all the rest, so both are over two. Wider than the most,
+ * balls miss pegs, and three abreast start to wedge in a bin.
+ */
+const GAP = { min: 2.1, max: 2.6 };
+const BIN = { min: 2.1, max: 2.5 };
+/** Bins that take one ball at a time are too narrow for a pair to wedge. */
+const SINGLE = { min: 1.15, max: 1.6 };
+/** The least of a peg that must stand in a ball's way straight down, in balls, or it misses every row. */
+const BITE = 0.1;
 /** How far inside those ranges the automatic pitch keeps, in balls. */
 const SLACK = 0.05;
 /**
  * Clearance between the outer pegs and the walls round them, in balls. It must
- * let a ball by: turned over to reload, balls land on the shoulders, and any
- * peg closer than a ball would hold them there.
+ * let two balls by, like the gaps: turned over to reload, balls roll down the
+ * shoulders together, and a pair would wedge between them and a closer peg.
  */
-const LANE = 1.5;
+const LANE = 2.2;
+/** The least room each side of the anti-jam peg, in balls: with less, it jams the neck itself. */
+const ANTIJAM_ROOM = 3;
 /**
  * Slope of the roof from the shoulders in to the neck. Steep enough for balls
  * to roll down it when the board is turned over, but no more: the steeper it
@@ -218,17 +229,25 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
 
   // A square peg stands on its corner, so it is its diagonal across.
   const pegD = o.pegKind === 'square' ? t * Math.SQRT2 : o.pegDiameter;
-  // One pitch spaces both the pegs and the dividers under the last row. The
-  // gap between pegs must let a ball through without letting it skip rows,
-  // and the bins must keep two balls from wedging side by side.
-  // The auto pitch keeps a little inside both ranges, for dowel, sheet and
-  // kerf that are not quite what they say.
+  // One pitch spaces both the pegs and the dividers under the last row, so it
+  // must suit both. Every other row's pegs line up, half a pitch from the
+  // next row's: too far apart for their size, and a ball falls between the
+  // columns without touching any.
+  // The auto pitch is the closest that works, for the smallest board, but a
+  // little inside the ranges, for dowel, sheet and kerf that are not quite
+  // what they say.
   const lo = Math.max(pegD + GAP.min * d, t + BIN.min * d);
-  const hi = Math.min(pegD + GAP.max * d, t + BIN.max * d);
+  const widest = 2 * pegD + (2 - BITE) * d;
+  const hi = Math.min(pegD + GAP.max * d, t + BIN.max * d, widest);
   const slack = SLACK * d;
-  const ideal = Math.max(pegD, t) + GAP.ideal * d;
   // Round pegs this close to the dividers' thickness leave room for that.
-  const [from, to] = [Math.max(1, t - (GAP.max - BIN.min - 2 * SLACK) * d), t + (BIN.max - GAP.min - 2 * SLACK) * d];
+  const from = Math.max(
+    1,
+    t - (GAP.max - BIN.min - 2 * SLACK) * d,
+    (t + (BIN.min - 2 + BITE + 2 * SLACK) * d) / 2,
+    (GAP.min - 2 + BITE + 2 * SLACK) * d,
+  );
+  const to = t + (BIN.max - GAP.min - 2 * SLACK) * d;
   // Rounded inwards, so both ends are inside it.
   const pegsThatWork = `Use round pegs ${(Math.ceil(from * 10 - 1e-6) / 10).toFixed(1)} to ${(Math.floor(to * 10 + 1e-6) / 10).toFixed(1)} mm across.`;
   const pegParam = o.pegKind === 'square' ? 'peg_type' : 'peg_diameter';
@@ -238,45 +257,51 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   if (o.pitch > 0) pitch = o.pitch;
   else if (lo > hi) {
     // No pitch gives both: draw nothing rather than a board that jams or
-    // lets balls skip rows, and say only what would fix it.
+    // lets balls miss the pegs, and say only what would fix it.
     mismatched = true;
-    pitch = ideal;
+    pitch = lo;
     fail(
-      `${pegsAre} with ${t} mm dividers leave no spacing where balls both pass the pegs and stay one to a row in the bins. ${pegsThatWork}`,
+      `${pegsAre} with ${t} mm dividers leave no spacing where balls neither jam nor miss the pegs. ${pegsThatWork}`,
       pegParam,
     );
   } else if (hi - lo < 2 * slack) {
     pitch = (lo + hi) / 2;
     issues.push({
-      message: `${pegsAre} only just work with ${t} mm dividers: a little off in the dowel, the sheet or the cut could jam the bins or the pegs. ${pegsThatWork}`,
+      message: `${pegsAre} only just work with ${t} mm dividers: a little off in the dowel, the sheet or the cut could let balls jam or miss the pegs. ${pegsThatWork}`,
       param: pegParam,
     });
-  } else pitch = Math.min(hi - slack, Math.max(lo + slack, ideal));
+  } else pitch = lo + slack;
   const pegGap = pitch - pegD;
   const binWidth = pitch - t;
   if (!mismatched && Math.min(pegGap, binWidth) < 1.1 * d) {
     fail(
-      `A ${d} mm ball needs at least ${(1.1 * d + Math.max(pegD, t)).toFixed(1)} mm of peg spacing to pass the pegs and drop into the bins.`,
+      `A ${d} mm ball needs at least ${(Math.ceil(lo * 10 - 1e-6) / 10).toFixed(1)} mm of peg spacing to pass the pegs and drop into the bins without jamming.`,
       'pitch',
     );
   } else if (o.pitch > 0) {
     // Chosen by hand: say which range it is outside, if any.
     const balls = (v: number) => (v / d).toFixed(2);
-    if (binWidth > BIN.max * d) {
-      issues.push({ message: `Bins ${balls(binWidth)} balls wide, over ${BIN.max}, let two balls wedge side by side.`, param: 'pitch' });
-    } else if (binWidth < BIN.min * d) {
-      issues.push({ message: `Bins ${balls(binWidth)} balls wide, under ${BIN.min}, are tight enough to jam.`, param: 'pitch' });
+    // Typed to a tenth or so, so a hair under a limit is on it.
+    const eps = 1e-6;
+    if (binWidth > BIN.max * d + eps) {
+      issues.push({ message: `Bins ${balls(binWidth)} balls wide, over ${BIN.max}, let three balls wedge side by side.`, param: 'pitch' });
+    } else if (binWidth < SINGLE.min * d - eps) {
+      issues.push({ message: `Bins ${balls(binWidth)} balls wide, under ${SINGLE.min}, are tight enough to jam.`, param: 'pitch' });
+    } else if (binWidth > SINGLE.max * d + eps && binWidth < BIN.min * d - eps) {
+      issues.push({ message: `Bins ${balls(binWidth)} balls wide, between ${SINGLE.max} and ${BIN.min}, let two balls wedge side by side.`, param: 'pitch' });
     }
-    if (pegGap > GAP.max * d) {
-      issues.push({ message: `Gaps ${balls(pegGap)} balls wide, over ${GAP.max}, let balls skip rows and spread the curve.`, param: 'pitch' });
-    } else if (pegGap < GAP.min * d) {
-      issues.push({ message: `Gaps ${balls(pegGap)} balls wide, under ${GAP.min}, are tight enough to jam.`, param: 'pitch' });
+    if (pegGap > GAP.max * d + eps || pitch > widest + eps) {
+      issues.push({ message: `Gaps ${balls(pegGap)} balls wide are too wide for these pegs: balls miss them.`, param: 'pitch' });
+    } else if (pegGap < GAP.min * d - eps) {
+      issues.push({ message: `Gaps ${balls(pegGap)} balls wide, under ${GAP.min}, let two balls wedge between the pegs and hold up the rest.`, param: 'pitch' });
     }
   }
   const depth = o.depth > 0 ? o.depth : 1.25 * d;
   if (depth < d + 0.2) fail(`The channel must be deeper than the ${d} mm balls.`, 'depth');
   else if (depth > 1.6 * d) {
     issues.push({ message: 'In a channel this deep, balls can wedge two abreast. Keep it under 1.6 balls.', param: 'depth' });
+  } else if (depth < 1.1 * d - 1e-6) {
+    issues.push({ message: `A channel this shallow pinches the balls if the front bows or the sheet is uneven. Make it at least ${(Math.ceil(11 * d - 1e-6) / 10).toFixed(1)} mm.`, param: 'depth' });
   }
   const rowHeight = pitch * SIN60;
 
@@ -357,12 +382,13 @@ export function galtonGeometry(o: GaltonOptions, t: number): GaltonGeometry {
   const top = yNeck + flare + straight;
   const xFlare = neckWidth / 2 + flare / TAN60;
 
-  // A peg in the hopper over the neck. Each way past it must be no narrower
-  // than half the neck, or it would only make a new place to jam.
+  // A peg in the hopper over the neck, clear of the walls' nearest points:
+  // the neck's corners, the slopes, or the sides above them.
   let antijam: Pt | null = null;
   if (o.antijam > 0) {
-    const room = (neckWidth + (2 * Math.min(above, flare)) / TAN60 - pegD) / 2;
-    if (room < neckWidth / 2) {
+    const slope = above * SIN60 < neckWidth / 4 ? Math.hypot(neckWidth / 2, above) : (neckWidth / 2) * SIN60 + above / 2;
+    const room = Math.min(slope, width / 2) - pegD / 2;
+    if (room < ANTIJAM_ROOM * d) {
       issues.push({ message: 'The anti-jam peg is too close to the neck: put it higher, or it only makes a new place to jam.', param: 'antijam' });
     } else antijam = [0, yNeck + above];
   }
