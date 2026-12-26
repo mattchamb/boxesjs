@@ -78,19 +78,21 @@ describe.each(SETUPS)('%s', (_, o, t) => {
   it('lets a ball between any two pegs, and keeps the gaps and bins in range', () => {
     const r = g.pegD / 2;
     g.pegs.forEach((p, i) => {
-      for (const q of g.pegs.slice(i + 1)) expect(Math.hypot(p[0] - q[0], p[1] - q[1]) - 2 * r).toBeGreaterThan(1.19 * d);
+      for (const q of g.pegs.slice(i + 1)) expect(Math.hypot(p[0] - q[0], p[1] - q[1]) - 2 * r).toBeGreaterThan(2 * d);
     });
-    expect(g.pegGap / d).toBeGreaterThanOrEqual(1.2 - 1e-9);
-    expect(g.pegGap / d).toBeLessThanOrEqual(1.7 + 1e-9);
-    expect(g.binWidth / d).toBeGreaterThanOrEqual(1.15 - 1e-9);
-    expect(g.binWidth / d).toBeLessThanOrEqual(1.6 + 1e-9);
+    expect(g.pegGap / d).toBeGreaterThanOrEqual(2.1 - 1e-9);
+    expect(g.pegGap / d).toBeLessThanOrEqual(2.6 + 1e-9);
+    expect(g.binWidth / d).toBeGreaterThanOrEqual(2.1 - 1e-9);
+    expect(g.binWidth / d).toBeLessThanOrEqual(2.5 + 1e-9);
+    // Straight down between two columns of pegs, there is a peg in the way.
+    expect(g.pitch / 2 - g.pegD).toBeLessThan(d);
     expect(g.depth).toBeGreaterThan(d);
   });
 
-  it('lets a ball between the pegs and every wall round them', () => {
-    // Turned over, a ball on a wall must roll past every peg, not lodge behind one.
+  it('lets two balls between the pegs and every wall round them', () => {
+    // Turned over, balls on a wall must roll past every peg, not wedge in pairs behind one.
     for (const p of g.pegs) {
-      for (const w of bodies) expect(toBody(p, w.q) - g.pegD / 2, w.name).toBeGreaterThan(1.09 * d);
+      for (const w of bodies) expect(toBody(p, w.q) - g.pegD / 2, w.name).toBeGreaterThan(2 * d);
     }
   });
 
@@ -164,7 +166,7 @@ describe.each(SETUPS)('%s', (_, o, t) => {
     expect(x).toBe(0);
     expect(y - g.neck.y).toBeCloseTo(opts.antijam * g.neck.width, 9);
     for (const w of bodies.filter((b) => b.name.endsWith('hopper wall'))) {
-      expect(toBody(g.antijam!, w.q) - g.pegD / 2, w.name).toBeGreaterThanOrEqual(g.neck.width / 2 - 1e-9);
+      expect(toBody(g.antijam!, w.q) - g.pegD / 2, w.name).toBeGreaterThanOrEqual(3 * d - 1e-9);
     }
     expect(y).toBeLessThan(g.top - g.pegD / 2 - d);
   });
@@ -389,17 +391,48 @@ describe('pegs, sheet and balls', () => {
     const close = g.issues.filter((i) => /only just work/.test(i.message));
     expect(g.issues.length).toBe(close.length);
     const margin = close.length ? 0 : SLACK - 1e-9;
-    expect(gap).toBeGreaterThanOrEqual(1.2 + margin - 1e-9);
-    expect(gap).toBeLessThanOrEqual(1.7 - margin + 1e-9);
-    expect(bin).toBeGreaterThanOrEqual(1.15 + margin - 1e-9);
-    expect(bin).toBeLessThanOrEqual(1.6 - margin + 1e-9);
+    expect(gap).toBeGreaterThanOrEqual(2.1 + margin - 1e-9);
+    expect(gap).toBeLessThanOrEqual(2.6 - margin + 1e-9);
+    expect(bin).toBeGreaterThanOrEqual(2.1 + margin - 1e-9);
+    expect(bin).toBeLessThanOrEqual(2.5 - margin + 1e-9);
+  });
+
+  it('never picks a gap or a bin where two balls can wedge, whatever the sheet, balls and pegs', () => {
+    let drawn = 0;
+    for (const t of [2, 3, 4.8, 6, 9]) {
+      for (const ball of [3, 4.5, 6, 10, 16, 25]) {
+        for (let peg = 1; peg <= 20; peg += 0.5) {
+          const g = galtonGeometry({ ...BASE, ball, pegDiameter: peg, rows: 6, balls: 40 }, t);
+          if (g.fatal) continue;
+          drawn++;
+          const what = `${t} mm sheet, ${ball} mm balls, ${peg} mm pegs`;
+          expect(Math.min(g.pegGap, g.binWidth) / ball, what).toBeGreaterThan(2.09);
+          expect(g.pitch / 2 - g.pegD, what).toBeLessThan(ball);
+        }
+      }
+    }
+    expect(drawn).toBeGreaterThan(100);
+  });
+
+  it('warns about every spacing chosen by hand where two balls can wedge', () => {
+    // Pegs thinner and thicker than the sheet, so the gaps and bins differ.
+    for (const peg of [3, 4.8, 6]) {
+      for (let pitch = 10; pitch <= 20; pitch += 0.1) {
+        const g = galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: peg, pitch }, 4.8);
+        const [gap, bin] = [g.pegGap / 4.5, g.binWidth / 4.5];
+        const messages = g.issues.map((i) => i.message).join(' ');
+        const what = `${peg} mm pegs, ${pitch.toFixed(1)} mm apart`;
+        if (gap < 2) expect(g.fatal || /two balls wedge between the pegs/.test(messages), what).toBe(true);
+        if (bin > 1.61 && bin < 2) expect(g.fatal || /Bins .* two balls wedge/.test(messages), what).toBe(true);
+      }
+    }
   });
 
   it('draws nothing for square pegs in thick sheet with small balls, as tested, and says why', () => {
     const g = galtonGeometry({ ...BASE, ball: 4.5, pegKind: 'square' }, 4.8);
     expect(g.fatal).toBe(true);
     expect(g.issues.map((i) => i.param)).toEqual(['peg_type']);
-    expect(g.issues[0]!.message).toMatch(/round pegs 2\.8 to 6\.1 mm/);
+    expect(g.issues[0]!.message).toMatch(/round pegs 3\.1 to 6\.1 mm/);
   });
 
   it('suggests a round peg size that works', () => {
@@ -412,9 +445,19 @@ describe('pegs, sheet and balls', () => {
 
   it('warns about spacing chosen by hand that is outside the ranges', () => {
     const on = (pitch: number) => galtonGeometry({ ...BASE, ball: 4.5, pegDiameter: 4.5, pitch }, 4.8).issues.map((i) => i.message);
-    expect(on(11.55)).toEqual([]);
-    expect(on(13)).toEqual([expect.stringMatching(/Bins .* over 1.6/), expect.stringMatching(/Gaps .* over 1.7/)]);
-    expect(on(9.85)).toEqual([expect.stringMatching(/Bins .* under 1.15/), expect.stringMatching(/Gaps .* under 1.2/)]);
+    expect(on(14.6)).toEqual([]);
+    // Bins that take one ball at a time are fine, but the gaps are not.
+    expect(on(11.55)).toEqual([expect.stringMatching(/Gaps .* under 2.1/)]);
+    expect(on(13)).toEqual([expect.stringMatching(/Bins .* between 1.6 and 2.1/), expect.stringMatching(/Gaps .* under 2.1/)]);
+    expect(on(17)).toEqual([expect.stringMatching(/Bins .* over 2.5/), expect.stringMatching(/balls miss them/)]);
+    expect(on(9.85)).toEqual([expect.stringMatching(/Bins .* under 1.15/), expect.stringMatching(/Gaps .* under 2.1/)]);
+  });
+
+  it('will not have pegs so thin that balls fall between their columns', () => {
+    const g = galtonGeometry({ ...BASE, pegDiameter: 1 }, 3);
+    expect(g.fatal).toBe(true);
+    expect(g.issues[0]!.message).toMatch(/Use round pegs 2\.4 to/);
+    expect(galtonGeometry({ ...BASE, pegDiameter: 1, pitch: 15.6 }, 3).issues.map((i) => i.message)).toEqual([expect.stringMatching(/balls miss them/)]);
   });
 
   it('shows the spacing to the nearest tenth, rounding halves up', () => {
@@ -502,11 +545,14 @@ describe('options', () => {
     expect(on({ pitch: 8 })).toContain('pitch');
     expect(on({ depth: 5 })).toContain('depth');
     expect(on({ depth: 11 })).toContain('depth');
+    expect(on({ depth: 6.4 })).toContain('depth');
+    expect(on({ depth: 6.6 })).not.toContain('depth');
     expect(on({ bin_height: 50 })).toContain('bin_height');
     expect(on({ neck: 3 })).toContain('neck');
     expect(on({ neck: 4, antijam: 0 })).toContain('neck');
     expect(on({ neck: 4 })).not.toContain('neck');
     expect(on({ antijam: 0.05 })).toContain('antijam');
+    expect(on({ antijam: 0.3 })).toContain('antijam');
     expect(on({ max_height: 100 })).toContain('max_height');
     expect(on({ pitch: 15 })).toContain('pitch');
     expect(on({ pitch: 13.5, peg_diameter: 4.5 })).toContain('pitch');
