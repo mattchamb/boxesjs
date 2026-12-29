@@ -113,6 +113,16 @@ export const BUILTIN_MATERIALS: Material[] = [
     builtin: true,
   },
   {
+    // Not measured. The cut is worked out from the one on 4.8mm MDF, by
+    // thickness and then a tenth slower: 800 mm/min. The rest is 4.8mm's.
+    id: 'mdf-3',
+    name: '3mm MDF',
+    thickness: 3.0,
+    kerf: 0.1,
+    layers: makeLayers(cut(13.33, 80), engrave(120, 25), engrave(50, 50)),
+    builtin: true,
+  },
+  {
     // The cut is measured on the owner's machine: 550 mm/min at 80% clears it
     // in one pass. The engrave layers are 6mm MDF's starting points.
     id: 'mdf-4.8',
