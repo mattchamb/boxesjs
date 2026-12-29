@@ -34,17 +34,19 @@ describe('the two CAD models', () => {
   const t = cardCaseGeometry(testOptions(FULL, BED));
 
   it.each([
-    ['front', 448, 91, 304, 91.25],
-    ['back', 448, 99.7, 304, 99.95],
+    // 4.5 mm narrower than there, with cheeks from the base's thinner sheet. So
+    // are the lip, lid support, base and ledges.
+    ['front', 443.5, 91, 299.5, 91.25],
+    ['back', 443.5, 99.7, 299.5, 99.95],
     ['end', 400, 70, 304.5, 70],
-    ['lip', 436, 14, 292, 14],
-    ['lid support', 420, 10, 276, 10],
+    ['lip', 431.5, 14, 287.5, 14],
+    ['lid support', 415.5, 10, 271.5, 10],
     ['odd shelf', 406, 90, 262, 90],
     ['even shelf', 406, 90, 262, 90],
     ['card stop', 406, 31, 262, 31],
-    ['base', 421, 385, 277, 289.5],
+    ['base', 416.5, 385, 272.5, 289.5],
     // Half as wide as there, to stick out less.
-    ['ledge', 400, 5, 256, 5],
+    ['ledge', 395.5, 5, 251.5, 5],
     ['end ledge', 384, 5, 288.5, 5],
     ['runner', 360, 30, 264.5, 30],
     // 3 mm longer than there, where the stand could slide.
@@ -56,18 +58,18 @@ describe('the two CAD models', () => {
   });
 
   it('spaces the cards and lid as they were, with half the ribs', () => {
-    expect([g.colPitch, g.rowPitch, g.inner.width, g.inner.depth, g.floor]).toEqual([82, 95.5, 422, 386, 9.5]);
+    expect([g.colPitch, g.rowPitch, g.inner.width, g.inner.depth, g.floor]).toEqual([82, 95.5, 417.5, 386, 9.5]);
     expect(g.ribs).toEqual([-123, 123]);
     expect(t.ribs).toEqual([-41, 41]);
-    expect([g.lid.width, g.lid.depth, t.lid.width, t.lid.depth]).toEqual([446, 385, 302, 289.5]);
+    expect([g.lid.width, g.lid.depth, t.lid.width, t.lid.depth]).toEqual([441.5, 385, 297.5, 289.5]);
     expect(g.itemOffset).toBeCloseTo(0.95, 2);
   });
 
   it('puts the holes where they were', () => {
     const holes = (q: CasePart) => q.holes.map((k) => (k.kind === 'round' ? [k.x, k.y, k.d] : [k.x, k.y, k.w, k.h]).map((x) => +x.toFixed(2)));
-    expect(holes(part(g, 'front'))).toEqual(expect.arrayContaining([[-214.5, 17.5, 7.1, 15.1], [214.5, 52.5, 7.1, 15.1], [214.5, 35, 4.4]]));
-    expect(holes(part(g, 'back'))).toEqual(expect.arrayContaining([[-120, 80.45, 10.5], [120, 80.45, 10.5]]));
-    expect(holes(part(t, 'back'))).toEqual(expect.arrayContaining([[75, 80.7, 10.5]]));
+    expect(holes(part(g, 'front'))).toEqual(expect.arrayContaining([[-212.25, 17.5, 7.1, 15.1], [212.25, 52.5, 7.1, 15.1], [212.25, 35, 4.4]]));
+    expect(holes(part(g, 'back'))).toEqual(expect.arrayContaining([[-118.59, 80.45, 10.5], [118.59, 80.45, 10.5]]));
+    expect(holes(part(t, 'back'))).toEqual(expect.arrayContaining([[73.59, 80.7, 10.5]]));
     expect(holes(part(g, 'end'))).toEqual([[-150, 55, 6.5], [150, 24, 6.5], [148, 60, 8]]);
     expect(holes(part(t, 'end'))).toEqual([[-102.25, 55, 6.5], [102.25, 24, 6.5], [100.25, 60, 8]]);
     // Slots given there by the centres of their ends. The first was round there.
@@ -81,10 +83,9 @@ describe('the two CAD models', () => {
   it('shapes the cheeks and ribs as they were', () => {
     const c = part(g, 'cheek');
     has(c, -178.5, 23.5); has(c, -164.5, 9.5); has(c, 180, 72);
-    // Rounded to the millimetre there.
-    const near = (q: CasePart, x: number, y: number) => expect(Math.min(...q.outline.map((k) => Math.hypot(k.x - x, k.y - y)))).toBeLessThan(0.2);
-    near(c, 226, 176); near(c, 226, 220);
-    near(part(t, 'cheek'), 184, 143.3); near(part(t, 'cheek'), 184, 187.3);
+    // Lower than there: it opened to 20°, with a hook 17 mm taller, and stood 255 mm high.
+    expect(size(c.outline).y + size(c.outline).h).toBeCloseTo(204.2, 1);
+    expect(size(c.outline).x + size(c.outline).w).toBeCloseTo(226.2, 1);
     const tan = Math.tan(Math.PI / 9);
     for (const r of [part(g, 'odd rib'), part(g, 'even rib')]) {
       has(r, 0, 7.5); has(r, 92.5, 31.5); has(r, 95.5, 21.5); has(r, 99.7, 9.5);
@@ -102,8 +103,9 @@ describe('the two CAD models', () => {
   });
 
   it('fits four in the suitcase it was designed for', () => {
-    expect(g.pack.long).toBe(448);
-    expect(g.pack.stack).toBe(42);
+    expect(g.pack.long).toBe(443.5);
+    // 42 there, with 7 mm cheeks.
+    expect(g.pack.stack).toBe(39.75);
     // 411 there.
     expect(g.pack.short).toBeCloseTo(410.7, 6);
     expect(casesInSuitcase(g.pack, [700, 450, 250])).toBeGreaterThanOrEqual(4);
@@ -195,6 +197,40 @@ describe.each(SETUPS)('%s', (_, o) => {
     }
   });
 
+  it('stands every rib on two feet, hidden under the shelves', () => {
+    const foot = part(g, 'foot');
+    expect(foot.copies).toHaveLength(2 * g.ribs.length);
+    const { x, y, w, h } = size(foot.outline);
+    expect(y).toBe(0);
+    // Wide enough to steady the rib, but not past the shelves or into the next foot.
+    expect(w).toBeGreaterThan(25);
+    expect(h).toBe(16);
+    expect(g.ribs[g.ribs.length - 1]! - x).toBeLessThanOrEqual(g.shelf.width / 2 + 1e-6);
+    g.ribs.slice(1).forEach((k, i) => expect(k - g.ribs[i]!).toBeGreaterThan(2 * (x + w)));
+    const notch = foot.outline.filter((q) => q.y > 0 && q.y < h);
+    expect(notch.map((q) => Math.abs(q.x) * 2)).toEqual([0, 0].map(() => expect.closeTo(o.stand + 0.1, 6)));
+    for (const name of ['odd rib', 'even rib']) {
+      const outline = part(g, name).outline;
+      // The slots' ends: level, a sheet wide, facing down.
+      const ends = outline.map((q, i) => [q, outline[(i + 1) % outline.length]!] as const)
+        .filter(([a, c]) => a.y === c.y && a.y > 0 && Math.abs(Math.abs(c.x - a.x) - o.stand - 0.1) < 1e-6 && Math.abs(a.y - h / 2) < 0.2);
+      expect(ends, name).toHaveLength(2);
+      const at = ends.map(([a, c]) => (a.x + c.x) / 2).sort((a, c) => a - c);
+      at.forEach((k, i) => {
+        const row = i * (o.rows - 1);
+        const along = k - row * g.rowPitch;
+        const under = (d: number) => g.shelf.z - g.floor + 2 * row + ((d - o.stand * sin) * sin) / cos;
+        // Rib and foot both reach the base: their slots leave a little to spare.
+        expect(ends[0]![0].y + (h - notch[0]!.y) - h).toBeCloseTo(0.2, 6);
+        // Under the shelf, which reaches past it.
+        expect(under(along - o.stand / 2) - h).toBeGreaterThan(0);
+        expect(along + o.stand / 2).toBeLessThan(o.stand * sin + g.shelf.depth * cos);
+        // As much rib is left over the slot as where it is thinnest anyway.
+        expect(under(along - o.stand / 2) - ends[0]![0].y).toBeGreaterThan(g.shelf.z - g.floor);
+      });
+    }
+  });
+
   it('spaces the ribs evenly, never far apart', () => {
     expect(g.ribs.length).toBeGreaterThanOrEqual(2);
     g.ribs.slice(1).forEach((x, i) => expect(x - g.ribs[i]!).toBeLessThanOrEqual(Math.max(270, g.colPitch) + 1e-6));
@@ -207,7 +243,7 @@ describe.each(SETUPS)('%s', (_, o) => {
       expect(nearest - o.itemWidth / 2 - o.stand / 2).toBeCloseTo(1, 6);
     }
     expect(g.shelf.width).toBeGreaterThan(o.columns * g.colPitch - o.stand - 2);
-    expect(g.inner.width - 2 * o.wall - g.shelf.width).toBeCloseTo(2, 6);
+    expect(g.inner.width - 2 * o.base - g.shelf.width).toBeCloseTo(2, 6);
   });
 
   it('lines the cheeks and posts up when they stand on the base and its ledges', () => {
@@ -232,6 +268,23 @@ describe.each(SETUPS)('%s', (_, o) => {
       const { y, h } = size(rib.outline);
       expect(y).toBe(0);
       expect(g.height - top - h, name).toBeCloseTo(0.2, 6);
+    }
+  });
+
+  it('opens the lid to 15°, under the lip and clear of the cards', () => {
+    const { outline } = part(g, 'cheek');
+    // Listed from the front bottom corner: the last edge is the one the lid lies on.
+    const [foot, rest] = [outline[outline.length - 1]!, outline[outline.length - 2]!];
+    expect((Math.atan2(rest.y - foot.y, rest.x - foot.x) * 180) / Math.PI).toBeCloseTo(15, 6);
+    // The lid's front edge stays under the lip: along the front wall, up to the lip's back.
+    const tan = Math.tan(Math.PI / 12);
+    const lidTop = (y: number) => foot.y + (y - foot.x) * tan + o.lid / Math.cos(Math.PI / 12);
+    const lip = size(part(g, 'front').outline).h - size(part(g, 'lip').outline).h;
+    expect(lidTop(-g.inner.depth / 2 + o.wall)).toBeLessThan(lip);
+    // The cards' own tops stay below it, even in the back row.
+    for (let i = 0; i < o.rows; i++) {
+      const [y, z] = over(i, g.itemOffset + o.itemHeight, o.stand + o.itemThickness);
+      expect(foot.y + (y - g.inner.depth / 2 - foot.x) * tan).toBeGreaterThan(z);
     }
   });
 
@@ -391,7 +444,7 @@ describe('one file for every material', () => {
     expect(layers.map((k) => k.name)).toEqual([
       'Walls, 7 mm: Inner Cut', 'Walls, 7 mm: Outer Cut',
       'Shelves and ribs, 3 mm: Inner Cut', 'Shelves and ribs, 3 mm: Outer Cut',
-      'Base, 4.8 mm: Outer Cut',
+      'Base and cheeks, 4.8 mm: Inner Cut', 'Base and cheeks, 4.8 mm: Outer Cut',
     ]);
     expect(new Set(layers.map((k) => k.index)).size).toBe(layers.length);
     expect(layers.every((k) => k.index < 30)).toBe(true);
@@ -422,8 +475,8 @@ describe('one file for every material', () => {
   it('keeps them apart by colour in an SVG', () => {
     const svg = toSVG(d);
     const colours = [...svg.matchAll(/<g id="(\w+-(?:cut|inner))"[^>]* stroke="([^"]+)"/g)].map((m) => m[2]);
-    expect(colours).toHaveLength(5);
-    expect(new Set(colours).size).toBe(5);
+    expect(colours).toHaveLength(6);
+    expect(new Set(colours).size).toBe(6);
   });
 
   it('starts each material on the preset nearest its thickness', () => {

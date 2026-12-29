@@ -4,10 +4,11 @@
  * A lockable counter-top case for trading cards that comes apart and packs
  * flat in a suitcase. It is cut from three different sheets:
  *
- * - `walls`: thick plywood, for everything that carries the lid or a lock.
+ * - `walls`: thick plywood, for the box itself, which takes the locks.
  * - `stand`: thin sheet, for the sloped shelves and the ribs under them. Those
  *   slot together without glue.
- * - `base`: medium sheet, for the floor and the strips that hold it up.
+ * - `base`: medium sheet, for the floor, the strips that hold it up, and the
+ *   cheeks: strong enough there, and they would take a third of the plywood.
  *
  * Each is a stock of its own (`Boxes.useStock`), with its own thickness, kerf
  * and layers, so one file cuts the lot. The shared `thickness` and `burn` are
@@ -106,20 +107,29 @@ export interface CardCaseGeometry {
 }
 
 const RAD = Math.PI / 180;
-/** The lip's height over the lid and the cheeks' hooks suit this angle only. */
-const OPEN = 20;
+/**
+ * How far the lid opens. Lower keeps the cheeks low, but leaves less room to
+ * reach in from the back, where the padlock lugs take some of it.
+ */
+const OPEN = 15;
 /** How far the strips under the base stick out from the walls. */
 const LEDGE = 5;
 /** Room left for the stand's parts when packed flat, which the ledges stay within. */
 const PACK_GAP = 10;
 const LIP = 14;
-/** Over the closed lid: just enough for it to tilt to `OPEN`. */
+/** Over the closed lid: enough for it to tilt to 20°, so more than `OPEN` needs. */
 const LIP_GAP = 2.5;
 const SUPPORT = 10;
 const RUNNER = 30;
+/** How far a rib's feet reach to each side, where there is room. */
+const FOOT = 20;
+/** Tall enough for the joint to hold a rib upright, and no more. */
+const FOOT_HEIGHT = 16;
+/** The feet push on by hand, so that they stay on when the stand is lifted. */
+const FOOT_FIT = 0.1;
 /** Furthest apart the ribs may stand, unless one column is wider: a loaded shelf sags past this. */
 const RIB_SPAN = 270;
-const HOOK = 37;
+const HOOK = 20;
 const REACH = 11;
 const TAB = 15;
 /** The stand's slots are this much wider than the sheet, and tabs this much shorter. */
@@ -164,8 +174,11 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   // Three columns once had ribs outside the cards too. The case keeps that
   // width, so that parts cut then still fit.
   const reach = (Math.min(columns, 3) / 2) * colPitch;
+  // At the default sizes this only just lies straight on a 415 mm sheet, so
+  // widening it costs a lot of them.
   const shelfWidth = Math.max(columns * colPitch - (t + 2) + 1, 2 * reach + 16);
-  const innerW = shelfWidth + 2 * p + 2;
+  // Between the cheeks, which are cut from the base's sheet.
+  const innerW = shelfWidth + 2 * b + 2;
   const width = innerW + 2 * p + 12;
   const xEnd = innerW / 2 + p / 2;
 
@@ -271,8 +284,8 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
     v(front + 28.5, floor, 2),
     v(back - 13, floor, 4),
     v(back - 13, h + 2, 6),
-    v(corner.x + 52.5, corner.y - 26.5, 8),
-    v(corner.x + 52.5, corner.y + 17.5, 4),
+    v(corner.x + 42.5, corner.y - 26.5, 8),
+    v(corner.x + 42.5, corner.y + 17.5, 4),
     at(lidDepth + 40, grip + HOOK, 6),
     at(end - REACH, grip + HOOK, 4),
     at(end - REACH, grip, 0.8),
@@ -281,7 +294,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
     at(12.1 / oc, 0),
   ];
   const linkSlot = (y0: number, z: number): CaseHole => ({ kind: 'rect', x: y0 + 6.75, y: z, w: 29.5, h: 16, r: 8 });
-  add('walls', 'cheek', cheek, [
+  add('base', 'cheek', cheek, [
     { kind: 'rect', x: thumb[0], y: thumb[1], w: 6.6, h: 6.6 + 2 * THUMB_PLAY, r: 3.3 },
     // Room for the bolts that join two cases, and for the cheek to slide.
     linkSlot(-link - 13, h - 15),
@@ -305,6 +318,17 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   const inset = t * sin;
   const seat = (i: number, a: number) => foot + i * step + (a - inset) * tan;
   const onShelf = (i: number, d: number, up: number) => v(i * pitch + inset + d * cos - up * sin, foot + i * step + d * sin + up * cos);
+  // Feet across the ribs keep them from leaning sideways. Each crosses its rib
+  // half and half, pushed on from below, hidden under the first or last shelf
+  // between a post and the shelf's back edge.
+  const footAt = (post0 + postW + inset + shelfDepth * cos) / 2;
+  const footH = Math.min(FOOT_HEIGHT, Math.floor(seat(0, footAt - t / 2 - FOOT_FIT) - 0.5));
+  const footSlot = (t + FOOT_FIT) / 2;
+  const footSlots = [rows - 1, 0].flatMap((row) => {
+    const x = row * pitch + footAt;
+    const z = footH / 2 + LOOSE / 2;
+    return [v(x + footSlot, 0), v(x + footSlot, z), v(x - footSlot, z), v(x - footSlot, 0)];
+  });
   // Each row has a post on every other rib, and the next row on the rest.
   const posted = (rib: number, row: number) => (rib + row) % 2 === 0;
   const ribOutline = (rib: number): Vertex[] => {
@@ -330,7 +354,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
       }
     }
     // Listed front to back over the top, so reversed to run counter-clockwise.
-    return [v(0, 0), ...top].reverse();
+    return [v(0, 0), ...top, ...footSlots].reverse();
   };
   const every2nd = (names: string[], from: number) => names.filter((_, i) => i % 2 === from);
   const ribNames = ribs.length === 2 ? ['left rib', 'right rib'] : ribs.map((_, i) => `rib ${i + 1}`);
@@ -351,6 +375,14 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   add('stand', 'card stop', rect(-sw, 0, sw, stopH),
     ribs.map((x): CaseHole => ({ kind: 'rect', x, y: hook0 + 5, w: slot, h: 10 + LOOSE })),
     Array.from({ length: rows - 1 }, (_, i) => `card stop ${i + 1}`));
+
+  // Neither past the shelves' ends nor into the next rib's.
+  const outward = Math.min(FOOT, sw - outer * colPitch);
+  const inward = Math.min(FOOT, (Math.min(...ribs.slice(1).map((x, i) => x - ribs[i]!)) - 2) / 2);
+  const footZ = footH / 2 - LOOSE / 2;
+  add('stand', 'foot', [
+    v(-outward, 0), v(inward, 0), v(inward, footH, 3), v(footSlot, footH), v(footSlot, footZ), v(-footSlot, footZ), v(-footSlot, footH), v(-outward, footH, 3),
+  ], [], ribNames.flatMap((q) => ['front', 'back'].map((end) => `${q} ${end} foot`)));
 
   // --- Base ----------------------------------------------------------------
   const lidWidth = width - 2;
@@ -378,6 +410,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
     ...Array<number>(rows).fill(shelfDepth),
     ...Array<number>(ribs.length).fill(postTop),
     ...Array<number>(rows - 1).fill(stopH),
+    ...Array<number>(2 * ribs.length).fill(footH),
   ];
   const wallsFlat = frontH + lugTop + 2 * h;
   const layers = Math.max(1, Math.floor(PACK_GAP / t));
@@ -393,7 +426,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   const pack: FlatPack = {
     long: Math.max(width, depth + 2 * p, Math.max(...cheekX) - Math.min(...cheekX)),
     short: Math.max(lidDepth, wallsFlat + extra, pairHeight(cheek)),
-    stack: p + PACK_GAP + b + b + p + lid + PADDING,
+    stack: p + PACK_GAP + b + b + b + lid + PADDING,
   };
 
   return {
@@ -497,7 +530,7 @@ export function testOptions(o: CardCaseOptions, bed: readonly [number, number]):
 
 const mm = (x: number) => String(Math.round(x * 10 + 1e-6) / 10);
 const SHEETS: SheetName[] = ['walls', 'stand', 'base'];
-const SHEET_LABEL: Record<SheetName, string> = { walls: 'Walls', stand: 'Shelves and ribs', base: 'Base' };
+const SHEET_LABEL: Record<SheetName, string> = { walls: 'Walls', stand: 'Shelves and ribs', base: 'Base and cheeks' };
 
 export class CardCase extends Boxes {
   constructor(
@@ -542,7 +575,7 @@ export class CardCase extends Boxes {
       test ? 'build' : 'columns',
     );
     this.note(
-      'Also needs four M4 × 20 screws with square nuts, two M6 × 12 thumbscrews with 6 mm long inserts for 8 mm holes, ' +
+      'Also needs four M4 × 20 screws with square nuts, two M6 × 10 thumbscrews with 6 mm long inserts for 8 mm holes, ' +
         'and two padlocks with 6–8 mm shackles. To join two cases: two M6 × 40 bolts with wing nuts and 12 mm spacers.',
       'build',
     );
@@ -556,6 +589,7 @@ export class CardCase extends Boxes {
         'slot_fit',
       );
     }
+    if (o.base < 4) this.warn('The cheeks are cut from this sheet too, and will wobble under the open lid if it is much thinner than 4.75 mm.', 'base_thickness');
     if (sawn) this.note(`Not drawn: saw the base ${mm(g.inner.width - 1)} × ${mm(g.inner.depth - 1)} mm.`, 'base_thickness');
     // The proportions this design was worked out with.
     if (!test && (g.lidSpan > 248 || g.inner.depth > 390) && o.lid < 6) {
@@ -692,8 +726,8 @@ export const cardCase: GeneratorDef = {
     summary: 'Lockable case for cards and toploaders that packs flat in a suitcase',
     description:
       'Rows of cards on sloped shelves under a clear lid. Two cheeks prop the lid up for selling; without them it lies flat ' +
-      'and takes two padlocks. The corners are slotted and screwed, and the shelves slot together, so it all comes apart ' +
-      'and packs flat. It uses three sheets: thick plywood walls, thin shelves and ribs, and a base in between. The file has all of ' +
+      'and takes two padlocks. The corners are slotted and screwed, and the shelves slot together over ribs with feet pushed on from below, so it all comes apart ' +
+      'and packs flat. It uses three sheets: thick plywood walls, thin shelves and ribs, and a base and cheeks in between. The file has all of ' +
       `them, each on its own sheets and layers, with the settings of its own preset. Glue the ledges flat along the feet of the walls, level with the bottom and reaching ${LEDGE} mm in, the runners flat under the base in line with the ribs, and the lip ` +
       'and lid support inside the front. The lip holds the lid down, so clamp it well and test it before use. ' +
       'Order the clear lid cut to size, since a diode laser cannot cut it. Only laser untreated plywood. ' +
@@ -780,7 +814,7 @@ export const cardCase: GeneratorDef = {
   stocks: [
     { id: 'walls', label: 'Walls', thickness: 'wall_thickness', kerf: 'wall_kerf' },
     { id: 'stand', label: 'Shelves and ribs', thickness: 'stand_thickness', kerf: 'stand_kerf' },
-    { id: 'base', label: 'Base', thickness: 'base_thickness', kerf: 'base_kerf' },
+    { id: 'base', label: 'Base and cheeks', thickness: 'base_thickness', kerf: 'base_kerf' },
   ],
   // No finger joints, and `polyline` is given no tabs.
   hide: [
