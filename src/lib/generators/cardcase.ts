@@ -108,7 +108,10 @@ export interface CardCaseGeometry {
 const RAD = Math.PI / 180;
 /** The lip's height over the lid and the cheeks' hooks suit this angle only. */
 const OPEN = 20;
-const LEDGE = 10;
+/** How far the strips under the base stick out from the walls. */
+const LEDGE = 5;
+/** Room left for the stand's parts when packed flat, which the ledges stay within. */
+const PACK_GAP = 10;
 const LIP = 14;
 /** Over the closed lid: just enough for it to tilt to `OPEN`. */
 const LIP_GAP = 2.5;
@@ -119,6 +122,13 @@ const REACH = 11;
 const TAB = 15;
 /** The stand's slots are this much wider than the sheet, and tabs this much shorter. */
 const LOOSE = 0.2;
+/** Front to back between the stand and the walls: enough to lower it in under the lid support. */
+const STAND_PLAY = 0.5;
+/**
+ * How far the thumbscrew's hole in a cheek reaches up and down. The cheek stands
+ * on the base and its ledge, so a sheet off its stated thickness counts twice.
+ */
+const THUMB_PLAY = 1;
 const PADDING = 4;
 /** kg/m³. */
 const DENSITY = { ply: 560, mdf: 750, acrylic: 1190 };
@@ -269,7 +279,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   ];
   const linkSlot = (y0: number, z: number): CaseHole => ({ kind: 'rect', x: y0 + 6.75, y: z, w: 29.5, h: 16, r: 8 });
   add('walls', 'cheek', cheek, [
-    { kind: 'round', x: thumb[0], y: thumb[1], d: 6.6 },
+    { kind: 'rect', x: thumb[0], y: thumb[1], w: 6.6, h: 6.6 + 2 * THUMB_PLAY, r: 3.3 },
     // Room for the bolts that join two cases, and for the cheek to slide.
     linkSlot(-link - 13, h - 15),
     linkSlot(link - 13, linkLow + 1),
@@ -308,9 +318,11 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
         const z = foot + (i + 1) * step;
         top.push(v(x + tooth, seat(i, tooth)), v(x + tooth, z + hookTop), v(x + pitch, z + hookTop), v(x + pitch, z + hook0), v(x + tooth, z + hook0), v(x + tooth, z));
       } else {
-        // A finger behind the last row, under the closed lid's back edge.
+        // A finger behind the last row, under the closed lid's back edge. It
+        // reaches the back wall, so the stand cannot slide.
         const r = brace ? 1 : 0;
-        top.push(v(x + pitch - 7.5, seat(i, pitch - 7.5)), v(x + pitch - 7.5, postTop, r), v(x + pitch + 0.5, postTop, r), v(x + pitch + 0.5, 0));
+        const end = depth - STAND_PLAY;
+        top.push(v(x + pitch - 7.5, seat(i, pitch - 7.5)), v(x + pitch - 7.5, postTop, r), v(end, postTop, r), v(end, 0));
       }
     }
     // Listed front to back over the top, so reversed to run counter-clockwise.
@@ -357,7 +369,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
     ...Array<number>(rows - 1).fill(stopH),
   ];
   const wallsFlat = frontH + lugTop + 2 * h;
-  const layers = Math.max(1, Math.floor(LEDGE / t));
+  const layers = Math.max(1, Math.floor(PACK_GAP / t));
   // Laid inside face up, the walls' ledges stand up in two pairs, with the
   // stand's parts in the troughs between them: below the lid support, between
   // the pairs, and beyond the last pair. The CAD model's stack leaves a shelf
@@ -370,7 +382,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   const pack: FlatPack = {
     long: Math.max(width, depth + 2 * p, Math.max(...cheekX) - Math.min(...cheekX)),
     short: Math.max(lidDepth, wallsFlat + extra, pairHeight(cheek)),
-    stack: p + LEDGE + b + b + p + lid + PADDING,
+    stack: p + PACK_GAP + b + b + p + lid + PADDING,
   };
 
   return {
@@ -524,6 +536,7 @@ export class CardCase extends Boxes {
         'and two padlocks with 6–8 mm shackles. To join two cases: two M6 × 40 bolts with wing nuts and 12 mm spacers.',
       'build',
     );
+    this.note(`With the ledges in, the base’s top is ${mm(g.floor)} mm above the table. The holes for the thumbscrews line up only then.`, 'base_thickness');
     if (!(o.height > 0)) this.note(`${mm(g.height)} mm.`, 'height');
     if (test) this.note(`The practice lid is ${mm(g.lid.thickness)} mm, from the base sheet, and the hooks and lip are cut to suit it.`, 'lid_thickness');
     else this.note(`Order the lid ${mm(g.lid.width)} × ${mm(g.lid.depth)} mm, with polished edges and no holes.`, 'lid_thickness');
@@ -671,7 +684,7 @@ export const cardCase: GeneratorDef = {
       'Rows of cards on sloped shelves under a clear lid. Two cheeks prop the lid up for selling; without them it lies flat ' +
       'and takes two padlocks. The corners are slotted and screwed, and the shelves slot together, so it all comes apart ' +
       'and packs flat. It uses three sheets: thick plywood walls, thin shelves and ribs, and a base in between. The file has all of ' +
-      'them, each on its own sheets and layers, with the settings of its own preset. Glue the ledges to the feet of the walls, the runners under the base, and the lip ' +
+      `them, each on its own sheets and layers, with the settings of its own preset. Glue the ledges flat along the feet of the walls, level with the bottom and reaching ${LEDGE} mm in, the runners flat under the base, and the lip ` +
       'and lid support inside the front. The lip holds the lid down, so clamp it well and test it before use. ' +
       'Order the clear lid cut to size, since a diode laser cannot cut it. Only laser untreated plywood. ' +
       'Cut the small test case first, to check the fit.',
@@ -729,7 +742,7 @@ export const cardCase: GeneratorDef = {
     { key: 'suitcase_depth', kind: 'length', label: 'Inside depth', unit: 'mm', default: 250, min: 40, max: 600, step: 5, group: 'dimensions', showIf: (p) => p.suitcase === 'custom' },
     { key: 'wall_thickness', kind: 'length', label: 'Wall thickness', unit: 'mm', default: 7, min: 5, max: 8, step: 0.05, group: 'material', help: 'Plywood. Measure it: many sheets are thinner than their label.' },
     { key: 'stand_thickness', kind: 'length', label: 'Shelf and rib thickness', unit: 'mm', default: 3, min: 2, max: 5, step: 0.05, group: 'material', help: 'MDF or plywood.' },
-    { key: 'base_thickness', kind: 'length', label: 'Base thickness', unit: 'mm', default: 4.75, min: 3, max: 9, step: 0.05, group: 'material', help: 'MDF. Also the ledges and runners, and the test case’s practice lid.' },
+    { key: 'base_thickness', kind: 'length', label: 'Base thickness', unit: 'mm', default: 4.75, min: 3, max: 9, step: 0.05, group: 'material', help: 'MDF. Measure it: the lid’s cheeks and the ribs stand on the base and its ledges, so an error counts twice. Also the runners, and the test case’s practice lid.' },
     { key: 'lid_thickness', kind: 'length', label: 'Lid thickness', unit: 'mm', default: 4.5, min: 3, max: 8, step: 0.05, group: 'material', help: 'Clear acrylic. Measure it before cutting the walls: the hooks, lip and lock holes follow it.' },
     { key: 'wall_kerf', kind: 'length', label: 'Wall kerf', unit: 'mm', default: 0.1, min: 0, max: 0.5, step: 0.01, group: 'material', section: 'Kerf', help: 'Half the beam’s width. Comes with the preset.' },
     { key: 'stand_kerf', kind: 'length', label: 'Shelf and rib kerf', unit: 'mm', default: 0.09, min: 0, max: 0.5, step: 0.01, group: 'material', section: 'Kerf', help: 'Half the beam’s width. Comes with the preset.' },

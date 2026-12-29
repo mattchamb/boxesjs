@@ -42,11 +42,13 @@ describe('the two CAD models', () => {
     ['shelf', 406, 90, 262, 90],
     ['card stop', 406, 31, 262, 31],
     ['base', 421, 385, 277, 289.5],
-    ['ledge', 400, 10, 256, 10],
-    ['end ledge', 384, 10, 288.5, 10],
+    // Half as wide as there, to stick out less.
+    ['ledge', 400, 5, 256, 5],
+    ['end ledge', 384, 5, 288.5, 5],
     ['runner', 360, 30, 264.5, 30],
-    ['rib', 382.5, 60.3, 287, 60.3],
-    ['bracing rib', 382.5, 60.3, 287, 60.3],
+    // 3 mm longer than there, where the stand could slide.
+    ['rib', 385.5, 60.3, 290, 60.3],
+    ['bracing rib', 385.5, 60.3, 290, 60.3],
   ])('%s is the size it was', (name, w, h, tw, th) => {
     const [a, c] = [dims(part(g, name)), dims(part(t, name))];
     [[a[0], w], [a[1], h], [c[0], tw], [c[1], th]].forEach(([got, want]) => expect(got).toBeCloseTo(want!, 6));
@@ -67,8 +69,8 @@ describe('the two CAD models', () => {
     expect(holes(part(t, 'back'))).toEqual(expect.arrayContaining([[75, 80.7, 10.5]]));
     expect(holes(part(g, 'end'))).toEqual([[-150, 55, 6.5], [150, 24, 6.5], [148, 60, 8]]);
     expect(holes(part(t, 'end'))).toEqual([[-102.25, 55, 6.5], [102.25, 24, 6.5], [100.25, 60, 8]]);
-    // Slots given there by the centres of their ends.
-    expect(holes(part(g, 'cheek'))).toEqual([[148, 60, 6.6], [-156.25, 55, 29.5, 16], [143.75, 25, 29.5, 16]]);
+    // Slots given there by the centres of their ends. The first was round there.
+    expect(holes(part(g, 'cheek'))).toEqual([[148, 60, 6.6, 8.6], [-156.25, 55, 29.5, 16], [143.75, 25, 29.5, 16]]);
     const slot = [(31 - 1.03) / Math.cos(Math.PI / 9) - 2, (31 - 1.03 + 40 + 1.03) / Math.cos(Math.PI / 9) + 2];
     const post = part(g, 'shelf').holes[2]!;
     expect(post.y).toBeCloseTo((slot[0]! + slot[1]!) / 2, 1);
@@ -169,6 +171,60 @@ describe.each(SETUPS)('%s', (_, o) => {
     expect(g.inner.width - 2 * o.wall - g.shelf.width).toBeCloseTo(2, 6);
   });
 
+  it('lines the cheeks and posts up when they stand on the base and its ledges', () => {
+    const [end, cheek] = [part(g, 'end'), part(g, 'cheek')];
+    const top = 2 * o.base;
+    expect(g.floor).toBe(top);
+    expect(size(cheek.outline).y).toBeCloseTo(top, 6);
+    // The thumbscrew, with room for the base to sit a little high or low.
+    const [insert, slot] = [end.holes[2]!, cheek.holes[0]!];
+    expect([slot.x, slot.y]).toEqual([insert.x, insert.y]);
+    expect(slot).toMatchObject({ w: 6.6, h: 8.6 });
+    // The bolts that join two cases pass both.
+    [0, 1].forEach((i) => {
+      const [bolt, long] = [end.holes[i]!, cheek.holes[i + 1]!];
+      if (long.kind !== 'rect') throw new Error('not a slot');
+      expect(Math.abs(bolt.y - long.y) + 3).toBeLessThan(long.h / 2);
+      expect(Math.abs(bolt.x - long.x)).toBeLessThanOrEqual((long.w - long.h) / 2 + 0.5);
+    });
+    for (const name of ['rib', 'bracing rib']) {
+      const rib = part(g, name);
+      if (!rib.copies!.length) continue;
+      const { y, h } = size(rib.outline);
+      expect(y).toBe(0);
+      expect(g.height - top - h, name).toBeCloseTo(0.2, 6);
+    }
+  });
+
+  it('holds the stand from front to back, but lets it be lowered in', () => {
+    for (const name of ['rib', 'bracing rib']) {
+      const { x, w } = size(part(g, name).outline);
+      expect(x).toBe(0);
+      expect(g.inner.depth - w, name).toBeCloseTo(0.5, 6);
+      // It goes in front first, under the lid support, and swings down on the first shelf's front corner.
+      expect(Math.hypot(w, g.shelf.z - g.floor + o.stand * cos), name).toBeLessThan(g.inner.depth);
+    }
+  });
+
+  it('puts the padlocks through just above the lid, and the corner screws in line', () => {
+    const [front, back, end] = ['front', 'back', 'end'].map((name) => part(g, name)) as [CasePart, CasePart, CasePart];
+    const round = (q: CasePart) => q.holes.flatMap((k) => (k.kind === 'round' ? [k] : []));
+    const locks = round(back).filter((k) => k.d === o.shackleHole);
+    expect(locks).toHaveLength(2);
+    expect(locks[0]!.x).toBeCloseTo(-locks[1]!.x, 6);
+    for (const k of locks) {
+      expect(k.y - k.d / 2 - g.height - o.lid).toBeCloseTo(0.7, 6);
+      expect(Math.abs(k.x) + 10).toBeLessThan(g.lid.width / 2);
+    }
+    for (const q of [front, back]) {
+      const screws = round(q).filter((k) => k.d === 4.4);
+      expect(screws.map((k) => Math.abs(k.x))).toEqual([0, 0].map(() => (g.inner.width + o.wall) / 2));
+      // The slot they run in is centred half way up the end.
+      const nut = end.outline.filter((k) => Math.abs(k.x) < g.inner.depth / 2 - 1);
+      for (const k of screws) expect(nut.reduce((a, c) => a + c.y, 0) / nut.length).toBeCloseTo(k.y, 6);
+    }
+  });
+
   it('puts the tabs through the slots', () => {
     const [front, end] = [part(g, 'front'), part(g, 'end')];
     const slots = front.holes.filter((k) => k.kind === 'rect' && k.x > 0);
@@ -204,6 +260,26 @@ describe('drawing', () => {
         expect(Math.abs(got.bbox.height - size(q.outline).h - kerf), name).toBeLessThan(slack);
         for (const k of got.paths) expect(k.closed, name).toBe(true);
       }
+    }
+  });
+
+  it('draws the thumbscrew holes in line on the parts as cut', () => {
+    const d = draw({ wall_kerf: 0.1 });
+    const at = (name: string) => {
+      const rings = d.parts.find((q) => q.name === name)!.paths.flatMap((q) => polylines(q.cmds)).map((ring) => {
+        const [xs, ys] = [ring.map((k) => k[0]), ring.map((k) => k[1])];
+        return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+      }).sort((a, c) => c.x1 - c.x0 - (a.x1 - a.x0));
+      const outer = rings[0]!;
+      const hole = rings.find((k) => Math.abs(k.x1 - k.x0 - (name.includes('cheek') ? 6.4 : 7.8)) < 0.02)!;
+      // From the part's front, and up from its foot; y runs down the page.
+      return [(hole.x0 + hole.x1) / 2 - outer.x0 - 0.1, outer.y1 - 0.1 - (hole.y0 + hole.y1) / 2];
+    };
+    for (const hand of ['right', 'left']) {
+      const [end, cheek] = [at(`${hand} end`), at(`${hand} cheek`)];
+      // The end's front tab sticks out a wall's thickness; the cheek starts 14.5 mm in, on the base.
+      expect(end[0]! - 7).toBeCloseTo(cheek[0]! + 14.5, 1);
+      expect(end[1]!).toBeCloseTo(cheek[1]! + 9.5, 1);
     }
   });
 
