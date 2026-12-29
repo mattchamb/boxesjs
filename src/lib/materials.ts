@@ -83,7 +83,8 @@ function makeLayers(
 /**
  * Starting points, not gospel — every machine differs. These assume a 40 W
  * optical diode (Creality Falcon2 Pro 40W and friends): a 450 nm beam, so cuts
- * run near full power at low feed rates and thick stock needs multiple passes.
+ * run at low feed rates and thick stock needs multiple passes. No cut goes over
+ * 80% power, to spare the diode; the feed is slowed to make up for it.
  * Dial them in on scrap and save your own preset.
  *
  * No clear acrylic preset: a blue diode passes straight through transparent
@@ -95,12 +96,12 @@ function makeLayers(
 export const BUILTIN_MATERIALS: Material[] = [
   {
     // Measured on the owner's machine: 500 mm/min at 100% clears 7mm in one
-    // pass, so this one is not a starting point — it is a known-good setting.
+    // pass. Scaled from that to 400 mm/min at 80%, which is yet to be measured.
     id: 'ply-7',
     name: '7mm Plywood',
     thickness: 7.0,
     kerf: 0.1,
-    layers: makeLayers(cut(8.33, 100), engrave(150, 20), engrave(60, 45)),
+    layers: makeLayers(cut(6.67, 80), engrave(150, 20), engrave(60, 45)),
     builtin: true,
   },
   {
@@ -108,7 +109,7 @@ export const BUILTIN_MATERIALS: Material[] = [
     name: '3mm Birch Ply',
     thickness: 3.0,
     kerf: 0.09,
-    layers: makeLayers(cut(12, 100), engrave(150, 20), engrave(60, 45)),
+    layers: makeLayers(cut(9.6, 80), engrave(150, 20), engrave(60, 45)),
     builtin: true,
   },
   {
@@ -122,11 +123,23 @@ export const BUILTIN_MATERIALS: Material[] = [
     builtin: true,
   },
   {
+    // The cut is the one measured on 9mm MDF, so it should clear this with
+    // room to spare. One pass may do, but that is yet to be measured.
     id: 'mdf-6',
     name: '6mm MDF',
     thickness: 6.0,
     kerf: 0.1,
-    layers: makeLayers(cut(5, 100, 3), engrave(120, 25), engrave(50, 50)),
+    layers: makeLayers(cut(8.33, 80, 2), engrave(120, 25), engrave(50, 50)),
+    builtin: true,
+  },
+  {
+    // The cut is measured on the owner's machine: 500 mm/min at 80% clears it
+    // in two passes. The kerf and engrave layers are 6mm MDF's starting points.
+    id: 'mdf-9',
+    name: '9mm MDF',
+    thickness: 9.0,
+    kerf: 0.1,
+    layers: makeLayers(cut(8.33, 80, 2), engrave(120, 25), engrave(50, 50)),
     builtin: true,
   },
   {
@@ -134,7 +147,7 @@ export const BUILTIN_MATERIALS: Material[] = [
     name: '3mm Black Acrylic',
     thickness: 3.0,
     kerf: 0.07,
-    layers: makeLayers(cut(6, 100, 2), engrave(100, 15), engrave(40, 40)),
+    layers: makeLayers(cut(4.8, 80, 2), engrave(100, 15), engrave(40, 40)),
     builtin: true,
   },
   {
