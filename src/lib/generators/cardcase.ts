@@ -92,7 +92,7 @@ export interface CardCaseGeometry {
   shelf: { width: number; depth: number; z: number };
   /** Along the shelf from its front edge to the item's foot. */
   itemOffset: number;
-  braces: number[];
+  /** Left to right. Their posts alternate from row to row. */
   ribs: number[];
   floor: number;
   lid: { width: number; depth: number; thickness: number };
@@ -117,6 +117,8 @@ const LIP = 14;
 const LIP_GAP = 2.5;
 const SUPPORT = 10;
 const RUNNER = 30;
+/** Furthest apart the ribs may stand, unless one column is wider: a loaded shelf sags past this. */
+const RIB_SPAN = 270;
 const HOOK = 37;
 const REACH = 11;
 const TAB = 15;
@@ -151,17 +153,18 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   const lean = o.lean * RAD;
   const [sin, cos, tan] = [Math.sin(lean), Math.cos(lean), Math.tan(lean)];
 
-  // Across. A bracing rib's post stands between two columns, a millimetre
-  // from each.
+  // Across. A rib's post stands between two columns, a millimetre from each.
   const colPitch = o.itemWidth + t + 2;
-  const gaps = Array.from({ length: columns - 1 }, (_, i) => (i + 1 - columns / 2) * colPitch);
-  // Bracing ribs hold up the closed lid. With enough columns the outermost
-  // gaps get plain ribs; with few, the plain ribs go outside the cards.
-  const wide = columns >= 4;
-  const braces = wide ? gaps.slice(1, -1) : gaps;
-  const ribX = wide ? gaps[gaps.length - 1]! : (columns / 2) * colPitch;
-  const ribs = [-ribX, ribX];
-  const shelfWidth = Math.max(columns * colPitch - (t + 2) + 1, 2 * ribX + 16);
+  // Ribs stand in the outermost gaps, or outside the cards if there is only
+  // one gap, and as few as will do between: one in every gap looks crowded.
+  const outer = columns > 2 ? columns / 2 - 1 : columns / 2;
+  const between = Math.max(1, Math.min(3, Math.floor(RIB_SPAN / colPitch)));
+  const bays = Math.ceil((2 * outer) / between);
+  const ribs = Array.from({ length: bays + 1 }, (_, i) => (Math.round((i * 2 * outer) / bays) - outer) * colPitch);
+  // Three columns once had ribs outside the cards too. The case keeps that
+  // width, so that parts cut then still fit.
+  const reach = (Math.min(columns, 3) / 2) * colPitch;
+  const shelfWidth = Math.max(columns * colPitch - (t + 2) + 1, 2 * reach + 16);
   const innerW = shelfWidth + 2 * p + 2;
   const width = innerW + 2 * p + 12;
   const xEnd = innerW / 2 + p / 2;
@@ -302,13 +305,15 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   const inset = t * sin;
   const seat = (i: number, a: number) => foot + i * step + (a - inset) * tan;
   const onShelf = (i: number, d: number, up: number) => v(i * pitch + inset + d * cos - up * sin, foot + i * step + d * sin + up * cos);
-  const ribOutline = (brace: boolean): Vertex[] => {
+  // Each row has a post on every other rib, and the next row on the rest.
+  const posted = (rib: number, row: number) => (rib + row) % 2 === 0;
+  const ribOutline = (rib: number): Vertex[] => {
     const top: Vertex[] = [];
     for (let i = 0; i < rows; i++) {
       const x = i * pitch;
       if (i === 0) top.push(v(0, foot), onShelf(0, 0, 0));
       else top.push(v(x + t + 1.2, foot + i * step), v(x + t + 1.2, seat(i, t + 1.2)));
-      if (brace) {
+      if (posted(rib, i)) {
         top.push(v(x + post0, seat(i, post0), 1.5), v(x + post0, postTop, 2), v(x + post0 + postW, postTop, 2), v(x + post0 + postW, seat(i, post0 + postW), 1.5));
       } else {
         top.push(onShelf(i, mid - 10, 0), onShelf(i, mid - 10, t - LOOSE), onShelf(i, mid + 10, t - LOOSE), onShelf(i, mid + 10, 0));
@@ -320,27 +325,31 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
       } else {
         // A finger behind the last row, under the closed lid's back edge. It
         // reaches the back wall, so the stand cannot slide.
-        const r = brace ? 1 : 0;
         const end = depth - STAND_PLAY;
-        top.push(v(x + pitch - 7.5, seat(i, pitch - 7.5)), v(x + pitch - 7.5, postTop, r), v(end, postTop, r), v(end, 0));
+        top.push(v(x + pitch - 7.5, seat(i, pitch - 7.5)), v(x + pitch - 7.5, postTop, 1), v(end, postTop, 1), v(end, 0));
       }
     }
     // Listed front to back over the top, so reversed to run counter-clockwise.
     return [v(0, 0), ...top].reverse();
   };
-  add('stand', 'rib', ribOutline(false), [], ['left rib', 'right rib']);
-  add('stand', 'bracing rib', ribOutline(true), [], braces.map((_, i) => `bracing rib ${i + 1}`));
+  const every2nd = (names: string[], from: number) => names.filter((_, i) => i % 2 === from);
+  const ribNames = ribs.length === 2 ? ['left rib', 'right rib'] : ribs.map((_, i) => `rib ${i + 1}`);
+  const shelfNames = Array.from({ length: rows }, (_, i) => `shelf ${i + 1}`);
+  const PAIR = [['odd', 0], ['even', 1]] as const;
+  for (const [name, k] of PAIR) add('stand', `${name} rib`, ribOutline(k), [], every2nd(ribNames, k));
 
   const slot = t + LOOSE;
   const s0 = (post0 - inset) / cos - 2;
   const s1 = (post0 - inset + postW + inset) / cos + 2;
   const sw = shelfWidth / 2;
-  add('stand', 'shelf', rect(-sw, 0, sw, shelfDepth), [
-    ...ribs.map((x): CaseHole => ({ kind: 'rect', x, y: mid, w: slot, h: 20 + LOOSE })),
-    ...braces.map((x): CaseHole => ({ kind: 'rect', x, y: (s0 + s1) / 2, w: slot, h: s1 - s0 })),
-  ], Array.from({ length: rows }, (_, i) => `shelf ${i + 1}`));
+  // With two ribs, one of these is the other turned over.
+  for (const [name, row] of PAIR) {
+    add('stand', `${name} shelf`, rect(-sw, 0, sw, shelfDepth), ribs.map((x, k): CaseHole => (posted(k, row)
+      ? { kind: 'rect', x, y: (s0 + s1) / 2, w: slot, h: s1 - s0 }
+      : { kind: 'rect', x, y: mid, w: slot, h: 20 + LOOSE })), every2nd(shelfNames, row));
+  }
   add('stand', 'card stop', rect(-sw, 0, sw, stopH),
-    [...ribs, ...braces].map((x): CaseHole => ({ kind: 'rect', x, y: hook0 + 5, w: slot, h: 10 + LOOSE })),
+    ribs.map((x): CaseHole => ({ kind: 'rect', x, y: hook0 + 5, w: slot, h: 10 + LOOSE })),
     Array.from({ length: rows - 1 }, (_, i) => `card stop ${i + 1}`));
 
   // --- Base ----------------------------------------------------------------
@@ -349,10 +358,12 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
   if (o.practiceLid) add('base', 'practice lid', rect(0, 0, lidWidth, lidDepth));
   add('base', 'ledge', rect(0, 0, innerW - 22, LEDGE), [], ['front ledge', 'back ledge']);
   add('base', 'end ledge', rect(0, 0, depth - 2, LEDGE), [], ['right ledge', 'left ledge']);
-  // On the table under each bracing rib, so weight on the lid goes straight down.
-  add('base', 'runner', rect(0, 0, depth - 26, RUNNER), [], braces.map((_, i) => `runner ${i + 1}`));
+  // On the table under each rib, so weight on the lid goes straight down. Ribs
+  // outside the cards stand beside the end ledges, with no room or need for one.
+  const under = ribs.filter((x) => Math.abs(x) < (columns / 2) * colPitch - 1);
+  if (under.length) add('base', 'runner', rect(0, 0, depth - 26, RUNNER), [], under.map((_, i) => `runner ${i + 1}`));
 
-  const props = [-innerW / 2, ...braces, innerW / 2];
+  const props = [-innerW / 2, ...ribs, innerW / 2];
   const lidSpan = Math.max(...props.slice(1).map((x, i) => x - props[i]!));
 
   const thick = { walls: p, stand: t, base: b };
@@ -365,7 +376,7 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
 
   const standHeights = [
     ...Array<number>(rows).fill(shelfDepth),
-    ...Array<number>(ribs.length + braces.length).fill(postTop),
+    ...Array<number>(ribs.length).fill(postTop),
     ...Array<number>(rows - 1).fill(stopH),
   ];
   const wallsFlat = frontH + lugTop + 2 * h;
@@ -393,7 +404,6 @@ export function cardCaseGeometry(o: CardCaseOptions): CardCaseGeometry {
     rowPitch: pitch,
     shelf: { width: shelfWidth, depth: shelfDepth, z: shelfZ },
     itemOffset,
-    braces,
     ribs,
     floor,
     lid: { width: lidWidth, depth: lidDepth, thickness: lid },
@@ -548,7 +558,7 @@ export class CardCase extends Boxes {
     }
     if (sawn) this.note(`Not drawn: saw the base ${mm(g.inner.width - 1)} × ${mm(g.inner.depth - 1)} mm.`, 'base_thickness');
     // The proportions this design was worked out with.
-    if (!test && (g.lidSpan > 172 || g.inner.depth > 390) && o.lid < 6) {
+    if (!test && (g.lidSpan > 248 || g.inner.depth > 390) && o.lid < 6) {
       this.warn('This case is larger than the 5 × 4 toploader one it was designed as, so the lid may sag or flex more. Consider a thicker lid.', 'lid_thickness');
     }
   }
@@ -684,7 +694,7 @@ export const cardCase: GeneratorDef = {
       'Rows of cards on sloped shelves under a clear lid. Two cheeks prop the lid up for selling; without them it lies flat ' +
       'and takes two padlocks. The corners are slotted and screwed, and the shelves slot together, so it all comes apart ' +
       'and packs flat. It uses three sheets: thick plywood walls, thin shelves and ribs, and a base in between. The file has all of ' +
-      `them, each on its own sheets and layers, with the settings of its own preset. Glue the ledges flat along the feet of the walls, level with the bottom and reaching ${LEDGE} mm in, the runners flat under the base, and the lip ` +
+      `them, each on its own sheets and layers, with the settings of its own preset. Glue the ledges flat along the feet of the walls, level with the bottom and reaching ${LEDGE} mm in, the runners flat under the base in line with the ribs, and the lip ` +
       'and lid support inside the front. The lip holds the lid down, so clamp it well and test it before use. ' +
       'Order the clear lid cut to size, since a diode laser cannot cut it. Only laser untreated plywood. ' +
       'Cut the small test case first, to check the fit.',
